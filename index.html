@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>RemoteVM Class - پلتفرم آموزش آنلاین حرفه‌ای</title>
+    <meta name="description" content="پلتفرم RemoteVM Class برای برگزاری کلاس‌های آنلاین با کیفیت بالا، مناسب برای اساتید و دانش‌آموزان.">
+    <meta name="keywords" content="کلاس آنلاین, آموزش مجازی, RemoteVM, تدریس آنلاین, وبینار آموزشی, پلتفرم یادگیری">
+    <meta name="author" content="RemoteVM">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="RemoteVM Class - پلتفرم آموزش آنلاین حرفه‌ای">
+    <meta property="og:description" content="با RemoteVM Class کلاس‌های آنلاین خود را با کیفیت بالا برگزار کنید یا به کلاس‌های موجود بپیوندید.">
+    <meta property="og:url" content="https://class.remotevm.ir">
+    <meta property="og:site_name" content="RemoteVM Class">
+    <meta property="og:image" content="https://class.remotevm.ir/og-image.png">
+    <meta property="og:locale" content="fa_IR">
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RemoteVM Class",
+      "description": "پلتفرم آموزش آنلاین برای برگزاری کلاس‌های مجازی با امکانات پیشرفته برای اساتید و دانش‌آموزان.",
+      "url": "https://class.remotevm.ir",
+      "applicationCategory": "Education",
+      "operatingSystem": "Web",
+      "inLanguage": "fa-IR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IRR",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://server.remotevm.ir">
+    <link rel="dns-prefetch" href="https://server.remotevm.ir">
+    
+    <style>
+        /* ========================================
+           Root Variables & Reset - Dark Theme Only
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+            --teacher-color: #f59e0b;
+            --student-color: #06b6d4;
+            --whiteboard-bg: white;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--card-bg) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-y: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Scrollbar Styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        /* ========================================
+           Header Styles
+           ======================================== */
+        header.main-header, header.classroom-header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* Changed to flex-start for RTL alignment */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        header.classroom-header {
+            justify-content: space-between;
+        }
+
+        header.main-header.hide-in-fullscreen,
+        header.classroom-header.hide-in-fullscreen {
+            display: none;
+        }
+
+        .class-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .class-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .user-role {
+            background: var(--dark-bg);
+            padding: 0.4rem 0.8rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+        }
+
+        .user-role.teacher {
+            color: var(--teacher-color);
+            border: 1px solid var(--teacher-color);
+        }
+
+        .user-role.student {
+            color: var(--student-color);
+            border: 1px solid var(--student-color);
+        }
+
+        .class-timer {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--dark-bg);
+            padding: 0.4rem 0.8rem;
+            border-radius: 16px;
+            color: var(--success);
+            font-size: 0.85rem;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .hamburger-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hamburger-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Whiteboard Button */
+        .whiteboard-btn {
+            background: var(--info);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: none; /* مخفی به صورت پیش‌فرض */
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .whiteboard-btn:hover {
+            background: #0891b2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .whiteboard-btn.show {
+            display: inline-flex; /* نمایش برای استاد */
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: var(--card-bg);
+            box-shadow: -5px 0 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: right 0.3s ease;
+        }
+
+        .hamburger-menu.active {
+            right: 0;
+        }
+
+        .hamburger-menu-content {
+            padding: 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-items {
+            list-style: none;
+        }
+
+        .menu-items li {
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-items a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .menu-items a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .teacher-info-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--teacher-color);
+        }
+
+        .teacher-info-item {
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .teacher-info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .teacher-info-label {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .teacher-info-value {
+            color: var(--warning);
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        /* ========================================
+           Login Screen
+           ======================================== */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 60px);
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+            animation: slideUp 0.5s ease;
+            max-height: calc(90vh - 60px);
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .login-title {
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .role-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .role-btn {
+            padding: 1.5rem 0.8rem;
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .role-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .role-btn.teacher {
+            border-color: var(--teacher-color);
+        }
+
+        .role-btn.student {
+            border-color: var(--student-color);
+        }
+
+        .role-btn i {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .role-btn.teacher i {
+            color: var(--teacher-color);
+        }
+
+        .role-btn.student i {
+            color: var(--student-color);
+        }
+
+        .role-btn h3 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .role-btn p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* ========================================
+           Form Styles
+           ======================================== */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.6rem;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--danger);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.75rem;
+            margin-top: 0.2rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .help-text {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            margin-top: 0.2rem;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .toggle-switch input {
+            width: 36px;
+            height: 18px;
+            appearance: none;
+            background: var(--border-color);
+            border-radius: 9px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-switch input:checked {
+            background: var(--success);
+        }
+
+        .toggle-switch input::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: var(--transition);
+        }
+
+        .toggle-switch input:checked::before {
+            left: 20px;
+        }
+
+        .toggle-switch label {
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        /* ========================================
+           Button Styles
+           ======================================== */
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #0891b2;
+        }
+
+        /* ========================================
+           Success Message Section
+           ======================================== */
+        .success-section {
+            background: linear-gradient(135deg, var(--success), var(--primary-color));
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.2rem;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            text-align: center;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 0.8rem;
+            animation: bounce 1s ease;
+        }
+
+        .success-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            padding: 0.6rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: var(--warning);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* ========================================
+           Classroom Container
+           ======================================== */
+        .classroom-container {
+            display: none;
+            min-height: calc(100vh - 60px);
+            position: relative;
+        }
+
+        .classroom-container.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .classroom-container.fullscreen-mode {
+            min-height: 100vh;
+        }
+
+        /* ========================================
+           Main Content Area
+           ======================================== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ========================================
+           Video Section
+           ======================================== */
+        .video-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .video-container {
+            flex: 1;
+            background: var(--dark-bg);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-label {
+            position: absolute;
+            top: 0.8rem;
+            left: 0.8rem;
+            background: var(--teacher-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 16px;
+            font-weight: bold;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            font-size: 0.85rem;
+        }
+
+        /* Fullscreen Button */
+        .fullscreen-btn {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        .fullscreen-btn.exit-fullscreen {
+            background: var(--danger);
+        }
+
+        /* ========================================
+           Loading & Toast
+           ======================================== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 0.8rem;
+        }
+
+        .loading-text {
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            top: 60px;
+            right: 15px;
+            background: var(--success);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            gap: 0.6rem;
+            animation: slideInRight 0.3s ease;
+            z-index: 10000;
+            max-width: 280px;
+            font-size: 0.9rem;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        /* ========================================
+           Responsive Design
+           ======================================== */
+        @media (max-width: 768px) {
+            header.main-header, header.classroom-header {
+                padding: 0.6rem;
+            }
+
+            .role-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .login-card {
+                padding: 1.2rem;
+                max-width: 90%;
+            }
+
+            .top-controls {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .info-item, .teacher-info-item {
+                flex-direction: column;
+                gap: 0.4rem;
+                text-align: center;
+            }
+
+            .hamburger-menu {
+                width: 250px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 1rem;
+            }
+
+            .class-info {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .login-logo {
+                font-size: 2.5rem;
+            }
+
+            .login-title {
+                font-size: 1.4rem;
+            }
+
+            .login-subtitle {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Header -->
+    <header class="main-header" id="mainHeader">
+        <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">در حال آماده‌سازی کلاس...</div>
+    </div>
+
+    <!-- Login Screen -->
+    <main class="login-container" id="loginScreen">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1 class="login-title">کلاس آنلاین RemoteVM</h1>
+                <p class="login-subtitle">پلتفرم آموزش مجازی حرفه‌ای</p>
+            </div>
+
+            <!-- Role Selection -->
+            <section id="roleSelection">
+                <div class="role-buttons">
+                    <div class="role-btn teacher" onclick="selectRole('teacher')" tabindex="0" role="button" aria-label="ورود به عنوان استاد">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>ورود به عنوان استاد</h3>
+                        <p>کلاس جدید ایجاد کنید و درس را مدیریت کنید</p>
+                    </div>
+                    <div class="role-btn student" onclick="selectRole('student')" tabindex="0" role="button" aria-label="پیوستن به کلاس">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>پیوستن به کلاس</h3>
+                        <p>با شناسه و رمز کلاس به درس بپیوندید</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teacher Form -->
+            <section class="form-section" id="teacherForm">
+                <h2 style="margin-bottom: 1rem; color: var(--teacher-color); font-size: 1.2rem;">
+                    <i class="fas fa-chalkboard-teacher"></i> ایجاد کلاس جدید
+                </h2>
+                
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label class="form-label" for="teacherClassHistory">کلاس‌های قبلی</label>
+                        <select class="form-select" id="teacherClassHistory" onchange="loadTeacherClass()">
+                            <option value="">انتخاب کلاس قبلی (اختیاری)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="teacherName">نام شما <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="teacherName" placeholder="مثال: دکتر احمدی" required aria-required="true" aria-describedby="teacherNameHelp">
+                        <div class="help-text" id="teacherNameHelp">
+                            <i class="fas fa-info-circle"></i> نام کامل خود را وارد کنید
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="className">نام کلاس <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="className" placeholder="مثال: Math1404" oninput="validateClassName(this)" required aria-required="true" aria-describedby="classNameHelp classNameError">
+                        <div class="help-text" id="classNameHelp">
+                            <i class="fas fa-info-circle"></i> فقط حروف انگلیسی (a-z, A-Z) و اعداد (0-9) مجاز است
+                        </div>
+                        <div class="error-message" id="classNameError">
+                            نام کلاس باید فقط شامل حروف انگلیسی و اعداد باشد
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="roomId">شناسه اتاق <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="roomId" placeholder="مثال: math1404" oninput="validateRoomId(this)" maxlength="20" pattern="[a-zA-Z0-9]+" required aria-required="true" aria-describedby="roomIdHelp roomIdError">
+                        <div class="help-text" id="roomIdHelp">
+                            <i class="fas fa-info-circle"></i> فقط حروف انگلیسی و اعداد، حداقل ۶ کاراکتر
+                        </div>
+                        <div class="error-message" id="roomIdError">
+                            شناسه اتاق باید حداقل ۶ کاراکتر و فقط شامل حروف انگلیسی و اعداد باشد
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="roomPassword">رمز عبور اتاق <span style="color: var(--danger);">*</span></label>
+                        <input type="password" class="form-input" id="roomPassword" placeholder="رمز عبور امن وارد کنید" required aria-required="true" aria-describedby="roomPasswordHelp roomPasswordError" oninput="validatePassword(this)">
+                        <div class="help-text" id="roomPasswordHelp">
+                            <i class="fas fa-info-circle"></i> حداقل ۴ کاراکتر (یا ۸ کاراکتر با حروف و اعداد در حالت پیچیده)
+                        </div>
+                        <div class="error-message" id="roomPasswordError">
+                            رمز عبور نامعتبر است. حداقل ۴ یا ۸ کاراکتر
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="simplePassword" onchange="togglePasswordMode()" checked>
+                            <label for="simplePassword">رمز عبور ساده</label>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="minimalRoom" onchange="toggleRoomMode()" checked>
+                            <label for="minimalRoom">اتاق مینیمال (پیش‌فرض) / پیشرفته</label>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" onclick="createClassroom()">
+                            <i class="fas fa-plus-circle"></i> ایجاد و ورود
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="backToRoleSelection()">
+                            <i class="fas fa-arrow-right"></i> بازگشت
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="successMessage" style="display: none;" aria-live="polite">
+                    <div class="success-section">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="success-title">کلاس با موفقیت ایجاد شد!</h3>
+                        <div class="info-box">
+                            <div class="info-item">
+                                <span class="info-label">شناسه اتاق:</span>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span class="info-value" id="roomIdDisplay"></span>
+                                    <button class="copy-btn" onclick="copyText('roomIdDisplay')" aria-label="کپی شناسه اتاق">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">رمز عبور:</span>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span class="info-value" id="roomPassDisplay"></span>
+                                    <button class="copy-btn" onclick="copyText('roomPassDisplay')" aria-label="کپی رمز عبور">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="text-align: center; color: white; margin-bottom: 0.8rem;">
+                            این اطلاعات را با دانش‌آموزان به اشتراک بگذارید
+                        </p>
+                        <button class="btn btn-success" onclick="enterClassAsTeacher()">
+                            <i class="fas fa-sign-in-alt"></i> ورود به کلاس
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Form -->
+            <section class="form-section" id="studentForm">
+                <h2 style="margin-bottom: 1rem; color: var(--student-color); font-size: 1.2rem;">
+                    <i class="fas fa-user-graduate"></i> پیوستن به کلاس
+                </h2>
+                
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label class="form-label" for="studentClassHistory">کلاس‌های قبلی</label>
+                        <select class="form-select" id="studentClassHistory" onchange="loadStudentClass()">
+                            <option value="">انتخاب کلاس قبلی (اختیاری)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="studentName">نام شما <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="studentName" placeholder="مثال: علی حسینی" required aria-required="true" aria-describedby="studentNameHelp">
+                        <div class="help-text" id="studentNameHelp">
+                            <i class="fas fa-info-circle"></i> نام کامل خود را وارد کنید
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="studentRoomId">شناسه اتاق <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="studentRoomId" placeholder="شناسه دریافت‌شده از استاد" required aria-required="true" aria-describedby="studentRoomIdHelp">
+                        <div class="help-text" id="studentRoomIdHelp">
+                            <i class="fas fa-info-circle"></i> شناسه اتاق را دقیق وارد کنید
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="studentRoomPassword">رمز عبور اتاق <span style="color: var(--danger);">*</span></label>
+                        <input type="password" class="form-input" id="studentRoomPassword" placeholder="رمز عبور دریافت‌شده از استاد" required aria-required="true" aria-describedby="studentRoomPasswordHelp studentRoomPasswordError">
+                        <div class="help-text" id="studentRoomPasswordHelp">
+                            <i class="fas fa-info-circle"></i> رمز عبور دریافت‌شده از استاد را وارد کنید
+                        </div>
+                        <div class="error-message" id="studentRoomPasswordError">
+                            رمز عبور نمی‌تواند خالی باشد
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" onclick="joinClassroom()">
+                            <i class="fas fa-sign-in-alt"></i> ورود به کلاس
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="backToRoleSelection()">
+                            <i class="fas fa-arrow-right"></i> بازگشت
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Classroom Header -->
+    <header class="classroom-header" id="classroomHeader" style="display: none;">
+        <div class="class-info">
+            <div class="class-title">
+                <i class="fas fa-graduation-cap"></i>
+                <span id="classNameDisplay">کلاس آنلاین</span>
+            </div>
+            <div class="user-role" id="userRoleDisplay">
+                <i class="fas fa-user"></i>
+                <span id="userNameDisplay">کاربر</span>
+            </div>
+            <div class="class-timer">
+                <i class="fas fa-clock"></i>
+                <span id="classTimer">00:00:00</span>
+            </div>
+        </div>
+        
+        <div class="top-controls">
+            <!-- دکمه تخته وایت برد - فقط برای استاد نمایش داده می‌شود -->
+            <button class="whiteboard-btn" id="whiteboardBtn" onclick="openWhiteboardNewTab()" title="باز کردن تخته وایت برد در پنجره جدید">
+                <i class="fas fa-chalkboard"></i> تخته وایت برد
+            </button>
+            <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو">
+                <i class="fas fa-bars"></i>
+            </button>
+            <button class="btn btn-danger" onclick="leaveClass()">
+                <i class="fas fa-sign-out-alt"></i> خروج
+            </button>
+        </div>
+    </header>
+
+    <!-- Hamburger Menu -->
+    <div class="hamburger-menu" id="hamburgerMenu">
+        <div class="hamburger-menu-content">
+            <ul class="menu-items">
+                <li><a href="https://remotevm.ir" target="_blank" rel="noopener noreferrer" aria-label="صفحه اصلی"><i class="fas fa-home"></i> خانه</a></li>
+                <li><a href="./help.html" target="_blank" rel="noopener noreferrer" aria-label="راهنما"><i class="fas fa-question-circle"></i> راهنما</a></li>
+                <li><a href="https://seccam.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> Security Cam</a></li>
+                <li><a href="https://call.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-chalkboard-teacher"></i> ویدیو کال</a></li>
+                <li><a href="https://webcam.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-mobile-alt"></i> Phone to Webcam</a></li>              
+                <li><a href="https://remotevm.ir/product" target="_blank" rel="noopener noreferrer"><i class="fas fa-box-open"></i> محصولات</a></li>
+            </ul>
+            <div class="teacher-info-box" id="teacherInfoBox" style="display: none;">
+                <h3 style="color: var(--teacher-color); margin-bottom: 0.8rem; font-size: 1rem;">اطلاعات کلاس (استاد)</h3>
+                <div class="teacher-info-item">
+                    <span class="teacher-info-label">شناسه اتاق:</span>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <span class="teacher-info-value" id="menuRoomId"></span>
+                        <button class="copy-btn" onclick="copyText('menuRoomId')" aria-label="کپی شناسه اتاق">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="teacher-info-item">
+                    <span class="teacher-info-label">رمز عبور:</span>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <span class="teacher-info-value" id="menuRoomPassword"></span>
+                        <button class="copy-btn" onclick="copyText('menuRoomPassword')" aria-label="کپی رمز عبور">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="teacher-info-item">
+                    <span class="teacher-info-label">لینک ورود:</span>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <span class="teacher-info-value">لینک ورود</span>
+                        <button class="copy-btn" onclick="copyText('menuDirectLink')" aria-label="کپی لینک ورود">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Classroom Container -->
+    <div class="classroom-container" id="classroomContainer">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-container">
+                    <div class="video-label" id="videoLabel">
+                        <i class="fas fa-video"></i>
+                        <span id="videoLabelText">در حال اتصال...</span>
+                    </div>
+                    
+                    <!-- Fullscreen Button -->
+                    <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="تمام صفحه" aria-label="تمام صفحه">
+                        <i class="fas fa-expand" id="fullscreenIcon"></i>
+                    </button>
+                    
+                    <iframe class="video-iframe" id="mainVideoFrame" 
+                            allow="camera; microphone; display-capture; fullscreen" 
+                            allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert" aria-live="assertive">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">عملیات با موفقیت انجام شد</span>
+    </div>
+
+    <script>
+        'use strict';
+
+        /* ========================================
+           Global Variables
+           ======================================== */
+        const SERVER_URL = 'https://server.remotevm.ir';
+        let currentRole = null;
+        let roomInfo = {};
+        let userInfo = {};
+        let classStartTime = null;
+        let timerInterval = null;
+        let isFullscreen = false;
+        let isSimplePassword = true;
+        let isMinimalRoom = true;
+        let directLink = '';
+
+        /* ========================================
+           Initialization
+           ======================================== */
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('RemoteVM Class Platform v5.0 - با قابلیت تخته وایت برد جدید');
+            checkBrowserCompatibility();
+            initializeEventListeners();
+            loadStoredData();
+            populateClassHistory();
+        });
+
+        /* ========================================
+           Browser Compatibility Check
+           ======================================== */
+        function checkBrowserCompatibility() {
+            const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+            const isFirefox = /Firefox/.test(navigator.userAgent);
+            const isSafari = /Safari/.test(navigator.userAgent) && /Apple Computer/.test(navigator.vendor);
+            const isEdge = /Edg/.test(navigator.userAgent);
+            
+            if (!isChrome && !isFirefox && !isSafari && !isEdge) {
+                showToast('برای تجربه بهتر، از مرورگرهای Chrome، Firefox، Safari یا Edge استفاده کنید', 'warning');
+            }
+        }
+
+        /* ========================================
+           Event Listeners
+           ======================================== */
+        function initializeEventListeners() {
+            document.addEventListener('fullscreenchange', handleFullscreenChange);
+            document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+            document.addEventListener('mozfullscreenchange', handleFullscreenChange);
+            document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            window.addEventListener('online', () => showToast('اتصال اینترنت برقرار شد', 'success'));
+            window.addEventListener('offline', () => showToast('اتصال اینترنت قطع شد', 'error'));
+            window.addEventListener('beforeunload', handleBeforeUnload);
+
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.addEventListener('transitionend', (e) => {
+                    if (section.classList.contains('active') && e.propertyName === 'opacity') {
+                        const firstInput = section.querySelector('.form-input');
+                        if (firstInput && document.activeElement !== firstInput) {
+                            firstInput.focus();
+                        }
+                    }
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                const menu = document.getElementById('hamburgerMenu');
+                const hamburgerBtns = document.querySelectorAll('.hamburger-btn');
+                let isHamburgerBtn = false;
+                hamburgerBtns.forEach(btn => {
+                    if (btn.contains(e.target)) {
+                        isHamburgerBtn = true;
+                    }
+                });
+                if (menu.classList.contains('active') && !menu.contains(e.target) && !isHamburgerBtn) {
+                    toggleHamburgerMenu();
+                }
+            });
+        }
+
+        /* ========================================
+           Local Storage Management
+           ======================================== */
+        function loadStoredData() {
+            const storedRoomInfo = localStorage.getItem('roomInfo');
+            const storedUserInfo = localStorage.getItem('userInfo');
+            if (storedRoomInfo && storedUserInfo) {
+                roomInfo = JSON.parse(storedRoomInfo);
+                userInfo = JSON.parse(storedUserInfo);
+                if (userInfo.role === 'teacher') {
+                    document.getElementById('teacherName').value = userInfo.name || '';
+                    document.getElementById('className').value = roomInfo.className || '';
+                    document.getElementById('roomId').value = roomInfo.roomId || '';
+                    document.getElementById('roomPassword').value = roomInfo.password || '';
+                } else if (userInfo.role === 'student') {
+                    document.getElementById('studentName').value = userInfo.name || '';
+                    document.getElementById('studentRoomId').value = roomInfo.roomId || '';
+                    document.getElementById('studentRoomPassword').value = roomInfo.password || '';
+                }
+            }
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('roomInfo', JSON.stringify(roomInfo));
+            localStorage.setItem('userInfo', JSON.stringify(userInfo));
+        }
+
+        function saveClassHistory() {
+            if (currentRole === 'teacher') {
+                let teacherClasses = JSON.parse(localStorage.getItem('teacherClasses') || '[]');
+                teacherClasses = teacherClasses.filter(cls => cls.roomId !== roomInfo.roomId);
+                teacherClasses.unshift({
+                    className: roomInfo.className,
+                    roomId: roomInfo.roomId,
+                    password: roomInfo.password,
+                    teacherName: userInfo.name
+                });
+                if (teacherClasses.length > 10) teacherClasses = teacherClasses.slice(0, 10);
+                localStorage.setItem('teacherClasses', JSON.stringify(teacherClasses));
+            } else if (currentRole === 'student') {
+                let studentClasses = JSON.parse(localStorage.getItem('studentClasses') || '[]');
+                studentClasses = studentClasses.filter(cls => cls.roomId !== roomInfo.roomId);
+                studentClasses.unshift({
+                    roomId: roomInfo.roomId,
+                    password: roomInfo.password,
+                    studentName: userInfo.name
+                });
+                if (studentClasses.length > 10) studentClasses = studentClasses.slice(0, 10);
+                localStorage.setItem('studentClasses', JSON.stringify(studentClasses));
+            }
+        }
+
+        function populateClassHistory() {
+            const teacherSelect = document.getElementById('teacherClassHistory');
+            const studentSelect = document.getElementById('studentClassHistory');
+            
+            const teacherClasses = JSON.parse(localStorage.getItem('teacherClasses') || '[]');
+            teacherSelect.innerHTML = '<option value="">انتخاب کلاس قبلی (اختیاری)</option>';
+            teacherClasses.forEach(cls => {
+                const option = document.createElement('option');
+                option.value = cls.roomId;
+                option.textContent = `${cls.className} (${cls.teacherName})`;
+                teacherSelect.appendChild(option);
+            });
+
+            const studentClasses = JSON.parse(localStorage.getItem('studentClasses') || '[]');
+            studentSelect.innerHTML = '<option value="">انتخاب کلاس قبلی (اختیاری)</option>';
+            studentClasses.forEach(cls => {
+                const option = document.createElement('option');
+                option.value = cls.roomId;
+                option.textContent = `${cls.roomId} (${cls.studentName})`;
+                studentSelect.appendChild(option);
+            });
+        }
+
+        function loadTeacherClass() {
+            const selectedRoomId = document.getElementById('teacherClassHistory').value;
+            if (!selectedRoomId) {
+                document.getElementById('teacherName').value = '';
+                document.getElementById('className').value = '';
+                document.getElementById('roomId').value = '';
+                document.getElementById('roomPassword').value = '';
+                return;
+            }
+            const teacherClasses = JSON.parse(localStorage.getItem('teacherClasses') || '[]');
+            const selectedClass = teacherClasses.find(cls => cls.roomId === selectedRoomId);
+            if (selectedClass) {
+                document.getElementById('teacherName').value = selectedClass.teacherName || '';
+                document.getElementById('className').value = selectedClass.className || '';
+                document.getElementById('roomId').value = selectedClass.roomId || '';
+                document.getElementById('roomPassword').value = selectedClass.password || '';
+            }
+        }
+
+        function loadStudentClass() {
+            const selectedRoomId = document.getElementById('studentClassHistory').value;
+            if (!selectedRoomId) {
+                document.getElementById('studentName').value = '';
+                document.getElementById('studentRoomId').value = '';
+                document.getElementById('studentRoomPassword').value = '';
+                return;
+            }
+            const studentClasses = JSON.parse(localStorage.getItem('studentClasses') || '[]');
+            const selectedClass = studentClasses.find(cls => cls.roomId === selectedRoomId);
+            if (selectedClass) {
+                document.getElementById('studentName').value = selectedClass.studentName || '';
+                document.getElementById('studentRoomId').value = selectedClass.roomId || '';
+                document.getElementById('studentRoomPassword').value = selectedClass.password || '';
+            }
+        }
+
+        /* ========================================
+           Role Selection & Room Management
+           ======================================== */
+        function selectRole(role) {
+            currentRole = role;
+            document.getElementById('roleSelection').style.display = 'none';
+            
+            if (role === 'teacher') {
+                document.getElementById('teacherForm').classList.add('active');
+                generateRoomId();
+            } else {
+                document.getElementById('studentForm').classList.add('active');
+            }
+        }
+
+        function generateRoomId() {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let roomId = 'class';
+            for (let i = 0; i < 8; i++) {
+                roomId += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('roomId').value = roomId;
+        }
+
+        function validateRoomId(input) {
+            const value = input.value;
+            const regex = /^[a-zA-Z0-9]{6,}$/;
+            const errorElement = document.getElementById('roomIdError');
+            
+            if (!regex.test(value)) {
+                input.classList.add('error');
+                errorElement.classList.add('show');
+                input.value = value.replace(/[^a-zA-Z0-9]/g, '');
+            } else {
+                input.classList.remove('error');
+                errorElement.classList.remove('show');
+            }
+        }
+
+        function validateClassName(input) {
+            const value = input.value;
+            const regex = /^[a-zA-Z0-9]+$/;
+            const errorElement = document.getElementById('classNameError');
+            
+            if (!regex.test(value)) {
+                input.classList.add('error');
+                errorElement.classList.add('show');
+                input.value = value.replace(/[^a-zA-Z0-9]/g, '');
+            } else {
+                input.classList.remove('error');
+                errorElement.classList.remove('show');
+            }
+        }
+
+        function validatePassword(input) {
+            const value = input.value;
+            const errorElement = document.getElementById('roomPasswordError');
+            let regex = isSimplePassword ? /^[a-zA-Z0-9]{4,}$/ : /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
+            
+            if (!regex.test(value)) {
+                input.classList.add('error');
+                errorElement.classList.add('show');
+            } else {
+                input.classList.remove('error');
+                errorElement.classList.remove('show');
+            }
+        }
+
+        function togglePasswordMode() {
+            isSimplePassword = document.getElementById('simplePassword').checked;
+            const passwordInput = document.getElementById('roomPassword');
+            const helpText = document.getElementById('roomPasswordHelp');
+            const errorElement = document.getElementById('roomPasswordError');
+            
+            if (isSimplePassword) {
+                helpText.textContent = 'رمز عبور حداقل ۴ کاراکتر، فقط حروف و اعداد';
+                errorElement.textContent = 'رمز عبور باید حداقل ۴ کاراکتر و فقط شامل حروف و اعداد باشد';
+            } else {
+                helpText.textContent = 'رمز عبور حداقل ۸ کاراکتر با ترکیبی از حروف و اعداد';
+                errorElement.textContent = 'رمز عبور باید حداقل ۸ کاراکتر و شامل حروف و اعداد باشد';
+            }
+            
+            validatePassword(passwordInput);
+        }
+
+        function toggleRoomMode() {
+            isMinimalRoom = document.getElementById('minimalRoom').checked;
+        }
+
+        function backToRoleSelection() {
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('roleSelection').style.display = 'block';
+            currentRole = null;
+            document.getElementById('roleSelection').querySelector('.role-btn').focus();
+        }
+
+        /* ========================================
+           Hamburger Menu Management
+           ======================================== */
+        function toggleHamburgerMenu() {
+            const menu = document.getElementById('hamburgerMenu');
+            menu.classList.toggle('active');
+        }
+
+        function updateHamburgerMenu() {
+            if (userInfo.role === 'teacher') {
+                document.getElementById('teacherInfoBox').style.display = 'block';
+                document.getElementById('menuRoomId').textContent = roomInfo.roomId || '';
+                document.getElementById('menuRoomPassword').textContent = roomInfo.password || '';
+                directLink = `${SERVER_URL}/?room=${roomInfo.roomId}&p=${roomInfo.password}&sl&broadcast`;
+            } else {
+                document.getElementById('teacherInfoBox').style.display = 'none';
+            }
+        }
+
+        /* ========================================
+           Classroom Creation & Joining
+           ======================================== */
+        function createClassroom() {
+            const teacherName = document.getElementById('teacherName').value.trim();
+            const className = document.getElementById('className').value.trim();
+            const roomId = document.getElementById('roomId').value.trim();
+            const password = document.getElementById('roomPassword').value.trim();
+            
+            if (!teacherName || !className || !roomId || !password) {
+                showToast('لطفاً همه فیلدهای اجباری را پر کنید', 'error');
+                return;
+            }
+            
+            const roomIdRegex = /^[a-zA-Z0-9]{6,}$/;
+            if (!roomIdRegex.test(roomId)) {
+                showToast('شناسه اتاق باید حداقل ۶ کاراکتر و فقط شامل حروف انگلیسی و اعداد باشد', 'error');
+                return;
+            }
+
+            const classNameRegex = /^[a-zA-Z0-9]+$/;
+            if (!classNameRegex.test(className)) {
+                showToast('نام کلاس باید فقط شامل حروف انگلیسی و اعداد باشد', 'error');
+                return;
+            }
+
+            const passwordRegex = isSimplePassword ? /^[a-zA-Z0-9]{4,}$/ : /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
+            if (!passwordRegex.test(password)) {
+                showToast(isSimplePassword 
+                    ? 'رمز عبور باید حداقل ۴ کاراکتر و فقط شامل حروف و اعداد باشد' 
+                    : 'رمز عبور باید حداقل ۸ کاراکتر و شامل حروف و اعداد باشد', 'error');
+                return;
+            }
+            
+            roomInfo = {
+                roomId: roomId,
+                password: password,
+                className: className,
+                teacherName: teacherName
+            };
+            
+            userInfo = {
+                name: teacherName,
+                role: 'teacher'
+            };
+            
+            saveToLocalStorage();
+            saveClassHistory();
+            populateClassHistory();
+            
+            document.getElementById('roomIdDisplay').textContent = roomId;
+            document.getElementById('roomPassDisplay').textContent = password;
+            document.getElementById('successMessage').style.display = 'block';
+            
+            setTimeout(() => {
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+            
+            showToast('کلاس با موفقیت ایجاد شد!', 'success');
+        }
+
+        function enterClassAsTeacher() {
+            showLoading(true);
+            
+            fetch(SERVER_URL, { method: 'HEAD', mode: 'no-cors' })
+                .then(() => {
+                    document.getElementById('mainHeader').style.display = 'none';
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('classroomContainer').classList.add('active');
+                    document.getElementById('classroomHeader').style.display = 'flex';
+                    
+                    document.getElementById('classNameDisplay').textContent = roomInfo.className;
+                    document.getElementById('userNameDisplay').textContent = userInfo.name;
+                    document.getElementById('userRoleDisplay').className = 'user-role teacher';
+                    document.getElementById('userRoleDisplay').innerHTML = `
+                        <i class="fas fa-chalkboard-teacher"></i> ${userInfo.name} (استاد)
+                    `;
+                    
+                    document.getElementById('videoLabelText').textContent = `استاد: ${userInfo.name}`;
+                    document.getElementById('videoLabel').style.background = 'var(--teacher-color)';
+                    
+                    let teacherUrl = `${SERVER_URL}/?proxy&director=${roomInfo.roomId}&password=${roomInfo.password}&showdirector`;
+                    if (isMinimalRoom) {
+                        teacherUrl += '&minidirector';
+                    }
+                    document.getElementById('mainVideoFrame').src = teacherUrl;
+                    
+                    updateHamburgerMenu();
+                    
+                    // نمایش دکمه تخته وایت برد برای استاد بعد از لود iframe
+                    setTimeout(() => {
+                        const whiteboardBtn = document.getElementById('whiteboardBtn');
+                        whiteboardBtn.classList.add('show');
+                    }, 1000);
+                    
+                    startClassTimer();
+                    
+                    showLoading(false);
+                    showToast('به کلاس خوش آمدید!', 'success');
+                })
+                .catch(() => {
+                    showLoading(false);
+                    showToast('خطا در اتصال به سرور. لطفاً بعداً تلاش کنید.', 'error');
+                });
+        }
+
+        function joinClassroom() {
+            const studentName = document.getElementById('studentName').value.trim();
+            const roomId = document.getElementById('studentRoomId').value.trim();
+            const password = document.getElementById('studentRoomPassword').value.trim();
+            
+            if (!studentName || !roomId || !password) {
+                showToast('لطفاً همه فیلدها را پر کنید', 'error');
+                document.getElementById('studentRoomPasswordError').classList.add('show');
+                return;
+            } else {
+                document.getElementById('studentRoomPasswordError').classList.remove('show');
+            }
+            
+            roomInfo = {
+                roomId: roomId,
+                password: password
+            };
+            
+            userInfo = {
+                name: studentName,
+                role: 'student'
+            };
+            
+            saveToLocalStorage();
+            saveClassHistory();
+            populateClassHistory();
+            
+            showLoading(true);
+            
+            fetch(SERVER_URL, { method: 'HEAD', mode: 'no-cors' })
+                .then(() => {
+                    document.getElementById('mainHeader').style.display = 'none';
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('classroomContainer').classList.add('active');
+                    document.getElementById('classroomHeader').style.display = 'flex';
+                    
+                    document.getElementById('classNameDisplay').textContent = `کلاس ${roomInfo.roomId}`;
+                    document.getElementById('userNameDisplay').textContent = userInfo.name;
+                    document.getElementById('userRoleDisplay').className = 'user-role student';
+                    document.getElementById('userRoleDisplay').innerHTML = `
+                        <i class="fas fa-user-graduate"></i> ${userInfo.name} (دانش‌آموز)
+                    `;
+                    
+                    document.getElementById('videoLabelText').textContent = `دانش‌آموز: ${userInfo.name}`;
+                    document.getElementById('videoLabel').style.background = 'var(--student-color)';
+                    
+                    const studentUrl = `${SERVER_URL}/?room=${roomInfo.roomId}&p=${roomInfo.password}&sl&broadcast`;
+                    document.getElementById('mainVideoFrame').src = studentUrl;
+                    
+                    updateHamburgerMenu();
+                    
+                    // مخفی کردن دکمه تخته وایت برد برای دانش آموز
+                    const whiteboardBtn = document.getElementById('whiteboardBtn');
+                    whiteboardBtn.classList.remove('show');
+                    
+                    startClassTimer();
+                    
+                    showLoading(false);
+                    showToast('به کلاس خوش آمدید!', 'success');
+                })
+                .catch(() => {
+                    showLoading(false);
+                    showToast('خطا در اتصال به سرور. لطفاً بعداً تلاش کنید.', 'error');
+                });
+        }
+
+        /* ========================================
+           Whiteboard Function - Opens in New Tab
+           ======================================== */
+        function openWhiteboardNewTab() {
+            if (userInfo.role !== 'teacher') {
+                showToast('فقط اساتید می‌توانند از تخته وایت برد استفاده کنند', 'warning');
+                return;
+            }
+            
+            const whiteboardUrl = 'https://server.remotevm.ir/whiteboard';
+            const newTab = window.open(whiteboardUrl, '_blank');
+            
+            if (newTab) {
+                showToast('تخته وایت برد در پنجره جدید باز شد', 'success');
+            } else {
+                showToast('لطفاً popup blocker مرورگر را غیرفعال کنید', 'error');
+            }
+        }
+
+        /* ========================================
+           Fullscreen Management
+           ======================================== */
+        function toggleFullscreen() {
+            const iframe = document.getElementById('mainVideoFrame');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const fullscreenIcon = document.getElementById('fullscreenIcon');
+            const classroomHeader = document.getElementById('classroomHeader');
+            const classroomContainer = document.getElementById('classroomContainer');
+            
+            if (!isFullscreen) {
+                if (iframe.requestFullscreen) {
+                    iframe.requestFullscreen();
+                } else if (iframe.webkitRequestFullscreen) {
+                    iframe.webkitRequestFullscreen();
+                } else if (iframe.msRequestFullscreen) {
+                    iframe.msRequestFullscreen();
+                } else if (iframe.mozRequestFullScreen) {
+                    iframe.mozRequestFullScreen();
+                }
+                
+                fullscreenBtn.classList.add('exit-fullscreen');
+                fullscreenIcon.className = 'fas fa-compress';
+                classroomHeader.classList.add('hide-in-fullscreen');
+                classroomContainer.classList.add('fullscreen-mode');
+                
+                isFullscreen = true;
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                }
+                
+                fullscreenBtn.classList.remove('exit-fullscreen');
+                fullscreenIcon.className = 'fas fa-expand';
+                classroomHeader.classList.remove('hide-in-fullscreen');
+                classroomContainer.classList.remove('fullscreen-mode');
+                
+                isFullscreen = false;
+            }
+        }
+
+        function handleFullscreenChange() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement && 
+                !document.mozFullScreenElement && !document.msFullscreenElement) {
+                if (isFullscreen) {
+                    const fullscreenBtn = document.getElementById('fullscreenBtn');
+                    const fullscreenIcon = document.getElementById('fullscreenIcon');
+                    const classroomHeader = document.getElementById('classroomHeader');
+                    const classroomContainer = document.getElementById('classroomContainer');
+                    
+                    fullscreenBtn.classList.remove('exit-fullscreen');
+                    fullscreenIcon.className = 'fas fa-expand';
+                    classroomHeader.classList.remove('hide-in-fullscreen');
+                    classroomContainer.classList.remove('fullscreen-mode');
+                    
+                    isFullscreen = false;
+                }
+            }
+        }
+
+        /* ========================================
+           Timer Management
+           ======================================== */
+        function startClassTimer() {
+            classStartTime = Date.now();
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - classStartTime) / 1000);
+                const hours = Math.floor(elapsed / 3600);
+                const minutes = Math.floor((elapsed % 3600) / 60);
+                const seconds = elapsed % 60;
+                
+                document.getElementById('classTimer').textContent = 
+                    `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /* ========================================
+           Utility Functions
+           ======================================== */
+        function copyText(elementId) {
+            let text;
+            if (elementId === 'menuDirectLink') {
+                text = directLink;
+            } else {
+                text = document.getElementById(elementId).textContent;
+            }
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('متن کپی شد!', 'success'))
+                    .catch(() => {
+                        fallbackCopyText(text);
+                        showToast('خطا در کپی کردن متن', 'error');
+                    });
+            } else {
+                fallbackCopyText(text);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast('متن کپی شد!', 'success');
+            } catch (err) {
+                showToast('خطا در کپی کردن متن', 'error');
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        function leaveClass() {
+            if (confirm('آیا از خروج از کلاس اطمینان دارید؟')) {
+                if (isFullscreen) {
+                    toggleFullscreen();
+                }
+                
+                const menu = document.getElementById('hamburgerMenu');
+                menu.classList.remove('active');
+                
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+                
+                document.getElementById('mainVideoFrame').src = '';
+                
+                document.getElementById('classroomContainer').classList.remove('active');
+                document.getElementById('classroomHeader').style.display = 'none';
+                document.getElementById('mainHeader').style.display = 'flex';
+                document.getElementById('loginScreen').style.display = 'flex';
+                
+                document.getElementById('teacherForm').classList.remove('active');
+                document.getElementById('studentForm').classList.remove('active');
+                document.getElementById('successMessage').style.display = 'none';
+                document.getElementById('roleSelection').style.display = 'block';
+                
+                document.querySelectorAll('.form-input').forEach(input => input.value = '');
+                
+                // مخفی کردن دکمه تخته وایت برد
+                const whiteboardBtn = document.getElementById('whiteboardBtn');
+                whiteboardBtn.classList.remove('show');
+                
+                currentRole = null;
+                roomInfo = {};
+                userInfo = {};
+                classStartTime = null;
+                directLink = '';
+                
+                showToast('شما از کلاس خارج شدید', 'success');
+                localStorage.removeItem('roomInfo');
+                localStorage.removeItem('userInfo');
+            }
+        }
+
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            if (show) {
+                overlay.classList.add('active');
+            } else {
+                overlay.classList.remove('active');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toast.style.background = 'var(--danger)';
+            } else if (type === 'warning') {
+                toast.style.background = 'var(--warning)';
+            } else {
+                toast.style.background = 'var(--success)';
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        /* ========================================
+           Event Handlers
+           ======================================== */
+        function handleKeyboardShortcuts(e) {
+            if (e.key === 'F11') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+            
+            if (e.key === 'Escape') {
+                if (isFullscreen) {
+                    toggleFullscreen();
+                }
+                const menu = document.getElementById('hamburgerMenu');
+                if (menu.classList.contains('active')) {
+                    toggleHamburgerMenu();
+                }
+            }
+        }
+
+        function handleVisibilityChange() {
+            if (document.hidden) {
+                console.log('User switched tabs');
+            } else {
+                console.log('User returned to class');
+            }
+        }
+
+        function handleBeforeUnload(e) {
+            if (document.getElementById('classroomContainer').classList.contains('active')) {
+                e.preventDefault();
+                e.returnValue = 'آیا از خروج از کلاس اطمینان دارید؟';
+            }
+        }
+    </script>
+</body>
+</html>
