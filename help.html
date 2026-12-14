@@ -402,7 +402,20 @@
                 display: block;
             }
         }
-    </style>
+    
+/* RemoteVM shared navigation visual system (redesign-gpt) */
+.guide-header{background:rgba(9,20,43,.92);border-bottom:1px solid rgba(0,191,255,.28);box-shadow:0 8px 28px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.menu-btn{width:44px;height:44px;border:1px solid rgba(0,191,255,.38);border-radius:13px;color:#42d9ff;background:linear-gradient(145deg,rgba(0,191,255,.14),rgba(99,102,241,.12));box-shadow:0 5px 22px rgba(0,191,255,.10);margin:0}
+.side-menu{top:0;right:0;width:min(86vw,340px);max-width:100%;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:82px 20px 24px;box-sizing:border-box;border-left:1px solid rgba(0,191,255,.34);background:linear-gradient(155deg,rgba(9,20,43,.98),rgba(9,12,30,.99));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:-18px 0 55px rgba(0,0,0,.42);transition:right .32s cubic-bezier(.2,.75,.25,1);z-index:1200}
+.menu-items{display:grid;gap:9px}
+.menu-items li{margin:0}
+.menu-items a{min-height:48px;box-sizing:border-box;gap:13px;padding:11px 14px;border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.025);line-height:1.6}
+.menu-items a i{flex:0 0 21px;width:21px;text-align:center;color:#28c9f5}
+.menu-items a:hover{background:rgba(0,191,255,.11);border-color:rgba(0,191,255,.25);transform:translateX(-3px)}
+.menu-items a:focus-visible,.menu-btn:focus-visible{outline:2px solid #00bfff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.side-menu,.menu-items a,.menu-btn{transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
     <header class="guide-header" id="mainHeader">
@@ -419,13 +432,19 @@
 
     <div class="side-menu" id="sideMenu" tabindex="-1">
         <ul class="menu-items">
-            <li><a href="https://remotevm.ir" target="_blank" rel="noopener noreferrer" aria-label="صفحه اصلی"><i class="fas fa-home"></i> خانه</a></li>
-            <li><a href="https://server.remotevm.ir/whiteboard" target="_blank" rel="noopener noreferrer" aria-label="تخته وایت برد با قابلیت screen share"><i class="fas fa-question-circle"></i> وایت برد</a></li>
-            <li><a href="https://seccam.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> Security Cam</a></li>
-            <li><a href="https://call.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-chalkboard-teacher"></i> ویدیو کال</a></li>
-            <li><a href="https://webcam.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-mobile-alt"></i> Phone to Webcam</a></li>
-            <li><a href="https://remotevm.ir/product" target="_blank" rel="noopener noreferrer"><i class="fas fa-box-open"></i> محصولات</a></li>
-        </ul>
+<li><a href="https://remotevm.ir/" target="_blank" rel="noopener noreferrer"><i class="fas fa-home"></i> خانه</a></li>
+<li><a href="https://remotevm.ir/remotevm-tut.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-book"></i> راهنمای RemoteVM</a></li>
+<li><a href="https://class.remotevm.ir/help.html" aria-current="page"><i class="fas fa-graduation-cap"></i> راهنمای کلاس آنلاین</a></li>
+<li><a href="https://call.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-video"></i> تماس تصویری</a></li>
+<li><a href="https://webcam.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-mobile-alt"></i> Phone to Webcam</a></li>
+<li><a href="https://server.remotevm.ir/whiteboard" target="_blank" rel="noopener noreferrer"><i class="fas fa-chalkboard"></i> وایت‌برد آنلاین</a></li>
+<li><a href="https://seccam.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> Security Cam</a></li>
+<li><a href="https://room.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-users-cog"></i> پنل حرفه‌ای</a></li>
+<li><a href="https://class.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-chalkboard-teacher"></i> ساخت کلاس آنلاین</a></li>
+<li><a href="https://linkgen.remotevm.ir/" target="_blank" rel="noopener noreferrer"><i class="fas fa-link"></i> مولد لینک</a></li>
+<li><a href="https://remotevm.ir/product" target="_blank" rel="noopener noreferrer"><i class="fas fa-box-open"></i> محصولات</a></li>
+<li><a href="https://about.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+</ul>
     </div>
 
     <div class="guide-container">
