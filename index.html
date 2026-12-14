@@ -1566,7 +1566,9 @@ header.main-header{justify-content:space-between}
            ======================================== */
         function toggleHamburgerMenu() {
             const menu = document.getElementById('hamburgerMenu');
-            menu.classList.toggle('active');
+            const isOpen = menu.classList.toggle('active');
+            document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', String(isOpen)));
+            document.body.style.overflow = isOpen ? 'hidden' : '';
         }
 
         document.addEventListener('keydown', function(event) {
