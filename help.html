@@ -415,6 +415,14 @@
 .menu-items a:focus-visible,.menu-btn:focus-visible{outline:2px solid #00bfff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.side-menu,.menu-items a,.menu-btn{transition-duration:.01ms!important}}
 
+
+/* Menu visibility and mobile close-control fix */
+.side-menu{position:fixed!important;top:0!important;right:0!important;left:auto!important;transform:translateX(105%);visibility:hidden;pointer-events:none;width:min(86vw,340px);height:100vh;height:100dvh;transition:transform .28s ease,visibility .28s ease!important;z-index:1200;padding:18px 18px 24px}
+.side-menu.active{right:0!important;transform:translateX(0);visibility:visible;pointer-events:auto}
+.side-menu-close{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 14px;padding:8px 13px;border:1px solid rgba(0,191,255,.4);border-radius:12px;background:rgba(0,191,255,.12);color:#e8f7ff;font:inherit;cursor:pointer}
+.side-menu-close:hover{background:rgba(0,191,255,.24)}
+@media(max-width:600px){.side-menu{width:min(88vw,340px)}}
+
 </style>
 </head>
 <body>
@@ -431,6 +439,7 @@
     </header>
 
     <div class="side-menu" id="sideMenu" tabindex="-1">
+        <button type="button" class="side-menu-close" onclick="toggleSideMenu()" aria-label="بستن منو"><i class="fas fa-times" aria-hidden="true"></i><span>بستن منو</span></button>
         <ul class="menu-items">
 <li><a href="https://remotevm.ir/" target="_blank" rel="noopener noreferrer"><i class="fas fa-home"></i> خانه</a></li>
 <li><a href="https://remotevm.ir/remotevm-tut.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-book"></i> راهنمای RemoteVM</a></li>
@@ -606,6 +615,15 @@
                 menuBtn.setAttribute('aria-expanded', 'false');
             }
         }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && document.getElementById('sideMenu').classList.contains('active')) {
+                document.getElementById('sideMenu').classList.remove('active');
+                document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                document.querySelector('.menu-btn').focus();
+            }
+        });
 
         document.querySelectorAll('.menu-items a').forEach(link => {
             link.addEventListener('click', () => {
