@@ -1,0 +1,31 @@
+name: V3 Lifecycle Regression
+
+on:
+  push:
+    branches:
+      - V3
+    paths:
+      - 'index.html'
+      - 'assets/js/v3-iframe-lifecycle.js'
+      - 'assets/js/v3-iframe-api.js'
+      - 'tests/iframe-lifecycle.test.mjs'
+      - '.github/workflows/v3-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iframe-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout V3
+        uses: actions/checkout@v4
+        with:
+          ref: V3
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run iframe lifecycle regression tests
+        run: node --test tests/iframe-lifecycle.test.mjs
