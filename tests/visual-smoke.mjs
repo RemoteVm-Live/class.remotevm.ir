@@ -67,11 +67,23 @@ try {
       await page.locator('.role-btn.teacher').click();
       await page.waitForTimeout(600);
       record(`${viewport.name} teacher form opens`, await page.locator('#teacherForm').isVisible());
+      const teacherBounds = await page.evaluate(() => {
+        const form = document.getElementById('teacherForm').getBoundingClientRect();
+        const shell = document.querySelector('.entry-shell').getBoundingClientRect();
+        return { formBottom: form.bottom, shellBottom: shell.bottom, pageHeight: document.documentElement.scrollHeight };
+      });
+      record(`${viewport.name} teacher form is not clipped`, teacherBounds.formBottom <= teacherBounds.shellBottom + 1 && teacherBounds.shellBottom <= teacherBounds.pageHeight + 1, JSON.stringify(teacherBounds));
       await page.screenshot({ path: resolve(output, `teacher-form-${viewport.name}.png`), fullPage: true });
       await page.locator('#teacherForm .btn-secondary').click();
       await page.locator('.role-btn.student').click();
       await page.waitForTimeout(600);
       record(`${viewport.name} student form opens`, await page.locator('#studentForm').isVisible());
+      const studentBounds = await page.evaluate(() => {
+        const form = document.getElementById('studentForm').getBoundingClientRect();
+        const shell = document.querySelector('.entry-shell').getBoundingClientRect();
+        return { formBottom: form.bottom, shellBottom: shell.bottom, pageHeight: document.documentElement.scrollHeight };
+      });
+      record(`${viewport.name} student form is not clipped`, studentBounds.formBottom <= studentBounds.shellBottom + 1 && studentBounds.shellBottom <= studentBounds.pageHeight + 1, JSON.stringify(studentBounds));
       await page.screenshot({ path: resolve(output, `student-form-${viewport.name}.png`), fullPage: true });
 
       await page.evaluate(() => {
