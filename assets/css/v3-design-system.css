@@ -348,3 +348,208 @@ header.classroom-header {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Phase 7 — RemoteVM Call-inspired dark signature for Class.
+   Presentation-only overrides: all role, form, storage, URL and room logic stays intact. */
+:root {
+  color-scheme: dark;
+  --rv3-canvas: #050a11;
+  --rv3-surface: #0b1722;
+  --rv3-surface-subtle: #0d1c29;
+  --rv3-surface-raised: #10212d;
+  --rv3-ink: #effaff;
+  --rv3-ink-muted: #a3b7c5;
+  --rv3-ink-soft: #8299a9;
+  --rv3-line: rgba(137, 199, 220, .17);
+  --rv3-line-strong: rgba(137, 199, 220, .3);
+  --rv3-navy: #102b3a;
+  --rv3-navy-hover: #174357;
+  --rv3-cyan: #50e4ef;
+  --rv3-cyan-soft: rgba(80, 228, 239, .1);
+  --rv3-teacher: #e8ad58;
+  --rv3-teacher-soft: rgba(232, 173, 88, .1);
+  --rv3-student: #50e4ef;
+  --rv3-student-soft: rgba(80, 228, 239, .1);
+  --rv3-success: #79f2c0;
+  --rv3-danger: #ff777f;
+  --rv3-warning: #e8ad58;
+  --rv3-shadow-sm: 0 5px 18px rgba(0, 0, 0, .22);
+  --rv3-shadow-md: 0 14px 38px rgba(0, 0, 0, .3);
+  --rv3-shadow-lg: 0 24px 72px rgba(0, 0, 0, .38);
+  --primary-color: var(--rv3-cyan);
+  --secondary-color: #24b8c7;
+  --dark-bg: var(--rv3-canvas);
+  --card-bg: var(--rv3-surface);
+  --text-primary: var(--rv3-ink);
+  --text-secondary: var(--rv3-ink-muted);
+  --border-color: var(--rv3-line);
+  --success: var(--rv3-success);
+  --warning: var(--rv3-warning);
+  --danger: var(--rv3-danger);
+  --info: var(--rv3-cyan);
+  --teacher-color: var(--rv3-teacher);
+  --student-color: var(--rv3-student);
+}
+
+html,
+body {
+  color: var(--rv3-ink);
+  background: var(--rv3-canvas);
+}
+
+header.main-header,
+header.classroom-header {
+  color: var(--rv3-ink);
+  background: rgba(5, 10, 17, .88);
+  border-color: var(--rv3-line);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .2);
+}
+
+.main-header .site-brand { color: var(--rv3-ink); }
+.main-header .site-brand i { color: var(--rv3-cyan); }
+
+.hamburger-btn {
+  color: var(--rv3-cyan);
+  background: linear-gradient(145deg, rgba(80, 228, 239, .12), rgba(157, 140, 255, .07));
+  border-color: var(--rv3-line-strong);
+}
+.hamburger-btn:hover {
+  color: #fff;
+  background: rgba(80, 228, 239, .18);
+  border-color: rgba(80, 228, 239, .55);
+}
+
+.hamburger-menu {
+  color: var(--rv3-ink);
+  background: rgba(8, 19, 29, .98);
+  border-color: var(--rv3-line);
+  box-shadow: -18px 0 55px rgba(0, 0, 0, .48);
+}
+.menu-items a {
+  color: var(--rv3-ink);
+  background: rgba(255, 255, 255, .035);
+}
+.menu-items a:hover {
+  color: #fff;
+  background: rgba(80, 228, 239, .1);
+  border-color: rgba(80, 228, 239, .24);
+}
+.hamburger-menu-close {
+  color: var(--rv3-ink);
+  background: rgba(80, 228, 239, .1);
+  border-color: rgba(80, 228, 239, .25);
+}
+.teacher-info-box {
+  color: var(--rv3-ink);
+  background: rgba(232, 173, 88, .08);
+  border-color: rgba(232, 173, 88, .25);
+}
+.teacher-info-value { color: var(--rv3-teacher); }
+
+.login-container {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(80, 228, 239, .09), transparent 38%),
+    radial-gradient(ellipse at 88% 82%, rgba(157, 140, 255, .07), transparent 34%),
+    var(--rv3-canvas);
+}
+.login-card {
+  color: var(--rv3-ink);
+  background: linear-gradient(145deg, rgba(13, 29, 42, .98), rgba(8, 19, 29, .98));
+  border-color: var(--rv3-line);
+  box-shadow: var(--rv3-shadow-lg);
+}
+.login-header {
+  color: var(--rv3-ink);
+  background: linear-gradient(145deg, rgba(80, 228, 239, .075), rgba(16, 33, 45, .7));
+  border-color: var(--rv3-line);
+}
+.login-logo {
+  color: var(--rv3-cyan);
+  background: rgba(80, 228, 239, .1);
+  border-color: rgba(80, 228, 239, .2);
+}
+.login-title { color: var(--rv3-ink); }
+.login-subtitle,
+.role-btn p,
+.form-label,
+.help-text { color: var(--rv3-ink-muted); }
+
+.role-btn {
+  color: var(--rv3-ink);
+  background: linear-gradient(155deg, rgba(16, 33, 45, .92), rgba(9, 23, 34, .92));
+  border-color: var(--rv3-line);
+}
+.role-btn:hover {
+  color: var(--rv3-ink);
+  background: linear-gradient(155deg, rgba(20, 48, 61, .98), rgba(10, 30, 43, .98));
+  border-color: var(--rv3-line-strong);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .28), 0 0 0 1px rgba(80, 228, 239, .04);
+}
+.role-btn.teacher { border-color: rgba(232, 173, 88, .32); }
+.role-btn.teacher i { color: var(--rv3-teacher); background: rgba(232, 173, 88, .1); }
+.role-btn.teacher h3 { color: var(--rv3-teacher); }
+.role-btn.student { border-color: rgba(80, 228, 239, .28); }
+.role-btn.student i { color: var(--rv3-cyan); background: rgba(80, 228, 239, .1); }
+.role-btn.student h3 { color: var(--rv3-cyan); }
+
+.form-input,
+.form-select {
+  color: var(--rv3-ink);
+  background: #07131d;
+  border-color: var(--rv3-line-strong);
+}
+.form-input::placeholder { color: #78909f; }
+.form-input:focus,
+.form-select:focus {
+  color: #fff;
+  background: #091925;
+  border-color: var(--rv3-cyan);
+  box-shadow: 0 0 0 3px rgba(80, 228, 239, .13);
+}
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--rv3-ink);
+  box-shadow: 0 0 0 1000px #07131d inset;
+}
+
+.btn-primary,
+.copy-btn { color: #041116; background: var(--rv3-cyan); }
+.btn-primary:hover,
+.copy-btn:hover { color: #041116; background: #8af1f5; }
+.btn-secondary {
+  color: var(--rv3-ink);
+  background: rgba(255, 255, 255, .06);
+  border-color: var(--rv3-line-strong);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, .1); }
+.btn-success { color: #052018; background: var(--rv3-success); }
+.btn-danger { color: #fff; background: #b94f59; }
+
+#teacherForm > h2 { color: var(--rv3-teacher) !important; }
+#studentForm > h2 { color: var(--rv3-cyan) !important; }
+#teacherForm .success-section {
+  color: var(--rv3-ink);
+  background: rgba(121, 242, 192, .07);
+  border-color: rgba(121, 242, 192, .2);
+}
+#teacherForm .success-title,
+#teacherForm .info-label,
+#teacherForm .info-value { color: var(--rv3-ink); }
+#teacherForm .info-box {
+  background: rgba(5, 15, 23, .65);
+  border-color: var(--rv3-line);
+}
+#teacherForm .info-item { background: rgba(255, 255, 255, .035); }
+
+.classroom-container.active,
+.classroom-container .video-container,
+.classroom-container .video-iframe { background: #050a11; }
+
+@media (max-width: 760px) {
+  .login-header {
+    border-bottom-color: var(--rv3-line);
+    background: linear-gradient(145deg, rgba(80, 228, 239, .06), rgba(16, 33, 45, .55));
+  }
+}
