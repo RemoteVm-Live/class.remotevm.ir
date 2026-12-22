@@ -3,9 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const css = fs.readFileSync(new URL('../assets/css/v3-design-system.css', import.meta.url), 'utf8');
+const loginCss = fs.readFileSync(new URL('../assets/css/v3-login.css', import.meta.url), 'utf8');
+const classroomCss = fs.readFileSync(new URL('../assets/css/v3-classroom.css', import.meta.url), 'utf8');
+const responsiveCss = fs.readFileSync(new URL('../assets/css/v3-responsive.css', import.meta.url), 'utf8');
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const help = fs.readFileSync(new URL('../help.html', import.meta.url), 'utf8');
+const notFound = fs.readFileSync(new URL('../404.html', import.meta.url), 'utf8');
 
-test('Class V3 uses the approved RemoteVM dark signature tokens', () => {
+test('Class V3 uses the approved RemoteVM signature and semantic role tokens', () => {
   assert.match(css, /--rv3-canvas:\s*#050a11/i);
   assert.match(css, /--rv3-surface:\s*#0b1722/i);
   assert.match(css, /--rv3-cyan:\s*#50e4ef/i);
@@ -15,10 +20,39 @@ test('Class V3 uses the approved RemoteVM dark signature tokens', () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
-test('visual theme update preserves backend, role URL builders and storage contracts', () => {
+test('entry experience has a distinct responsive composition', () => {
+  assert.match(html, /class="entry-shell"/);
+  assert.match(html, /class="entry-story"/);
+  assert.match(html, /class="entry-signal"/);
+  assert.match(loginCss, /grid-template-columns:\s*minmax\(290px/);
+  assert.match(loginCss, /@media\(max-width:760px\)/);
+  assert.match(loginCss, /@media\(max-width:480px\)/);
+  assert.match(responsiveCss, /@media\(min-width:761px\) and \(max-width:1024px\)/);
+});
+
+test('existing teacher and student workflows retain their DOM contracts', () => {
+  for (const id of [
+    'roleSelection', 'teacherForm', 'studentForm', 'teacherClassHistory',
+    'teacherName', 'className', 'roomId', 'roomPassword', 'simplePassword',
+    'minimalRoom', 'successMessage', 'studentClassHistory', 'studentName',
+    'studentRoomId', 'studentRoomPassword', 'roomIdDisplay', 'roomPassDisplay'
+  ]) assert.ok(html.includes(`id="${id}"`), `missing required element: ${id}`);
+  assert.match(html, /id="whiteboardBtn" onclick="openWhiteboardNewTab\(\)"/);
+  assert.match(html, /id="mainVideoFrame"/);
+  assert.match(classroomCss, /\.classroom-container\.active/);
+});
+
+test('visual update preserves backend, role URL builders and storage contracts', () => {
   assert.match(html, /const SERVER_URL\s*=\s*['"]https:\/\/server\.online-exam\.ir['"]/);
   assert.match(html, /\$\{SERVER_URL\}\/\?proxy&director=\$\{roomInfo\.roomId\}&password=\$\{roomInfo\.password\}&showdirector/);
   assert.match(html, /\$\{SERVER_URL\}\/\?room=\$\{roomInfo\.roomId\}&p=\$\{roomInfo\.password\}&sl&broadcast/);
   assert.match(html, /localStorage\.removeItem\(['"]roomInfo['"]\)/);
   assert.match(html, /localStorage\.removeItem\(['"]userInfo['"]\)/);
+});
+
+test('help and not-found pages load the shared editorial design system', () => {
+  assert.match(help, /\/assets\/css\/v3-content\.css/);
+  assert.match(notFound, /\/assets\/css\/v3-content\.css/);
+  assert.match(notFound, /href="https:\/\/class\.remotevm\.ir"/);
+  assert.match(notFound, /href="https:\/\/class\.remotevm\.ir\/help\.html"/);
 });
