@@ -8,6 +8,9 @@ on:
       - 'index.html'
       - 'assets/js/v3-iframe-lifecycle.js'
       - 'assets/js/v3-iframe-api.js'
+      - 'assets/css/v3-design-system.css'
+      - 'assets/css/v3-login.css'
+      - 'tests/v3-design-system.test.mjs'
       - 'tests/iframe-lifecycle.test.mjs'
       - '.github/workflows/v3-regression.yml'
   workflow_dispatch:
@@ -28,4 +31,4 @@ jobs:
         with:
           node-version: 20
       - name: Run iframe lifecycle regression tests
-        run: node --test tests/iframe-lifecycle.test.mjs
+        run: node --test tests/*.test.mjs
