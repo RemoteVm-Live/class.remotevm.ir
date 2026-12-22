@@ -6,6 +6,7 @@ const css = fs.readFileSync(new URL('../assets/css/v3-design-system.css', import
 const loginCss = fs.readFileSync(new URL('../assets/css/v3-login.css', import.meta.url), 'utf8');
 const classroomCss = fs.readFileSync(new URL('../assets/css/v3-classroom.css', import.meta.url), 'utf8');
 const responsiveCss = fs.readFileSync(new URL('../assets/css/v3-responsive.css', import.meta.url), 'utf8');
+const redesignCss = fs.readFileSync(new URL('../assets/css/v3-redesign.css', import.meta.url), 'utf8');
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const help = fs.readFileSync(new URL('../help.html', import.meta.url), 'utf8');
 const notFound = fs.readFileSync(new URL('../404.html', import.meta.url), 'utf8');
@@ -55,4 +56,16 @@ test('help and not-found pages load the shared editorial design system', () => {
   assert.match(notFound, /\/assets\/css\/v3-content\.css/);
   assert.match(notFound, /href="https:\/\/class\.remotevm\.ir"/);
   assert.match(notFound, /href="https:\/\/class\.remotevm\.ir\/help\.html"/);
+});
+
+
+test('full V3 redesign replaces the legacy dark template with a grounded learning-studio system', () => {
+  assert.match(html, /assets\/css\/v3-redesign\.css/);
+  assert.match(redesignCss, /--rv3-canvas:\s*#f2f4f0/i);
+  assert.match(redesignCss, /--rv3-text:\s*#172c30/i);
+  assert.match(redesignCss, /\.entry-story\s*\{/);
+  assert.match(redesignCss, /\.classroom-container\.active/);
+  assert.match(redesignCss, /prefers-reduced-motion:\s*reduce/);
+  assert.match(redesignCss, /@media\(max-width:480px\)/);
+  assert.match(html, /const SERVER_URL\s*=\s*['"]https:\/\/server\.online-exam\.ir['"]/);
 });
