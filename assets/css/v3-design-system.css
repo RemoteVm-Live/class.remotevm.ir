@@ -1,555 +1,123 @@
-/* RemoteVM Class V3 — Design System
-   Phase 1: foundational tokens and shared primitives.
-   Intentionally presentation-only: no room URLs, storage, iframe, or application logic. */
-
-:root {
-  color-scheme: light;
-  --rv3-canvas: #f4f7fa;
-  --rv3-surface: #ffffff;
-  --rv3-surface-subtle: #f8fafc;
-  --rv3-surface-raised: #ffffff;
-  --rv3-ink: #17263b;
-  --rv3-ink-muted: #64748b;
-  --rv3-ink-soft: #8290a3;
-  --rv3-line: #dce4ec;
-  --rv3-line-strong: #c7d3df;
-  --rv3-navy: #142b46;
-  --rv3-navy-hover: #1d3b5d;
-  --rv3-cyan: #0891a8;
-  --rv3-cyan-soft: #e6f6f8;
-  --rv3-teacher: #b7791f;
-  --rv3-teacher-soft: #fff6e7;
-  --rv3-student: #087f91;
-  --rv3-student-soft: #e8f7f8;
-  --rv3-success: #16845b;
-  --rv3-danger: #c44747;
-  --rv3-warning: #b7791f;
-  --rv3-shadow-sm: 0 2px 8px rgba(20, 43, 70, .05);
-  --rv3-shadow-md: 0 12px 34px rgba(20, 43, 70, .09);
-  --rv3-shadow-lg: 0 22px 60px rgba(20, 43, 70, .13);
-  --rv3-radius-sm: 7px;
-  --rv3-radius-md: 12px;
-  --rv3-radius-lg: 18px;
-  --rv3-radius-xl: 24px;
-  --rv3-space-1: 4px;
-  --rv3-space-2: 8px;
-  --rv3-space-3: 12px;
-  --rv3-space-4: 16px;
-  --rv3-space-5: 20px;
-  --rv3-space-6: 24px;
-  --rv3-space-8: 32px;
-  --rv3-space-10: 40px;
-  --rv3-font-body: 'Vazirmatn', Tahoma, sans-serif;
-  --rv3-motion-fast: 140ms;
-  --rv3-motion-base: 220ms;
-  --rv3-ease: cubic-bezier(.2, .7, .2, 1);
-
-  /* Compatibility aliases for the existing application stylesheet. */
-  --primary-color: var(--rv3-navy);
-  --secondary-color: var(--rv3-navy-hover);
-  --dark-bg: var(--rv3-canvas);
-  --card-bg: var(--rv3-surface);
-  --text-primary: var(--rv3-ink);
-  --text-secondary: var(--rv3-ink-muted);
-  --border-color: var(--rv3-line);
-  --success: var(--rv3-success);
-  --warning: var(--rv3-warning);
-  --danger: var(--rv3-danger);
-  --info: var(--rv3-cyan);
-  --teacher-color: var(--rv3-teacher);
-  --student-color: var(--rv3-student);
-  --transition: all var(--rv3-motion-base) var(--rv3-ease);
-}
-
-html {
-  background: var(--rv3-canvas);
-  scroll-behavior: smooth;
-}
-
-body {
-  color: var(--rv3-ink);
-  background: var(--rv3-canvas);
-  font-family: var(--rv3-font-body);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-::selection {
-  color: #fff;
-  background: var(--rv3-cyan);
-}
-
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid rgba(8, 145, 168, .42);
-  outline-offset: 3px;
-}
-
-button, input, select, textarea {
-  font: inherit;
-}
-
-header.main-header,
-header.classroom-header {
-  color: var(--rv3-ink);
-  background: rgba(255, 255, 255, .96);
-  border-bottom: 1px solid var(--rv3-line);
-  box-shadow: 0 3px 16px rgba(20, 43, 70, .045);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-.main-header .site-brand {
-  color: var(--rv3-navy);
-  letter-spacing: -.025em;
-}
-
-.main-header .site-brand i {
-  color: var(--rv3-cyan);
-}
-
-.hamburger-btn {
-  color: var(--rv3-navy);
-  background: var(--rv3-surface);
-  border: 1px solid var(--rv3-line-strong);
-  border-radius: var(--rv3-radius-md);
-  box-shadow: var(--rv3-shadow-sm);
-  transition: color var(--rv3-motion-fast) var(--rv3-ease),
-              background var(--rv3-motion-fast) var(--rv3-ease),
-              border-color var(--rv3-motion-fast) var(--rv3-ease),
-              transform var(--rv3-motion-fast) var(--rv3-ease);
-}
-
-.hamburger-btn:hover {
-  color: var(--rv3-cyan);
-  background: var(--rv3-cyan-soft);
-  border-color: rgba(8, 145, 168, .35);
-  transform: translateY(-1px);
-}
-
-.hamburger-btn:focus-visible,
-.menu-items a:focus-visible {
-  outline-color: var(--rv3-cyan);
-}
-
-.hamburger-menu {
-  color: var(--rv3-ink);
-  background: rgba(255, 255, 255, .99);
-  border-left: 1px solid var(--rv3-line);
-  box-shadow: -18px 0 55px rgba(20, 43, 70, .16);
-}
-
-.menu-items a {
-  color: var(--rv3-ink);
-  background: var(--rv3-surface-subtle);
-  border-color: transparent;
-  border-radius: var(--rv3-radius-md);
-}
-
-.menu-items a i {
-  color: var(--rv3-cyan);
-}
-
-.menu-items a:hover {
-  color: var(--rv3-navy);
-  background: var(--rv3-cyan-soft);
-  border-color: rgba(8, 145, 168, .2);
-}
-
-.hamburger-menu-close {
-  color: var(--rv3-navy);
-  background: var(--rv3-cyan-soft);
-  border-color: rgba(8, 145, 168, .25);
-}
-
-.teacher-info-box {
-  color: var(--rv3-ink);
-  background: var(--rv3-teacher-soft);
-  border: 1px solid rgba(183, 121, 31, .2);
-}
-
-.login-container {
-  min-height: calc(100vh - 68px);
-  padding: clamp(24px, 5vw, 64px) 20px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(8, 145, 168, .055), transparent 54%),
-    var(--rv3-canvas);
-}
-
-.login-card {
-  color: var(--rv3-ink);
-  background: var(--rv3-surface);
-  border: 1px solid var(--rv3-line);
-  border-radius: var(--rv3-radius-xl);
-  box-shadow: var(--rv3-shadow-lg);
-  padding: clamp(24px, 4vw, 40px);
-}
-
-.login-logo {
-  color: var(--rv3-cyan);
-  animation: none;
-}
-
-.login-title {
-  color: var(--rv3-navy);
-  letter-spacing: -.035em;
-  font-weight: 800;
-}
-
-.login-subtitle {
-  color: var(--rv3-ink-muted);
-}
-
-.role-btn {
-  color: var(--rv3-ink);
-  background: var(--rv3-surface-subtle);
-  border: 1px solid var(--rv3-line);
-  border-radius: var(--rv3-radius-lg);
-  transition: background var(--rv3-motion-base) var(--rv3-ease),
-              border-color var(--rv3-motion-base) var(--rv3-ease),
-              box-shadow var(--rv3-motion-base) var(--rv3-ease),
-              transform var(--rv3-motion-base) var(--rv3-ease);
-}
-
-.role-btn:hover {
-  background: #fff;
-  border-color: var(--rv3-line-strong);
-  box-shadow: var(--rv3-shadow-md);
-  transform: translateY(-2px);
-}
-
-.role-btn.teacher {
-  border-color: rgba(183, 121, 31, .35);
-}
-
-.role-btn.teacher i,
-.role-btn.teacher h3 {
-  color: var(--rv3-teacher);
-}
-
-.role-btn.student {
-  border-color: rgba(8, 145, 168, .32);
-}
-
-.role-btn.student i,
-.role-btn.student h3 {
-  color: var(--rv3-student);
-}
-
-.role-btn p,
-.form-label,
-.help-text {
-  color: var(--rv3-ink-muted);
-}
-
-.form-input,
-.form-select {
-  color: var(--rv3-ink);
-  background: #fff;
-  border: 1px solid var(--rv3-line-strong);
-  border-radius: var(--rv3-radius-sm);
-  min-height: 46px;
-  transition: border-color var(--rv3-motion-fast) var(--rv3-ease),
-              box-shadow var(--rv3-motion-fast) var(--rv3-ease);
-}
-
-.form-input::placeholder {
-  color: #9aa7b6;
-}
-
-.form-input:focus,
-.form-select:focus {
-  border-color: var(--rv3-cyan);
-  box-shadow: 0 0 0 3px rgba(8, 145, 168, .12);
-  outline: none;
-}
-
-.btn {
-  min-height: 44px;
-  border-radius: var(--rv3-radius-sm);
-  font-weight: 700;
-  transition: background var(--rv3-motion-fast) var(--rv3-ease),
-              border-color var(--rv3-motion-fast) var(--rv3-ease),
-              box-shadow var(--rv3-motion-fast) var(--rv3-ease),
-              transform var(--rv3-motion-fast) var(--rv3-ease);
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--rv3-shadow-sm);
-}
-
-.btn-primary {
-  color: #fff;
-  background: var(--rv3-navy);
-}
-
-.btn-primary:hover {
-  background: var(--rv3-navy-hover);
-}
-
-.btn-secondary {
-  color: var(--rv3-ink);
-  background: #edf2f6;
-  border: 1px solid var(--rv3-line);
-}
-
-.btn-secondary:hover {
-  background: #e4ebf1;
-}
-
-.btn-success {
-  color: #fff;
-  background: var(--rv3-success);
-}
-
-.btn-danger {
-  color: #fff;
-  background: var(--rv3-danger);
-}
-
-.copy-btn {
-  color: #fff;
-  background: var(--rv3-navy);
-  border-radius: var(--rv3-radius-sm);
-}
-
-.copy-btn:hover {
-  background: var(--rv3-navy-hover);
-}
-
-@media (max-width: 600px) {
-  .login-container {
-    min-height: calc(100vh - 60px);
-    padding: 20px 14px;
-  }
-
-  .login-card {
-    border-radius: var(--rv3-radius-lg);
-    box-shadow: var(--rv3-shadow-md);
-  }
-
-  .role-buttons {
-    gap: 10px;
-  }
-
-  .role-btn {
-    padding: 18px 10px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-
-/* Phase 7 — RemoteVM Call-inspired dark signature for Class.
-   Presentation-only overrides: all role, form, storage, URL and room logic stays intact. */
+/* RemoteVM Class V3 — unified visual system.
+   Educational identity adapted from RemoteVM Call; no application logic here. */
 :root {
   color-scheme: dark;
   --rv3-canvas: #050a11;
   --rv3-surface: #0b1722;
-  --rv3-surface-subtle: #0d1c29;
-  --rv3-surface-raised: #10212d;
-  --rv3-ink: #effaff;
-  --rv3-ink-muted: #a3b7c5;
-  --rv3-ink-soft: #8299a9;
-  --rv3-line: rgba(137, 199, 220, .17);
-  --rv3-line-strong: rgba(137, 199, 220, .3);
-  --rv3-navy: #102b3a;
-  --rv3-navy-hover: #174357;
+  --rv3-surface-2: #10212d;
+  --rv3-surface-3: #142a38;
+  --rv3-text: #effaff;
+  --rv3-muted: #91a8b8;
+  --rv3-faint: #718998;
+  --rv3-line: rgba(137,199,220,.17);
+  --rv3-line-strong: rgba(137,199,220,.32);
   --rv3-cyan: #50e4ef;
-  --rv3-cyan-soft: rgba(80, 228, 239, .1);
-  --rv3-teacher: #e8ad58;
-  --rv3-teacher-soft: rgba(232, 173, 88, .1);
-  --rv3-student: #50e4ef;
-  --rv3-student-soft: rgba(80, 228, 239, .1);
-  --rv3-success: #79f2c0;
+  --rv3-mint: #79f2c0;
+  --rv3-violet: #9d8cff;
+  --rv3-amber: #e8ad58;
   --rv3-danger: #ff777f;
-  --rv3-warning: #e8ad58;
-  --rv3-shadow-sm: 0 5px 18px rgba(0, 0, 0, .22);
-  --rv3-shadow-md: 0 14px 38px rgba(0, 0, 0, .3);
-  --rv3-shadow-lg: 0 24px 72px rgba(0, 0, 0, .38);
+  --rv3-radius-sm: 10px;
+  --rv3-radius-md: 16px;
+  --rv3-radius-lg: 24px;
+  --rv3-radius-xl: 30px;
+  --rv3-ease: cubic-bezier(.22,.8,.24,1);
+  --rv3-fast: 160ms;
+  --rv3-base: 260ms;
+  --rv3-shadow: 0 24px 70px rgba(0,0,0,.38);
   --primary-color: var(--rv3-cyan);
   --secondary-color: #24b8c7;
   --dark-bg: var(--rv3-canvas);
   --card-bg: var(--rv3-surface);
-  --text-primary: var(--rv3-ink);
-  --text-secondary: var(--rv3-ink-muted);
+  --text-primary: var(--rv3-text);
+  --text-secondary: var(--rv3-muted);
   --border-color: var(--rv3-line);
-  --success: var(--rv3-success);
-  --warning: var(--rv3-warning);
+  --success: var(--rv3-mint);
+  --warning: var(--rv3-amber);
   --danger: var(--rv3-danger);
   --info: var(--rv3-cyan);
-  --teacher-color: var(--rv3-teacher);
-  --student-color: var(--rv3-student);
+  --teacher-color: var(--rv3-amber);
+  --student-color: var(--rv3-cyan);
 }
-
-html,
+* { box-sizing: border-box; }
+html { min-height:100%; background:var(--rv3-canvas); scroll-behavior:smooth; }
 body {
-  color: var(--rv3-ink);
-  background: var(--rv3-canvas);
-}
-
-header.main-header,
-header.classroom-header {
-  color: var(--rv3-ink);
-  background: rgba(5, 10, 17, .88);
-  border-color: var(--rv3-line);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .2);
-}
-
-.main-header .site-brand { color: var(--rv3-ink); }
-.main-header .site-brand i { color: var(--rv3-cyan); }
-
-.hamburger-btn {
-  color: var(--rv3-cyan);
-  background: linear-gradient(145deg, rgba(80, 228, 239, .12), rgba(157, 140, 255, .07));
-  border-color: var(--rv3-line-strong);
-}
-.hamburger-btn:hover {
-  color: #fff;
-  background: rgba(80, 228, 239, .18);
-  border-color: rgba(80, 228, 239, .55);
-}
-
-.hamburger-menu {
-  color: var(--rv3-ink);
-  background: rgba(8, 19, 29, .98);
-  border-color: var(--rv3-line);
-  box-shadow: -18px 0 55px rgba(0, 0, 0, .48);
-}
-.menu-items a {
-  color: var(--rv3-ink);
-  background: rgba(255, 255, 255, .035);
-}
-.menu-items a:hover {
-  color: #fff;
-  background: rgba(80, 228, 239, .1);
-  border-color: rgba(80, 228, 239, .24);
-}
-.hamburger-menu-close {
-  color: var(--rv3-ink);
-  background: rgba(80, 228, 239, .1);
-  border-color: rgba(80, 228, 239, .25);
-}
-.teacher-info-box {
-  color: var(--rv3-ink);
-  background: rgba(232, 173, 88, .08);
-  border-color: rgba(232, 173, 88, .25);
-}
-.teacher-info-value { color: var(--rv3-teacher); }
-
-.login-container {
+  min-height:100vh; margin:0; color:var(--rv3-text);
   background:
-    radial-gradient(ellipse at 12% 10%, rgba(80, 228, 239, .09), transparent 38%),
-    radial-gradient(ellipse at 88% 82%, rgba(157, 140, 255, .07), transparent 34%),
+    radial-gradient(ellipse at 12% 0%,rgba(80,228,239,.055),transparent 36rem),
+    radial-gradient(ellipse at 95% 78%,rgba(157,140,255,.045),transparent 30rem),
     var(--rv3-canvas);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-.login-card {
-  color: var(--rv3-ink);
-  background: linear-gradient(145deg, rgba(13, 29, 42, .98), rgba(8, 19, 29, .98));
-  border-color: var(--rv3-line);
-  box-shadow: var(--rv3-shadow-lg);
-}
-.login-header {
-  color: var(--rv3-ink);
-  background: linear-gradient(145deg, rgba(80, 228, 239, .075), rgba(16, 33, 45, .7));
-  border-color: var(--rv3-line);
-}
-.login-logo {
-  color: var(--rv3-cyan);
-  background: rgba(80, 228, 239, .1);
-  border-color: rgba(80, 228, 239, .2);
-}
-.login-title { color: var(--rv3-ink); }
-.login-subtitle,
-.role-btn p,
-.form-label,
-.help-text { color: var(--rv3-ink-muted); }
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+a { color:inherit; }
+::selection { color:#031115; background:var(--rv3-cyan); }
+:focus-visible { outline:2px solid var(--rv3-cyan); outline-offset:3px; }
+::-webkit-scrollbar { width:9px; height:9px; }
+::-webkit-scrollbar-track { background:var(--rv3-canvas); }
+::-webkit-scrollbar-thumb { background:#203746; border:2px solid var(--rv3-canvas); border-radius:99px; }
+::-webkit-scrollbar-thumb:hover { background:#31576a; }
 
+.main-header,.classroom-header {
+  min-height:62px; padding:10px clamp(16px,3vw,38px);
+  color:var(--rv3-text); background:rgba(5,10,17,.86);
+  border-bottom:1px solid var(--rv3-line);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+}
+.site-brand { display:inline-flex; align-items:center; gap:10px; color:var(--rv3-text); text-decoration:none; font-weight:800; letter-spacing:.02em; }
+.site-brand i { color:var(--rv3-cyan); }
+.hamburger-btn,.hamburger-menu-close {
+  display:inline-grid; place-items:center; width:42px; height:42px;
+  color:var(--rv3-text); background:rgba(255,255,255,.045);
+  border:1px solid var(--rv3-line); border-radius:12px;
+  transition:background var(--rv3-fast) var(--rv3-ease),border-color var(--rv3-fast) var(--rv3-ease),transform var(--rv3-fast) var(--rv3-ease);
+}
+.hamburger-btn:hover,.hamburger-menu-close:hover { background:rgba(80,228,239,.1); border-color:rgba(80,228,239,.38); transform:translateY(-1px); }
+.hamburger-menu {
+  color:var(--rv3-text); background:rgba(8,19,29,.98);
+  border-left:1px solid var(--rv3-line); box-shadow:-24px 0 70px rgba(0,0,0,.5);
+}
+.menu-items a { color:var(--rv3-muted); border:1px solid transparent; border-radius:12px; transition:all var(--rv3-fast) var(--rv3-ease); }
+.menu-items a:hover,.menu-items a:focus-visible { color:var(--rv3-text); background:rgba(80,228,239,.08); border-color:rgba(80,228,239,.2); }
+.menu-items a i { color:var(--rv3-cyan); }
+.teacher-info-box { color:var(--rv3-text); background:rgba(232,173,88,.07); border:1px solid rgba(232,173,88,.24); border-radius:14px; }
+.teacher-info-value { color:var(--rv3-amber); }
+
+.loading-overlay { background:rgba(3,8,13,.82); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.loading-text { color:var(--rv3-text); }
+.spinner { border-color:rgba(80,228,239,.18); border-top-color:var(--rv3-cyan); }
+
+.login-container { background:transparent; }
+.login-card { color:var(--rv3-text); background:transparent; border:0; box-shadow:none; }
+.login-header { color:var(--rv3-text); background:transparent; border:0; }
+.login-title { color:var(--rv3-text); }
+.login-subtitle { color:var(--rv3-muted); }
 .role-btn {
-  color: var(--rv3-ink);
-  background: linear-gradient(155deg, rgba(16, 33, 45, .92), rgba(9, 23, 34, .92));
-  border-color: var(--rv3-line);
+  color:var(--rv3-text); background:linear-gradient(145deg,rgba(16,33,45,.92),rgba(9,22,32,.96));
+  border:1px solid var(--rv3-line); border-radius:var(--rv3-radius-md);
+  transition:transform var(--rv3-base) var(--rv3-ease),border-color var(--rv3-base) var(--rv3-ease),background var(--rv3-base) var(--rv3-ease),box-shadow var(--rv3-base) var(--rv3-ease);
 }
-.role-btn:hover {
-  color: var(--rv3-ink);
-  background: linear-gradient(155deg, rgba(20, 48, 61, .98), rgba(10, 30, 43, .98));
-  border-color: var(--rv3-line-strong);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .28), 0 0 0 1px rgba(80, 228, 239, .04);
+.role-btn:hover { color:var(--rv3-text); background:linear-gradient(145deg,#132b3a,#0b1b27); border-color:var(--rv3-line-strong); box-shadow:0 16px 38px rgba(0,0,0,.24); transform:translateY(-3px); }
+.role-btn.teacher { border-color:rgba(232,173,88,.3); }
+.role-btn.teacher i,.role-btn.teacher h3 { color:var(--rv3-amber); }
+.role-btn.student { border-color:rgba(80,228,239,.27); }
+.role-btn.student i,.role-btn.student h3 { color:var(--rv3-cyan); }
+.role-btn p,.form-label,.help-text { color:var(--rv3-muted); }
+.form-input,.form-select {
+  color:var(--rv3-text); background:#07131d; border:1px solid var(--rv3-line-strong);
+  border-radius:11px; min-height:48px;
 }
-.role-btn.teacher { border-color: rgba(232, 173, 88, .32); }
-.role-btn.teacher i { color: var(--rv3-teacher); background: rgba(232, 173, 88, .1); }
-.role-btn.teacher h3 { color: var(--rv3-teacher); }
-.role-btn.student { border-color: rgba(80, 228, 239, .28); }
-.role-btn.student i { color: var(--rv3-cyan); background: rgba(80, 228, 239, .1); }
-.role-btn.student h3 { color: var(--rv3-cyan); }
-
-.form-input,
-.form-select {
-  color: var(--rv3-ink);
-  background: #07131d;
-  border-color: var(--rv3-line-strong);
-}
-.form-input::placeholder { color: #78909f; }
-.form-input:focus,
-.form-select:focus {
-  color: #fff;
-  background: #091925;
-  border-color: var(--rv3-cyan);
-  box-shadow: 0 0 0 3px rgba(80, 228, 239, .13);
-}
-.form-input:-webkit-autofill,
-.form-input:-webkit-autofill:hover,
-.form-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--rv3-ink);
-  box-shadow: 0 0 0 1000px #07131d inset;
-}
-
-.btn-primary,
-.copy-btn { color: #041116; background: var(--rv3-cyan); }
-.btn-primary:hover,
-.copy-btn:hover { color: #041116; background: #8af1f5; }
-.btn-secondary {
-  color: var(--rv3-ink);
-  background: rgba(255, 255, 255, .06);
-  border-color: var(--rv3-line-strong);
-}
-.btn-secondary:hover { background: rgba(255, 255, 255, .1); }
-.btn-success { color: #052018; background: var(--rv3-success); }
-.btn-danger { color: #fff; background: #b94f59; }
-
-#teacherForm > h2 { color: var(--rv3-teacher) !important; }
-#studentForm > h2 { color: var(--rv3-cyan) !important; }
-#teacherForm .success-section {
-  color: var(--rv3-ink);
-  background: rgba(121, 242, 192, .07);
-  border-color: rgba(121, 242, 192, .2);
-}
-#teacherForm .success-title,
-#teacherForm .info-label,
-#teacherForm .info-value { color: var(--rv3-ink); }
-#teacherForm .info-box {
-  background: rgba(5, 15, 23, .65);
-  border-color: var(--rv3-line);
-}
-#teacherForm .info-item { background: rgba(255, 255, 255, .035); }
-
-.classroom-container.active,
-.classroom-container .video-container,
-.classroom-container .video-iframe { background: #050a11; }
-
-@media (max-width: 760px) {
-  .login-header {
-    border-bottom-color: var(--rv3-line);
-    background: linear-gradient(145deg, rgba(80, 228, 239, .06), rgba(16, 33, 45, .55));
-  }
-}
+.form-input::placeholder { color:#718998; }
+.form-input:focus,.form-select:focus { color:#fff; background:#091925; border-color:var(--rv3-cyan); box-shadow:0 0 0 3px rgba(80,228,239,.12); outline:0; }
+.form-input:-webkit-autofill,.form-input:-webkit-autofill:focus { -webkit-text-fill-color:var(--rv3-text); box-shadow:0 0 0 1000px #07131d inset; }
+.btn { min-height:44px; border-radius:11px; font-weight:750; transition:transform var(--rv3-fast) var(--rv3-ease),background var(--rv3-fast) var(--rv3-ease),border-color var(--rv3-fast) var(--rv3-ease),box-shadow var(--rv3-fast) var(--rv3-ease); }
+.btn:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(0,0,0,.2); }
+.btn-primary,.copy-btn { color:#031115; background:var(--rv3-cyan); border:1px solid transparent; }
+.btn-primary:hover,.copy-btn:hover { color:#031115; background:#8af1f5; }
+.btn-secondary { color:var(--rv3-text); background:rgba(255,255,255,.055); border:1px solid var(--rv3-line-strong); }
+.btn-secondary:hover { color:#fff; background:rgba(255,255,255,.1); }
+.btn-success { color:#06251a; background:var(--rv3-mint); }
+.btn-danger { color:#fff; background:#a94350; border:1px solid rgba(255,119,127,.28); }
+.error-message { color:var(--rv3-danger); }
+.toast { color:#041217; box-shadow:0 16px 40px rgba(0,0,0,.32); }
