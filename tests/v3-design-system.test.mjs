@@ -69,3 +69,27 @@ test('full V3 redesign replaces the legacy dark template with a grounded learnin
   assert.match(redesignCss, /@media\(max-width:480px\)/);
   assert.match(html, /const SERVER_URL\s*=\s*['"]https:\/\/server\.online-exam\.ir['"]/);
 });
+
+
+test('V3 theme toggle persists the selected theme and exposes an accessible menu control', () => {
+  assert.match(html, /localStorage\.getItem\(['"]rv3-theme['"]\)/);
+  assert.match(html, /function toggleTheme\(\)/);
+  assert.match(html, /id="themeToggleBtn"/);
+  assert.match(redesignCss, /html\[data-theme="dark"\]/);
+  assert.match(redesignCss, /color-scheme:\s*dark/);
+});
+
+test('mobile classroom header keeps controls icon-only and touch-sized', () => {
+  assert.match(redesignCss, /@media\(max-width:760px\)[\s\S]*?font-size:0/);
+  assert.match(redesignCss, /min-width:42px/);
+  assert.match(html, /aria-label="خروج از کلاس"/);
+  assert.match(html, /aria-label="باز کردن تخته وایت‌برد"/);
+});
+
+test('teacher class details expose the generated direct join link in success and menu panels', () => {
+  assert.match(html, /id="directLinkDisplay"/);
+  assert.match(html, /id="menuDirectLink"/);
+  assert.match(html, /directLinkDisplay\.href = directLink/);
+  assert.match(html, /menuDirectLink\.href = directLink/);
+  assert.match(html, /copyText\('directLinkDisplay'\)/);
+});

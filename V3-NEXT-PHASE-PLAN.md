@@ -190,3 +190,44 @@ Run automated tests for lifecycle and protected contracts, then perform manual b
 ## 6. Release boundary
 
 All work remains on branch `V3`. Do not merge to `redesign-gpt` or `main`, change the production Pages source, or deploy to `class.remotevm.ir` without separate authorization.
+
+## 7.7 — Entry experience refinement (planned next phase)
+
+**Status: planned; not part of the current implementation.**
+
+The current entry page has a strong identity panel, but the role-selection area and the first teacher/student forms still need a dedicated UX pass. This phase will review and improve those surfaces without changing the classroom runtime or protected VDO.Ninja contracts.
+
+### Scope
+
+1. **Entry hierarchy and first action**
+   - Review the first viewport at 320, 360, 390, 430, 768, 1024, and 1440 CSS px.
+   - Make the two primary intents — create a class and join a class — immediately distinguishable.
+   - Reduce decorative content that competes with role selection; clarify the value proposition and the next action.
+   - Establish a more deliberate hierarchy for page title, short supporting copy, role choices, and secondary help/history actions.
+
+2. **Role-selection interaction**
+   - Evaluate whether role choice should remain a two-card selector or become a clearer two-action segmented/side-by-side pattern.
+   - Define selected, hover, focus-visible, pressed, and keyboard states.
+   - Ensure each role communicates what information is needed before the form opens.
+   - Keep teacher and student semantic colors restrained and consistent.
+
+3. **Teacher and student forms**
+   - Review field grouping, labels, required/optional cues, helper text, validation timing, and error placement.
+   - Improve the visual hierarchy of room creation versus joining an existing room.
+   - Make class history a useful secondary shortcut without competing with the primary fields.
+   - Improve password visibility and mode affordances where compatible with existing behavior.
+   - Keep mobile inputs at 16px minimum and avoid keyboard-induced clipping or scroll traps.
+
+4. **Success and recovery states**
+   - Review class-created confirmation, copy feedback, empty history, invalid room credentials, and return-to-role-selection behavior.
+   - Make the generated join link, room ID, and password easy to scan and share.
+   - Preserve all current IDs, handlers, LocalStorage keys, history data shape, validation rules, and exact teacher/student URL builders unless a separately tested functional change is approved.
+
+### Required evidence and acceptance
+
+- Capture real browser screenshots of initial entry, role selection, teacher form, student form, validation errors, and class-created confirmation at mobile, tablet, and desktop widths.
+- Perform keyboard-only and touch-target checks; no horizontal overflow at 320 CSS px.
+- Record a short evidence-based findings table before implementation.
+- Implement the approved visual/interaction changes in a separate commit on V3.
+- Extend regression tests for role selection, form visibility, field contracts, validation, history controls, and URL generation.
+- Do not merge, deploy, or modify main / redesign-gpt as part of this phase.

@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f2f4f0" id="rv3ThemeColor">
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('rv3-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+      } catch (_) {}
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
     <!-- SEO Meta Tags -->
@@ -1136,6 +1143,13 @@ header.main-header{justify-content:space-between}
                                     </button>
                                 </div>
                             </div>
+                            <div class="info-item">
+                                <span class="info-label">لینک ورود:</span>
+                                <div class="class-link-value">
+                                    <a class="info-value class-direct-link" id="directLinkDisplay" href="#" target="_blank" rel="noopener noreferrer" dir="ltr">—</a>
+                                    <button class="copy-btn" onclick="copyText('directLinkDisplay')" aria-label="کپی لینک ورود"><i class="fas fa-copy"></i></button>
+                                </div>
+                            </div>
                         </div>
                         <p style="text-align: center; color: white; margin-bottom: 0.8rem;">
                             این اطلاعات را با دانش‌آموزان به اشتراک بگذارید
@@ -1217,13 +1231,13 @@ header.main-header{justify-content:space-between}
         
         <div class="top-controls">
             <!-- دکمه تخته وایت برد - فقط برای استاد نمایش داده می‌شود -->
-            <button class="whiteboard-btn" id="whiteboardBtn" onclick="openWhiteboardNewTab()" title="باز کردن تخته وایت برد در پنجره جدید">
+            <button class="whiteboard-btn" id="whiteboardBtn" onclick="openWhiteboardNewTab()" title="باز کردن تخته وایت برد در پنجره جدید" aria-label="باز کردن تخته وایت‌برد">
                 <i class="fas fa-chalkboard"></i> تخته وایت برد
             </button>
             <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
-            <button class="btn btn-danger" onclick="leaveClass()">
+            <button class="btn btn-danger" onclick="leaveClass()" aria-label="خروج از کلاس" title="خروج از کلاس">
                 <i class="fas fa-sign-out-alt"></i> خروج
             </button>
         </div>
@@ -1243,6 +1257,9 @@ header.main-header{justify-content:space-between}
 <li><a href="https://remotevm.ir/product" target="_blank" rel="noopener noreferrer"><i class="fas fa-box-open"></i> محصولات</a></li>
 <li><a href="https://about.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-info-circle"></i> درباره ما</a></li>
 </ul>
+            <ul class="menu-items menu-preferences">
+                <li><button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="تغییر به تم تاریک" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i><span>تم تاریک</span></button></li>
+            </ul>
             <div class="teacher-info-box" id="teacherInfoBox" style="display: none;">
                 <h3 style="color: var(--teacher-color); margin-bottom: 0.8rem; font-size: 1rem;">اطلاعات کلاس (استاد)</h3>
                 <div class="teacher-info-item">
@@ -1266,7 +1283,7 @@ header.main-header{justify-content:space-between}
                 <div class="teacher-info-item">
                     <span class="teacher-info-label">لینک ورود:</span>
                     <div style="display: flex; gap: 0.5rem; align-items: center;">
-                        <span class="teacher-info-value">لینک ورود</span>
+                        <a class="teacher-info-value menu-direct-link" id="menuDirectLink" href="#" target="_blank" rel="noopener noreferrer" dir="ltr">—</a>
                         <button class="copy-btn" onclick="copyText('menuDirectLink')" aria-label="کپی لینک ورود">
                             <i class="fas fa-copy"></i>
                         </button>
@@ -1330,6 +1347,7 @@ header.main-header{justify-content:space-between}
            ======================================== */
         document.addEventListener('DOMContentLoaded', function() {
             console.log('RemoteVM Class Platform v5.0 - با قابلیت تخته وایت برد جدید');
+            syncThemeControl();
             checkBrowserCompatibility();
             initializeEventListeners();
             loadStoredData();
@@ -1608,6 +1626,30 @@ header.main-header{justify-content:space-between}
             const isOpen = menu.classList.toggle('active');
             document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', String(isOpen)));
             document.body.style.overflow = isOpen ? 'hidden' : '';
+            if (isOpen) updateHamburgerMenu();
+        }
+
+        function syncThemeControl() {
+            const isDark = document.documentElement.dataset.theme === 'dark';
+            const button = document.getElementById('themeToggleBtn');
+            const meta = document.getElementById('rv3ThemeColor');
+            if (button) {
+                button.setAttribute('aria-pressed', String(isDark));
+                button.setAttribute('aria-label', isDark ? 'تغییر به تم روشن' : 'تغییر به تم تاریک');
+                button.innerHTML = isDark
+                    ? '<i class="fas fa-sun" aria-hidden="true"></i><span>تم روشن</span>'
+                    : '<i class="fas fa-moon" aria-hidden="true"></i><span>تم تاریک</span>';
+            }
+            if (meta) meta.setAttribute('content', isDark ? '#101918' : '#f2f4f0');
+        }
+        function setTheme(theme) {
+            const nextTheme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = nextTheme;
+            try { localStorage.setItem('rv3-theme', nextTheme); } catch (_) {}
+            syncThemeControl();
+        }
+        function toggleTheme() {
+            setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
         }
 
         document.addEventListener('keydown', function(event) {
@@ -1627,6 +1669,9 @@ header.main-header{justify-content:space-between}
                 document.getElementById('menuRoomId').textContent = roomInfo.roomId || '';
                 document.getElementById('menuRoomPassword').textContent = roomInfo.password || '';
                 directLink = `${SERVER_URL}/?room=${roomInfo.roomId}&p=${roomInfo.password}&sl&broadcast`;
+                const menuDirectLink = document.getElementById('menuDirectLink');
+                menuDirectLink.textContent = directLink;
+                menuDirectLink.href = directLink;
             } else {
                 document.getElementById('teacherInfoBox').style.display = 'none';
             }
@@ -1682,8 +1727,12 @@ header.main-header{justify-content:space-between}
             saveClassHistory();
             populateClassHistory();
             
+            directLink = `${SERVER_URL}/?room=${roomId}&p=${password}&sl&broadcast`;
             document.getElementById('roomIdDisplay').textContent = roomId;
             document.getElementById('roomPassDisplay').textContent = password;
+            const directLinkDisplay = document.getElementById('directLinkDisplay');
+            directLinkDisplay.textContent = directLink;
+            directLinkDisplay.href = directLink;
             document.getElementById('successMessage').style.display = 'block';
             
             setTimeout(() => {
