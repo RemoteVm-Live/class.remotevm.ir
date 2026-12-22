@@ -1,12 +1,15 @@
 /* RemoteVM Class V3 — isolated VDO.Ninja IFRAME API bridge.
-   Uses the existing iframe URL and backend unchanged. */
+   Rebinds safely when the classroom iframe is recreated after leaving. */
 
 (() => {
   'use strict';
 
-  const iframe = document.getElementById('mainVideoFrame');
-  const videoContainer = iframe?.closest('.video-container');
-  if (!iframe || !videoContainer) return;
+  const videoContainer = document.querySelector('.video-container');
+  if (!videoContainer) return;
+
+  let iframe = null;
+  let activeOrigin = null;
+  let connectedPeers = Object.create(null);
 
   const status = document.createElement('div');
   status.className = 'rv3-connection-status';
@@ -17,18 +20,15 @@
   status.textContent = 'در انتظار ارتباط کلاس';
   videoContainer.appendChild(status);
 
-  let activeOrigin = null;
-  let connectedPeers = Object.create(null);
-
   const setStatus = (state, message) => {
     status.dataset.state = state;
     status.textContent = message;
   };
 
   const getOrigin = () => {
-    if (!iframe.src) return null;
+    if (!iframe || !iframe.hasAttribute('src')) return null;
     try {
-      return new URL(iframe.src, window.location.href).origin;
+      return new URL(iframe.getAttribute('src'), window.location.href).origin;
     } catch {
       return null;
     }
@@ -36,7 +36,7 @@
 
   const send = (payload) => {
     const origin = getOrigin();
-    if (!origin || !iframe.contentWindow || origin !== activeOrigin) return false;
+    if (!iframe?.contentWindow || !origin || origin !== activeOrigin) return false;
     iframe.contentWindow.postMessage(payload, origin);
     return true;
   };
@@ -53,10 +53,26 @@
     send({ getStreamIDs: true, cib: 'remotevm-v3-streams' });
   };
 
-  iframe.addEventListener('load', requestInitialState);
+  const bindCurrentIframe = () => {
+    const nextIframe = videoContainer.querySelector('#mainVideoFrame');
+    if (nextIframe === iframe) return;
+
+    if (iframe) iframe.removeEventListener('load', requestInitialState);
+    iframe = nextIframe;
+    activeOrigin = null;
+    connectedPeers = Object.create(null);
+
+    if (iframe) iframe.addEventListener('load', requestInitialState);
+    setStatus('connecting', 'در انتظار ورود به کلاس');
+  };
+
+  bindCurrentIframe();
+
+  const iframeObserver = new MutationObserver(bindCurrentIframe);
+  iframeObserver.observe(videoContainer, { childList: true, subtree: true });
 
   window.addEventListener('message', (event) => {
-    if (event.source !== iframe.contentWindow) return;
+    if (!iframe || event.source !== iframe.contentWindow) return;
     if (!activeOrigin || event.origin !== activeOrigin) return;
     if (!event.data || typeof event.data !== 'object') return;
 
@@ -106,15 +122,4 @@
     requestStreams: () => send({ getStreamIDs: true }),
     getConnectedPeerCount: () => Object.keys(connectedPeers).length
   });
-
-  // A newly assigned src is observed through the iframe load event.
-  // Leaving the classroom clears the active origin and peer state.
-  const resetObserver = new MutationObserver(() => {
-    if (!iframe.getAttribute('src')) {
-      activeOrigin = null;
-      connectedPeers = Object.create(null);
-      setStatus('connecting', 'در انتظار ورود به کلاس');
-    }
-  });
-  resetObserver.observe(iframe, { attributes: true, attributeFilter: ['src'] });
 })();
