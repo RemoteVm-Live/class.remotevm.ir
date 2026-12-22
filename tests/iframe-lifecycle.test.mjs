@@ -83,11 +83,10 @@ function setup(src = 'https://server.online-exam.ir/?room=room123&p=secret&sl&br
 }
 
 test('leave requests a normal VDO.Ninja hangup using the exact backend origin', async () => {
-  const { delays } = setup();
+  const { delays, window: vmWindow } = setup();
   const oldFrame = harness.currentFrame;
 
-  await window.RemoteVMClassIframeLifecycle?.reset?.();
-  // The API is isolated inside the VM context; call it through the harness below.
+  await vmWindow.RemoteVMClassIframeLifecycle.reset();
   assert.equal(oldFrame.calls.length, 1);
   assert.deepEqual(oldFrame.calls[0].payload, { close: true });
   assert.equal(oldFrame.calls[0].targetOrigin, 'https://server.online-exam.ir');
