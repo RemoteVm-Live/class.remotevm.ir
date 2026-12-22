@@ -54,7 +54,8 @@ try {
   for (const viewport of viewports) {
     const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
     page.on('pageerror', error => failures.push(`${viewport.name}: ${error.message}`));
-    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(450);
     await page.screenshot({ path: resolve(output, `entry-${viewport.name}.png`), fullPage: true });
     const width = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
@@ -87,7 +88,8 @@ try {
   for (const route of ['help.html', '404.html']) {
     for (const viewport of [viewports[1], viewports[4]]) {
       const page = await browser.newPage({ viewport });
-      await page.goto(`http://127.0.0.1:4173/${route}`, { waitUntil: 'networkidle' });
+      await page.goto(`http://127.0.0.1:4173/${route}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(450);
       await page.screenshot({ path: resolve(output, `${route.replace('.html','')}-${viewport.name}.png`), fullPage: true });
       const width = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
