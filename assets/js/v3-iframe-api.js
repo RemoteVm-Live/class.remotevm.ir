@@ -68,14 +68,22 @@
       setStatus('connected', 'استاد به کلاس متصل است');
     } else if (data.action === 'guest-connected') {
       if (data.UUID || data.streamID) {
-        connectedPeers[data.UUID || data.streamID] = true;
+        connectedPeers[data.UUID || data.streamID] = { guest: true };
       }
       setStatus('connected', 'ارتباط کلاس برقرار است');
     } else if (data.action === 'view-connection' || data.action === 'push-connection') {
       const peerId = data.UUID || data.streamID;
       if (peerId) {
-        if (data.value) connectedPeers[peerId] = true;
-        else delete connectedPeers[peerId];
+        const direction = data.action === 'view-connection' ? 'view' : 'push';
+        const peerState = connectedPeers[peerId] || {};
+        if (data.value) {
+          peerState[direction] = true;
+          connectedPeers[peerId] = peerState;
+        } else {
+          delete peerState[direction];
+          if (Object.values(peerState).some(Boolean)) connectedPeers[peerId] = peerState;
+          else delete connectedPeers[peerId];
+        }
       }
       if (data.value) {
         setStatus('connected', 'ارتباط کلاس برقرار است');
