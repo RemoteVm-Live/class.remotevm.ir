@@ -1282,6 +1282,7 @@ header.main-header{justify-content:space-between}
         let userInfo = {};
         let classStartTime = null;
         let timerInterval = null;
+        let leaveClassInProgress = false;
         let isFullscreen = false;
         let isSimplePassword = true;
         let isMinimalRoom = true;
@@ -1906,46 +1907,76 @@ header.main-header{justify-content:space-between}
             document.body.removeChild(tempInput);
         }
 
-        function leaveClass() {
-            if (confirm('آیا از خروج از کلاس اطمینان دارید؟')) {
+        async function leaveClass() {
+            if (leaveClassInProgress) return;
+            if (!confirm('آیا از خروج از کلاس اطمینان دارید؟')) return;
+
+            leaveClassInProgress = true;
+            try {
                 if (isFullscreen) {
                     toggleFullscreen();
                 }
-                
+
                 const menu = document.getElementById('hamburgerMenu');
                 menu.classList.remove('active');
-                
+                document.body.style.overflow = '';
+
                 if (timerInterval) {
                     clearInterval(timerInterval);
+                    timerInterval = null;
                 }
-                
-                document.getElementById('mainVideoFrame').src = '';
-                
+
+                // Ask VDO.Ninja to hang up, then replace its iframe browsing context.
+                // This avoids reusing a stale cross-origin page on the next class entry.
+                if (window.RemoteVMClassIframeLifecycle) {
+                    await window.RemoteVMClassIframeLifecycle.reset();
+                } else {
+                    const iframe = document.getElementById('mainVideoFrame');
+                    if (iframe) iframe.src = 'about:blank';
+                }
+
                 document.getElementById('classroomContainer').classList.remove('active');
                 document.getElementById('classroomHeader').style.display = 'none';
                 document.getElementById('mainHeader').style.display = 'flex';
                 document.getElementById('loginScreen').style.display = 'flex';
-                
+
                 document.getElementById('teacherForm').classList.remove('active');
                 document.getElementById('studentForm').classList.remove('active');
                 document.getElementById('successMessage').style.display = 'none';
                 document.getElementById('roleSelection').style.display = 'block';
-                
+
                 document.querySelectorAll('.form-input').forEach(input => input.value = '');
-                
-                // مخفی کردن دکمه تخته وایت برد
+
                 const whiteboardBtn = document.getElementById('whiteboardBtn');
                 whiteboardBtn.classList.remove('show');
-                
+
                 currentRole = null;
                 roomInfo = {};
                 userInfo = {};
                 classStartTime = null;
                 directLink = '';
-                
+
                 showToast('شما از کلاس خارج شدید', 'success');
                 localStorage.removeItem('roomInfo');
                 localStorage.removeItem('userInfo');
+            } catch (error) {
+                console.error('Error while leaving classroom:', error);
+                showToast('خطا هنگام خروج؛ محیط کلاس بازنشانی شد.', 'error');
+
+                const iframe = document.getElementById('mainVideoFrame');
+                if (iframe) iframe.src = 'about:blank';
+
+                document.getElementById('classroomContainer').classList.remove('active');
+                document.getElementById('classroomHeader').style.display = 'none';
+                document.getElementById('mainHeader').style.display = 'flex';
+                document.getElementById('loginScreen').style.display = 'flex';
+                currentRole = null;
+                roomInfo = {};
+                userInfo = {};
+                classStartTime = null;
+                directLink = '';
+            } finally {
+                leaveClassInProgress = false;
             }
         }
 
@@ -2015,6 +2046,7 @@ header.main-header{justify-content:space-between}
         }
     </script>
     <script src="/assets/js/v3-iframe-api.js" defer></script>
+    <script src="/assets/js/v3-iframe-lifecycle.js" defer></script>
     <script src="/assets/js/v3-accessibility.js" defer></script>
 </body>
 </html>
