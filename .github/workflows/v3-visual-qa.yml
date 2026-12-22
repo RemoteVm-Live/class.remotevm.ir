@@ -1,0 +1,45 @@
+name: V3 Browser Visual QA
+
+on:
+  push:
+    branches:
+      - V3
+    paths:
+      - 'index.html'
+      - 'help.html'
+      - '404.html'
+      - 'assets/css/**'
+      - 'assets/js/**'
+      - 'tests/visual-smoke.mjs'
+      - '.github/workflows/v3-visual-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-visual-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout V3
+        uses: actions/checkout@v4
+        with:
+          ref: V3
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Capture responsive screenshots and test entry flows
+        run: node tests/visual-smoke.mjs
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: class-v3-visual-qa
+          path: artifacts/visual-qa/
+          if-no-files-found: warn
+          retention-days: 14
