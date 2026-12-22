@@ -15,6 +15,7 @@ on:
       - 'assets/css/v3-responsive.css'
       - 'assets/css/v3-content.css'
       - 'assets/css/v3-classroom.css'
+      - 'assets/css/v3-redesign.css'
       - 'tests/v3-design-system.test.mjs'
       - 'tests/iframe-lifecycle.test.mjs'
       - '.github/workflows/v3-regression.yml'
