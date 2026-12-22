@@ -169,21 +169,22 @@ Run automated tests for lifecycle and protected contracts, then perform manual b
 
 ### Completed in V3
 
-- Phase 7.0: lifecycle helper, explicit VDO.Ninja close command, iframe browsing-context replacement, bridge rebind, duplicate-leave guard, and the original 4 lifecycle regression tests.
-- Phase 7.1 source audit: confirmed that the prior pass changed mostly colors and left the original entry/form composition intact. This was the reason the user saw no meaningful visual difference. The reference comparison remains source-level; no claim of manual screenshot comparison is made.
-- Phase 7.2: replaced the previous token/override file with a unified Class design-token and shared component foundation. The implementation uses Deep Navy surfaces, Cyan/Mint/Violet accents, and semantic Amber/Cyan role colors. Existing base application CSS remains as a compatibility layer; no unverified bulk selector deletion was performed.
-- Phase 7.3: replaced the single centered login-card composition with a two-column editorial entry shell, product identity panel, role-specific actions, and responsive single-column mobile composition. Existing teacher/student form IDs, fields, validation handlers, history controls, success state, and URL generation code were preserved.
+- Phase 7.0: lifecycle helper, explicit VDO.Ninja close command, iframe browsing-context replacement, bridge rebind, duplicate-leave guard, and lifecycle regression coverage.
+- Phase 7.1: source-level audit identified why the earlier pass had no visible structural effect. A new Playwright capture pass rendered the actual V3 entry, teacher form, student form, classroom shell, Help, and 404 pages. Screenshots were reviewed; no manual screenshot capture of the separate Call reference branch was available, so the reference comparison remains grounded in source inspection.
+- Phase 7.2: consolidated Class design tokens and shared component foundations around Deep Navy, Cyan, Mint, limited Violet, and semantic Amber/Cyan role colors. The old inline base CSS remains as a compatibility layer; it was not bulk-deleted without a full selector/state inventory.
+- Phase 7.3: replaced the centered login-card composition with an asymmetric identity-and-task layout, a custom SVG signal motif, distinct teacher/student actions, and responsive mobile composition. Existing form fields, IDs, history controls, validation handlers, success state, and URL generation code remain intact.
 - Phase 7.4: implemented a compact video-first classroom header and full-viewport video stage, retaining whiteboard, fullscreen, menu, timer, leave controls, iframe permissions, and the connection-status bridge.
-- Phase 7.5: connected Help and 404 to the shared editorial stylesheet while preserving existing instructional content and recovery destinations.
-- Phase 7.6 automated contract coverage: lifecycle, theme tokens, responsive entry composition, preserved teacher/student DOM contracts, backend URL builders, LocalStorage keys, whiteboard entry point, and Help/404 stylesheet integration.
-- Added a Playwright browser visual-QA workflow. It captures entry, teacher form, student form, classroom shell, Help, and 404 at 320, 390, 768, 1024, and 1440 CSS-pixel viewport widths, and checks for horizontal overflow. The workflow uploads screenshot artifacts for review.
+- Phase 7.5: connected Help and 404 to the shared editorial design system while preserving instructional content and recovery destinations.
+- Phase 7.6 automated contract coverage: lifecycle, design tokens, responsive entry composition, preserved teacher/student DOM contracts, backend URL builders, LocalStorage keys, whiteboard launch, and Help/404 stylesheet integration.
+- Added Playwright browser visual QA and screenshot artifacts. The final visual run checks entry layout at 320, 390, 768, 1024, and 1440 CSS-pixel widths; opens both role forms; checks that teacher/student forms are not clipped; and checks Help/404 for horizontal overflow.
 
-### Verification boundary
+### Verification results
 
-- GitHub Actions lifecycle/design regression run 51189092911 completed successfully: **9/9 tests passed**.
-- Playwright visual QA run 51189248120 is the browser-rendered smoke/screenshot check; its final result and artifact availability must be recorded after completion.
-- Automated screenshots and no-overflow assertions do not replace a human visual review of the screenshots.
-- The active classroom screenshot uses a local shell-state simulation and does not establish a live VDO.Ninja host/student session.
+- GitHub Actions lifecycle/design regression run 51189680126: **success**.
+- Playwright visual QA run 51189704600: **success**; zero failures. All tested entry widths had no horizontal overflow; both teacher/student forms opened and fit their entry shell; Help and 404 had no horizontal overflow at mobile and desktop widths.
+- Screenshot artifact: [class-v3-visual-qa](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51189704600/artifacts/17601269523) (15 PNG screenshots; artifact retention is 14 days).
+- Browser screenshots were reviewed. A form clipping issue caused by the legacy login-card max-height/overflow rule was found and corrected; the final visual run includes explicit no-clipping assertions for both forms.
+- The classroom screenshot is a local shell-state simulation with a blank iframe; it does not establish a live VDO.Ninja host/student session.
 - Real camera/microphone permission, whiteboard collaboration, host/student multi-user behavior, and leave/immediate-re-entry against the live backend remain manual runtime checks.
 - No Production deployment, merge to main, or merge to redesign-gpt has been performed.
 ## 6. Release boundary
