@@ -65,10 +65,12 @@ try {
 
     if (viewport.name === 'desktop-1440' || viewport.name === 'mobile-390') {
       await page.locator('.role-btn.teacher').click();
+      await page.waitForTimeout(600);
       record(`${viewport.name} teacher form opens`, await page.locator('#teacherForm').isVisible());
       await page.screenshot({ path: resolve(output, `teacher-form-${viewport.name}.png`), fullPage: true });
       await page.locator('#teacherForm .btn-secondary').click();
       await page.locator('.role-btn.student').click();
+      await page.waitForTimeout(600);
       record(`${viewport.name} student form opens`, await page.locator('#studentForm').isVisible());
       await page.screenshot({ path: resolve(output, `student-form-${viewport.name}.png`), fullPage: true });
 
