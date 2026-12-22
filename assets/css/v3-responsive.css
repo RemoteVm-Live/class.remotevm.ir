@@ -1,0 +1,102 @@
+/* RemoteVM Class V3 — Phase 5: responsive and accessibility refinements. */
+
+.role-btn:focus-visible,
+.btn:focus-visible,
+.whiteboard-btn:focus-visible,
+.fullscreen-btn:focus-visible,
+.hamburger-menu-close:focus-visible,
+.menu-btn:focus-visible {
+  outline: 3px solid rgba(8, 145, 168, .62);
+  outline-offset: 3px;
+}
+
+.role-btn,
+.btn,
+.whiteboard-btn,
+.hamburger-btn,
+.fullscreen-btn,
+.hamburger-menu-close {
+  touch-action: manipulation;
+}
+
+.form-input,
+.form-select {
+  scroll-margin-block: 100px;
+}
+
+.error-message.show {
+  animation: none;
+}
+
+@media (max-width: 760px) {
+  .guide-header {
+    min-height: 58px;
+    padding-inline: 12px;
+  }
+
+  .guide-header h1 {
+    font-size: 1.05rem;
+  }
+
+  .guide-container {
+    line-height: 1.85;
+  }
+
+  .feature-grid,
+  .role-section {
+    grid-template-columns: 1fr;
+  }
+
+  .classroom-header .top-controls {
+    flex-wrap: wrap;
+  }
+
+  .classroom-header .top-controls > * {
+    min-width: 44px;
+  }
+
+  .classroom-container .video-label {
+    max-width: calc(100% - 76px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    overflow-wrap: anywhere;
+  }
+
+  .login-title {
+    line-height: 1.55;
+  }
+
+  .form-input,
+  .form-select {
+    font-size: 16px;
+  }
+
+  .guide-container {
+    padding-inline: 14px;
+  }
+
+  .guide-header h1 {
+    font-size: .96rem;
+  }
+
+  .error-title {
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
