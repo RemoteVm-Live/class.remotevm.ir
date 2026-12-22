@@ -171,7 +171,8 @@ Run automated tests for lifecycle and protected contracts, then perform manual b
 - The leave action now awaits the reset helper and prevents duplicate exit operations.
 - The IFRAME API bridge now rebinds to a newly created iframe.
 - A Node built-in regression test file and GitHub Actions workflow have been added.
-- Test execution and real browser verification are pending.
+- Automated regression workflow passed: 4/4 lifecycle tests on commit `a608b5ce2ff6025e8794a62e162a37f75f0c8c51` (GitHub Actions run `51167429709`).
+- Real browser verification and an actual host/student multi-user re-entry test are still pending.
 - The reference-led visual redesign described in Phases 7.1–7.5 has **not** been implemented by this lifecycle fix.
 
 ## 6. Release boundary
