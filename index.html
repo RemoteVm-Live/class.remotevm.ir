@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
     <!-- SEO Meta Tags -->
@@ -961,6 +961,7 @@ header.main-header{justify-content:space-between}
     <link rel="stylesheet" href="/assets/css/v3-design-system.css">
     <link rel="stylesheet" href="/assets/css/v3-login.css">
     <link rel="stylesheet" href="/assets/css/v3-classroom.css">
+    <link rel="stylesheet" href="/assets/css/v3-responsive.css">
 </head>
 <body>
     <!-- Main Header -->
@@ -1181,7 +1182,7 @@ header.main-header{justify-content:space-between}
             <button class="whiteboard-btn" id="whiteboardBtn" onclick="openWhiteboardNewTab()" title="باز کردن تخته وایت برد در پنجره جدید">
                 <i class="fas fa-chalkboard"></i> تخته وایت برد
             </button>
-            <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو">
+            <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
             <button class="btn btn-danger" onclick="leaveClass()">
@@ -2013,5 +2014,6 @@ header.main-header{justify-content:space-between}
         }
     </script>
     <script src="/assets/js/v3-iframe-api.js" defer></script>
+    <script src="/assets/js/v3-accessibility.js" defer></script>
 </body>
 </html>
