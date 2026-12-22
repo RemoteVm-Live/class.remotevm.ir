@@ -1,217 +1,39 @@
-/* RemoteVM Class V3 — Phase 3: classroom shell.
-   The embedded classroom remains the dominant surface. */
-
-header.classroom-header {
-  min-height: 66px;
-  gap: 16px;
-  padding: 10px clamp(12px, 2vw, 24px);
+/* Phase 7.4 — video-first classroom surface. */
+header.classroom-header { position:relative; z-index:30; min-height:64px; gap:16px; padding:8px clamp(12px,2vw,24px); }
+.classroom-header .class-info { display:flex; align-items:center; gap:12px; min-width:0; }
+.classroom-header .class-title { color:var(--rv3-text); font-size:.96rem; font-weight:800; }
+.classroom-header .class-title i { color:var(--rv3-cyan); }
+.classroom-header .user-role { padding:5px 11px; border-radius:99px; font-size:.76rem; font-weight:700; }
+.classroom-header .user-role.teacher { color:var(--rv3-amber); background:rgba(232,173,88,.09); border:1px solid rgba(232,173,88,.25); }
+.classroom-header .user-role.student { color:var(--rv3-cyan); background:rgba(80,228,239,.08); border:1px solid rgba(80,228,239,.24); }
+.classroom-header .class-timer { display:flex; align-items:center; gap:7px; color:var(--rv3-mint); font-size:.78rem; font-variant-numeric:tabular-nums; }
+.classroom-header .top-controls { display:flex; align-items:center; gap:8px; }
+.classroom-header .top-controls .btn,.classroom-header .whiteboard-btn { min-height:40px; padding:8px 13px; border-radius:10px; font-size:.8rem; }
+.classroom-header .whiteboard-btn { display:none; align-items:center; gap:7px; color:var(--rv3-cyan); background:rgba(80,228,239,.08); border:1px solid rgba(80,228,239,.24); font-weight:750; }
+.classroom-header .whiteboard-btn.show { display:inline-flex; }
+.classroom-header .whiteboard-btn:hover { background:rgba(80,228,239,.15); }
+.classroom-container.active { display:flex; width:100%; height:calc(100vh - 64px); height:calc(100dvh - 64px); min-height:320px; background:#050a11; }
+.classroom-container.fullscreen-mode { height:100vh; height:100dvh; }
+.classroom-container .main-content,.classroom-container .video-section { display:flex; flex:1 1 auto; width:100%; min-width:0; min-height:0; }
+.classroom-container .video-container { position:relative; flex:1 1 auto; width:100%; min-width:0; min-height:0; overflow:hidden; background:#050a11; }
+.classroom-container .video-iframe { display:block; width:100%; height:100%; min-height:0; border:0; background:#050a11; }
+.classroom-container .video-label { position:absolute; z-index:10; top:14px; left:14px; max-width:calc(100% - 80px); padding:7px 11px; overflow:hidden; color:#eaf7fb; background:rgba(7,19,29,.78); border:1px solid rgba(137,199,220,.2); border-radius:99px; font-size:.73rem; text-overflow:ellipsis; white-space:nowrap; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.classroom-container .fullscreen-btn { position:absolute; z-index:10; top:14px; right:14px; display:grid; place-items:center; width:42px; height:42px; color:#eaf7fb; background:rgba(7,19,29,.78); border:1px solid rgba(137,199,220,.24); border-radius:12px; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.classroom-container .fullscreen-btn:hover { color:var(--rv3-cyan); background:rgba(16,42,56,.92); }
+.rv3-connection-status { position:absolute; z-index:12; right:14px; bottom:14px; display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:6px 11px; color:#e5edf5; background:rgba(7,19,29,.78); border:1px solid rgba(137,199,220,.17); border-radius:99px; font-size:.73rem; pointer-events:none; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.rv3-connection-status::before { content:""; width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--rv3-amber); }
+.rv3-connection-status[data-state="connected"]::before { background:var(--rv3-mint); box-shadow:0 0 0 4px rgba(121,242,192,.1); }
+.rv3-connection-status[data-state="disconnected"]::before { background:var(--rv3-danger); }
+@media(max-width:760px) {
+ header.classroom-header { flex-wrap:wrap; gap:8px; padding:8px 10px; }
+ .classroom-header .class-info { flex:1 1 100%; justify-content:space-between; gap:7px; }
+ .classroom-header .class-title { max-width:44%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+ .classroom-header .top-controls { width:100%; justify-content:flex-end; }
+ .classroom-container.active { height:calc(100dvh - 106px); min-height:300px; }
+ .classroom-container.fullscreen-mode { height:100dvh; }
 }
-
-.classroom-header .class-info {
-  min-width: 0;
-  gap: 12px;
-}
-
-.classroom-header .class-title {
-  color: var(--rv3-navy);
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
-.classroom-header .user-role {
-  border-radius: 999px;
-  padding: 5px 11px;
-  font-size: .8rem;
-  font-weight: 700;
-}
-
-.classroom-header .user-role.teacher {
-  color: #85550f;
-  background: var(--rv3-teacher-soft);
-  border: 1px solid rgba(183, 121, 31, .22);
-}
-
-.classroom-header .user-role.student {
-  color: var(--rv3-student);
-  background: var(--rv3-student-soft);
-  border: 1px solid rgba(8, 145, 168, .2);
-}
-
-.classroom-header .class-timer {
-  color: var(--rv3-success);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-
-.classroom-header .top-controls {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.classroom-header .top-controls .btn,
-.classroom-header .whiteboard-btn {
-  min-height: 42px;
-  border-radius: var(--rv3-radius-sm);
-  box-shadow: none;
-}
-
-.classroom-header .whiteboard-btn {
-  color: var(--rv3-navy);
-  background: var(--rv3-cyan-soft);
-  border: 1px solid rgba(8, 145, 168, .2);
-  font-weight: 700;
-  transition: background var(--rv3-motion-fast) var(--rv3-ease),
-              border-color var(--rv3-motion-fast) var(--rv3-ease);
-}
-
-.classroom-header .whiteboard-btn:hover {
-  background: #d8f0f3;
-  border-color: rgba(8, 145, 168, .4);
-}
-
-.classroom-container.active {
-  min-height: calc(100vh - 66px);
-  min-height: calc(100dvh - 66px);
-  height: calc(100vh - 66px);
-  height: calc(100dvh - 66px);
-  animation: none;
-  background: #101b29;
-}
-
-.classroom-container.fullscreen-mode {
-  height: 100vh;
-  height: 100dvh;
-}
-
-.classroom-container .main-content,
-.classroom-container .video-section,
-.classroom-container .video-container {
-  min-width: 0;
-  min-height: 0;
-}
-
-.classroom-container .video-container {
-  overflow: hidden;
-  background: #101b29;
-}
-
-.classroom-container .video-iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  border: 0;
-  background: #101b29;
-}
-
-.classroom-container .video-label {
-  top: 14px;
-  left: 14px;
-  padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 999px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
-  font-size: .78rem;
-}
-
-.classroom-container .fullscreen-btn {
-  top: 14px;
-  right: 14px;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--rv3-radius-sm);
-  background: rgba(13, 27, 43, .82);
-  border: 1px solid rgba(255, 255, 255, .2);
-  transition: background var(--rv3-motion-fast) var(--rv3-ease),
-              border-color var(--rv3-motion-fast) var(--rv3-ease);
-}
-
-.classroom-container .fullscreen-btn:hover {
-  background: rgba(8, 145, 168, .92);
-  border-color: rgba(255, 255, 255, .35);
-  transform: none;
-}
-
-.rv3-connection-status {
-  position: absolute;
-  z-index: 12;
-  right: 14px;
-  bottom: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 6px 11px;
-  color: #e5edf5;
-  background: rgba(13, 27, 43, .78);
-  border: 1px solid rgba(255, 255, 255, .13);
-  border-radius: 999px;
-  font-size: .75rem;
-  line-height: 1.4;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  pointer-events: none;
-}
-
-.rv3-connection-status::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  border-radius: 50%;
-  background: #e2a13a;
-  box-shadow: 0 0 0 3px rgba(226, 161, 58, .14);
-}
-
-.rv3-connection-status[data-state="connected"]::before {
-  background: #35c58a;
-  box-shadow: 0 0 0 3px rgba(53, 197, 138, .14);
-}
-
-.rv3-connection-status[data-state="disconnected"]::before {
-  background: #e36b6b;
-  box-shadow: 0 0 0 3px rgba(227, 107, 107, .14);
-}
-
-@media (max-width: 760px) {
-  header.classroom-header {
-    min-height: 0;
-    gap: 8px;
-    padding: 9px 12px;
-  }
-
-  .classroom-header .class-info {
-    flex: 1 1 100%;
-    justify-content: space-between;
-  }
-
-  .classroom-header .top-controls {
-    width: 100%;
-    justify-content: flex-end;
-  }
-
-  .classroom-container.active {
-    height: calc(100dvh - 112px);
-    min-height: 360px;
-  }
-
-  .classroom-container.fullscreen-mode {
-    height: 100dvh;
-  }
-}
-
-@media (max-width: 420px) {
-  .classroom-header .top-controls .btn,
-  .classroom-header .whiteboard-btn {
-    min-height: 40px;
-    padding: 8px 10px;
-    font-size: .78rem;
-  }
-
-  .rv3-connection-status {
-    right: 10px;
-    bottom: 10px;
-    font-size: .7rem;
-  }
+@media(max-width:420px) {
+ .classroom-header .top-controls .btn,.classroom-header .whiteboard-btn { min-height:38px; padding:7px 9px; font-size:.72rem; }
+ .classroom-header .class-timer { font-size:.7rem; }
+ .rv3-connection-status { right:9px; bottom:9px; font-size:.68rem; }
 }
