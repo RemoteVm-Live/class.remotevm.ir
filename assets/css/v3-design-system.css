@@ -16,6 +16,9 @@
   --rv3-violet: #9d8cff;
   --rv3-amber: #e8ad58;
   --rv3-danger: #ff777f;
+  --rv3-success: #79f2c0;
+  --rv3-teacher: #e8ad58;
+  --rv3-student: #50e4ef;
   --rv3-radius-sm: 10px;
   --rv3-radius-md: 16px;
   --rv3-radius-lg: 24px;
@@ -58,6 +61,7 @@ a { color:inherit; }
 ::-webkit-scrollbar-track { background:var(--rv3-canvas); }
 ::-webkit-scrollbar-thumb { background:#203746; border:2px solid var(--rv3-canvas); border-radius:99px; }
 ::-webkit-scrollbar-thumb:hover { background:#31576a; }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
 
 .main-header,.classroom-header {
   min-height:62px; padding:10px clamp(16px,3vw,38px);
