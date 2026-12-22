@@ -88,7 +88,8 @@ test('leave requests a normal VDO.Ninja hangup using the exact backend origin', 
 
   await vmWindow.RemoteVMClassIframeLifecycle.reset();
   assert.equal(oldFrame.calls.length, 1);
-  assert.deepEqual(oldFrame.calls[0].payload, { close: true });
+  assert.equal(oldFrame.calls[0].payload.close, true);
+  assert.deepEqual(Object.keys(oldFrame.calls[0].payload), ['close']);
   assert.equal(oldFrame.calls[0].targetOrigin, 'https://server.online-exam.ir');
   assert.deepEqual(delays, [250]);
 });
