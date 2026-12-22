@@ -38,7 +38,7 @@
 .node-a { left:18%; top:28%; } .node-b { right:12%; top:42%; background:var(--rv3-violet); } .node-c { left:42%; bottom:4%; }
 .entry-foot { display:flex; align-items:center; gap:10px; color:#718998; font-size:.65rem; letter-spacing:.05em; }
 .entry-foot-line { flex:1; height:1px; background:var(--rv3-line); }
-.login-card { display:flex; flex-direction:column; justify-content:center; min-width:0; width:100%; max-width:none; padding:clamp(28px,4vw,56px); }
+.login-card { display:flex; flex-direction:column; justify-content:center; min-width:0; width:100%; max-width:none; max-height:none; overflow:visible; animation:none; padding:clamp(28px,4vw,56px); }
 .login-header { display:block; margin:0 0 30px; padding:0 0 22px; text-align:right; border-bottom:1px solid var(--rv3-line); }
 .login-logo { display:none; }
 .login-title { margin:0; color:var(--rv3-text); font-size:1.48rem; line-height:1.6; font-weight:800; }
