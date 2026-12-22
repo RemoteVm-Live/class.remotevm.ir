@@ -165,16 +165,27 @@ Required states:
 
 Run automated tests for lifecycle and protected contracts, then perform manual browser checks and capture screenshots. Any cross-origin behavior that cannot be observed must remain explicitly unverified.
 
-## 5. Current implementation status
+## 5. Current implementation status — updated 2026-12-23
 
-- The iframe lifecycle recovery helper has been added on V3.
-- The leave action now awaits the reset helper and prevents duplicate exit operations.
-- The IFRAME API bridge now rebinds to a newly created iframe.
-- A Node built-in regression test file and GitHub Actions workflow have been added.
-- Automated regression workflow passed: 4/4 lifecycle tests on commit `a608b5ce2ff6025e8794a62e162a37f75f0c8c51` (GitHub Actions run `51167429709`).
-- Real browser verification and an actual host/student multi-user re-entry test are still pending.
-- The reference-led visual redesign described in Phases 7.1–7.5 has **not** been implemented by this lifecycle fix.
+### Completed in V3
 
+- Phase 7.0: lifecycle helper, explicit VDO.Ninja close command, iframe browsing-context replacement, bridge rebind, duplicate-leave guard, and the original 4 lifecycle regression tests.
+- Phase 7.1 source audit: confirmed that the prior pass changed mostly colors and left the original entry/form composition intact. This was the reason the user saw no meaningful visual difference. The reference comparison remains source-level; no claim of manual screenshot comparison is made.
+- Phase 7.2: replaced the previous token/override file with a unified Class design-token and shared component foundation. The implementation uses Deep Navy surfaces, Cyan/Mint/Violet accents, and semantic Amber/Cyan role colors. Existing base application CSS remains as a compatibility layer; no unverified bulk selector deletion was performed.
+- Phase 7.3: replaced the single centered login-card composition with a two-column editorial entry shell, product identity panel, role-specific actions, and responsive single-column mobile composition. Existing teacher/student form IDs, fields, validation handlers, history controls, success state, and URL generation code were preserved.
+- Phase 7.4: implemented a compact video-first classroom header and full-viewport video stage, retaining whiteboard, fullscreen, menu, timer, leave controls, iframe permissions, and the connection-status bridge.
+- Phase 7.5: connected Help and 404 to the shared editorial stylesheet while preserving existing instructional content and recovery destinations.
+- Phase 7.6 automated contract coverage: lifecycle, theme tokens, responsive entry composition, preserved teacher/student DOM contracts, backend URL builders, LocalStorage keys, whiteboard entry point, and Help/404 stylesheet integration.
+- Added a Playwright browser visual-QA workflow. It captures entry, teacher form, student form, classroom shell, Help, and 404 at 320, 390, 768, 1024, and 1440 CSS-pixel viewport widths, and checks for horizontal overflow. The workflow uploads screenshot artifacts for review.
+
+### Verification boundary
+
+- GitHub Actions lifecycle/design regression run 51189092911 completed successfully: **9/9 tests passed**.
+- Playwright visual QA run 51189248120 is the browser-rendered smoke/screenshot check; its final result and artifact availability must be recorded after completion.
+- Automated screenshots and no-overflow assertions do not replace a human visual review of the screenshots.
+- The active classroom screenshot uses a local shell-state simulation and does not establish a live VDO.Ninja host/student session.
+- Real camera/microphone permission, whiteboard collaboration, host/student multi-user behavior, and leave/immediate-re-entry against the live backend remain manual runtime checks.
+- No Production deployment, merge to main, or merge to redesign-gpt has been performed.
 ## 6. Release boundary
 
 All work remains on branch `V3`. Do not merge to `redesign-gpt` or `main`, change the production Pages source, or deploy to `class.remotevm.ir` without separate authorization.
