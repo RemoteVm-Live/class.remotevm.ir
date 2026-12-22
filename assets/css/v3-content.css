@@ -1,0 +1,240 @@
+/* RemoteVM Class V3 — Phase 4: help and not-found surfaces. */
+
+.guide-header {
+  color: var(--rv3-ink);
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--rv3-line);
+  box-shadow: 0 3px 16px rgba(20, 43, 70, .045);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.guide-header h1 {
+  color: var(--rv3-navy);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.guide-header p {
+  color: var(--rv3-ink-muted);
+}
+
+.menu-btn {
+  color: var(--rv3-navy);
+  background: var(--rv3-surface);
+  border: 1px solid var(--rv3-line-strong);
+  border-radius: var(--rv3-radius-md);
+  box-shadow: var(--rv3-shadow-sm);
+}
+
+.menu-btn:hover,
+.menu-btn:focus {
+  color: var(--rv3-cyan);
+  background: var(--rv3-cyan-soft);
+  border-color: rgba(8, 145, 168, .3);
+}
+
+.guide-container {
+  width: min(100% - 32px, 1040px);
+  margin: 32px auto;
+  padding: clamp(20px, 4vw, 42px);
+  color: var(--rv3-ink);
+  background: var(--rv3-surface);
+  border: 1px solid var(--rv3-line);
+  border-radius: var(--rv3-radius-xl);
+  box-shadow: var(--rv3-shadow-md);
+}
+
+.section-title {
+  color: var(--rv3-navy);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  border-bottom-color: var(--rv3-line);
+}
+
+.section-intro-text,
+.guide-container p {
+  color: var(--rv3-ink-muted);
+}
+
+.section-divider {
+  border-top-color: var(--rv3-line);
+}
+
+.role-card,
+.feature-item {
+  color: var(--rv3-ink);
+  background: var(--rv3-surface-subtle);
+  border: 1px solid var(--rv3-line);
+  border-radius: var(--rv3-radius-lg);
+  box-shadow: var(--rv3-shadow-sm);
+}
+
+.role-card:hover,
+.feature-item:hover {
+  border-color: var(--rv3-line-strong);
+  box-shadow: var(--rv3-shadow-md);
+  transform: translateY(-2px);
+}
+
+.role-card h3,
+.feature-item h4 {
+  color: var(--rv3-navy);
+}
+
+.role-card.teacher h3 {
+  color: var(--rv3-teacher);
+}
+
+.role-card.student h3 {
+  color: var(--rv3-student);
+}
+
+.role-card ul li,
+.feature-item p {
+  color: var(--rv3-ink-muted);
+}
+
+.role-card ul li::before {
+  color: var(--rv3-cyan);
+}
+
+.role-card.teacher ul li::before {
+  color: var(--rv3-teacher);
+}
+
+.role-card.student ul li::before {
+  color: var(--rv3-student);
+}
+
+.feature-item i {
+  color: var(--rv3-cyan);
+}
+
+.side-menu {
+  color: var(--rv3-ink);
+  background: rgba(255, 255, 255, .99);
+  border-left: 1px solid var(--rv3-line);
+  box-shadow: -18px 0 55px rgba(20, 43, 70, .16);
+}
+
+.side-menu .menu-items a {
+  color: var(--rv3-ink);
+  background: var(--rv3-surface-subtle);
+  border-color: transparent;
+}
+
+.side-menu .menu-items a i {
+  color: var(--rv3-cyan);
+}
+
+.side-menu .menu-items a:hover {
+  color: var(--rv3-navy);
+  background: var(--rv3-cyan-soft);
+  border-color: rgba(8, 145, 168, .2);
+}
+
+.side-menu-close {
+  color: var(--rv3-navy);
+  background: var(--rv3-cyan-soft);
+  border-color: rgba(8, 145, 168, .25);
+}
+
+.guide-footer {
+  color: var(--rv3-ink-muted);
+  border-top-color: var(--rv3-line);
+}
+
+.guide-footer .copyright-text {
+  color: var(--rv3-ink-soft);
+}
+
+.error-container {
+  color: var(--rv3-ink);
+  background: var(--rv3-surface);
+  border: 1px solid var(--rv3-line);
+  border-radius: var(--rv3-radius-xl);
+  box-shadow: var(--rv3-shadow-lg);
+  animation: none;
+}
+
+.error-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 22px;
+  color: var(--rv3-cyan);
+  background: var(--rv3-cyan-soft);
+  border: 1px solid rgba(8, 145, 168, .16);
+  border-radius: 24px;
+  font-size: 2.2rem;
+  animation: none;
+}
+
+.error-title {
+  color: var(--rv3-navy);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.error-message {
+  color: var(--rv3-ink-muted);
+}
+
+.error-container .btn {
+  min-height: 48px;
+  border-radius: var(--rv3-radius-sm);
+  font-weight: 700;
+}
+
+.error-container .btn-primary {
+  color: #fff;
+  background: var(--rv3-navy);
+}
+
+.error-container .btn-primary:hover {
+  background: var(--rv3-navy-hover);
+}
+
+.error-container .btn-secondary {
+  color: var(--rv3-ink);
+  background: #edf2f6;
+  border: 1px solid var(--rv3-line);
+}
+
+.error-container .btn-secondary:hover {
+  background: #e4ebf1;
+}
+
+.logo-text {
+  color: var(--rv3-navy);
+}
+
+@media (max-width: 600px) {
+  .guide-container {
+    width: min(100% - 20px, 1040px);
+    margin: 16px auto;
+    padding: 20px 16px;
+    border-radius: var(--rv3-radius-lg);
+  }
+
+  .error-container {
+    padding: 24px 18px;
+    border-radius: var(--rv3-radius-lg);
+  }
+
+  .error-icon {
+    width: 72px;
+    height: 72px;
+    font-size: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-card:hover,
+  .feature-item:hover {
+    transform: none;
+  }
+}
