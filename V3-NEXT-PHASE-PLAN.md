@@ -242,7 +242,7 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 | Required-field feedback | Teacher missing fields relied mainly on a toast; student validation displayed a password error even when other fields were missing. | Per-field inline errors, `aria-invalid`, first-invalid focus, and error clearing as fields are corrected. |
 | Mobile typography | Responsive CSS order could reduce input text below the 16px mobile target. | A final mobile-scoped 16px rule in the last-loaded V3 stylesheet, verified in Chromium. |
 | Success state | The direct link was already present beside the room credentials; it needed stronger scanability and responsive wrapping. | Retained the existing link and copy action; refined the information grid and narrow-screen wrapping. |
-| Theme/header | Mobile header controls, menu theme toggle, and dark-theme support already existed on V3.1; a legacy mobile rule still forced classroom controls into a vertical stack. | Preserved theme behavior, overrode legacy mobile rules to force the classroom header and its controls into one compact non-wrapping horizontal row, and added browser assertions for row layout, icon-only labels, touch targets, and persisted theme switching. |
+| Theme/header | Mobile header controls, menu theme toggle, and dark-theme support already existed on V3.1; a legacy mobile rule forced the classroom metadata into a column and wrapped the header controls onto a second row. | Preserved theme behavior, overrode legacy mobile rules to force the classroom header, metadata, and controls into one compact non-wrapping horizontal row, and added browser assertions for row layout, icon-only labels, touch targets, and persisted theme switching. |
 
 ### Implemented changes
 
