@@ -16,6 +16,10 @@ function createHarness() {
     const attributes = new Map([['id', 'mainVideoFrame']]);
     const listeners = new Map();
     const frame = {
+      parentNode: videoContainer,
+      get attributes() { return [...attributes].map(([name, value]) => ({ name, value })); },
+      setAttribute(name, value) { attributes.set(name, String(value)); },
+      replaceWith(next) { currentIframe = next; },
       contentWindow: {
         postMessage(data, targetOrigin) {
           messages.push({ source: frame.contentWindow, data, targetOrigin });
@@ -43,15 +47,16 @@ function createHarness() {
     return frame;
   };
 
-  currentIframe = makeIframe();
   const videoContainer = {
     querySelector(selector) { return selector === '#mainVideoFrame' ? currentIframe : null; },
     appendChild() {}
   };
+  currentIframe = makeIframe();
   const document = {
     documentElement: { dataset: { theme: 'light' } },
     querySelector(selector) { return selector === '.video-container' ? videoContainer : null; },
-    createElement() {
+    createElement(tag) {
+      if (tag === 'iframe') return makeIframe();
       return { dataset: {}, setAttribute() {}, className: '', id: '', textContent: '' };
     }
   };
@@ -92,6 +97,7 @@ function createHarness() {
   return {
     window, messages, timers, bridge: window.RemoteVMVdoBridge,
     oldIframe: currentIframe,
+    get currentIframe() { return currentIframe; },
     replaceIframe() {
       currentIframe = makeIframe();
       window.dispatchEvent(new CustomEvent('remotevm:iframe-reset', {
@@ -111,13 +117,15 @@ test('explicit iframe-reset event synchronously binds the replacement frame', as
   assert.ok(newFrame.listenerCount > 0);
 
   const navigation = harness.bridge.navigate('https://server.online-exam.ir/?room=room2&p=secret');
-  assert.equal(newFrame.getAttribute('src'), 'https://server.online-exam.ir/?room=room2&p=secret');
+  const navigatingFrame = harness.currentIframe;
+  assert.notEqual(navigatingFrame, newFrame);
+  assert.equal(navigatingFrame.getAttribute('src'), 'https://server.online-exam.ir/?room=room2&p=secret');
   assert.equal(harness.messages.length, 0, 'state requests wait for the new frame load event');
 
-  newFrame.dispatch('load');
-  assert.equal(await navigation, newFrame);
+  navigatingFrame.dispatch('load');
+  assert.equal(await navigation, navigatingFrame);
   assert.ok(harness.messages.length >= 3, 'state, stream and theme requests are sent after load');
-  assert.ok(harness.messages.every(message => message.source === newFrame.contentWindow));
+  assert.ok(harness.messages.every(message => message.source === navigatingFrame.contentWindow));
   assert.ok(harness.messages.every(message => message.targetOrigin === 'https://server.online-exam.ir'));
 });
 
@@ -126,7 +134,8 @@ test('messages from the old iframe are rejected and messages from the new iframe
   const oldFrame = harness.oldIframe;
   const newFrame = harness.replaceIframe();
   const navigation = harness.bridge.navigate('https://server.online-exam.ir/?room=room3&p=secret');
-  newFrame.dispatch('load');
+  const navigatingFrame = harness.currentIframe;
+  navigatingFrame.dispatch('load');
   await navigation;
 
   let forwarded = 0;
@@ -141,7 +150,7 @@ test('messages from the old iframe are rejected and messages from the new iframe
 
   harness.window.dispatchEvent({
     type: 'message',
-    source: newFrame.contentWindow,
+    source: navigatingFrame.contentWindow,
     origin: 'https://server.online-exam.ir',
     data: { action: 'director-connected' }
   });
@@ -164,8 +173,9 @@ test('a newer navigation cancels the older attempt and only the current load res
   const second = harness.bridge.navigate('https://server.online-exam.ir/?room=second&p=secret');
 
   await assert.rejects(first, /superseded/);
-  harness.oldIframe.dispatch('load');
-  assert.equal(await second, harness.oldIframe);
+  const current = harness.currentIframe;
+  current.dispatch('load');
+  assert.equal(await second, current);
 });
 
 test('replacing the iframe cancels any pending navigation from the old browsing context', async () => {
@@ -175,6 +185,8 @@ test('replacing the iframe cancels any pending navigation from the old browsing 
 
   await assert.rejects(pending, /iframe was replaced/);
   const next = harness.bridge.navigate('https://server.online-exam.ir/?room=new&p=secret');
-  replacement.dispatch('load');
-  assert.equal(await next, replacement);
+  const current = harness.currentIframe;
+  assert.notEqual(current, replacement);
+  current.dispatch('load');
+  assert.equal(await next, current);
 });
