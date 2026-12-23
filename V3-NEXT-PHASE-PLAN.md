@@ -428,3 +428,16 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - The leave/re-entry browser scenario uses a deterministic iframe-reset stub. The separate Node lifecycle suite verifies the exact-origin `close: true` message, disconnect acknowledgement, bounded timeout, origin rejection, browsing-context replacement, preserved permissions, and concurrent-reset idempotency.
 - **Live backend boundary:** actual VDO.Ninja host/student sessions, remote media teardown, and immediate re-entry against `server.online-exam.ir` have not been exercised in a live class. These remain manual runtime acceptance items; no production deployment was performed.
 - No merge to `V3.1`, `V3`, `redesign-gpt`, or `main`, and no production deployment was performed.
+
+
+### 9.7 — Follow-up: deterministic iframe rebind and navigation readiness
+
+- Follow-up implementation on `V3.2`: commit `a0573fa2a3c6b129346d6b349a7c86045b5d174a`.
+- The bridge now listens directly for `remotevm:iframe-reset` and binds the supplied replacement iframe synchronously; MutationObserver remains only as a defensive fallback.
+- Added a single bridge navigation method that verifies the destination origin against the configured `SERVER_URL`, binds the current iframe, registers load/error handlers before setting `src`, and resolves only after the new browsing context fires `load` (20-second bounded timeout).
+- Teacher and student entry flows now use the bridge navigation method rather than assigning `iframe.src` directly. A failed iframe navigation restores the entry screen and stops the class timer.
+- Added bridge tests for synchronous replacement binding, waiting for iframe load, accepting messages only from the replacement frame, and rejecting off-origin destinations.
+- Expanded the visual QA workflow to run all Node regression tests and to trigger when any `tests/**/*.test.mjs` file changes.
+- Follow-up test-alignment commit: `a606cb051ff8979573babac511e75fb99a414009`; updates legacy assertions to the existing lifecycle API and correct null-attribute semantics.
+- **Runtime boundary remains:** CI validates the parent-page bridge and iframe event lifecycle with deterministic mocks. Real cross-origin VDO.Ninja media teardown and saved-room re-entry still require a live class/preview session.
+- No merge or deployment was performed.
