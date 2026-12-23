@@ -2247,9 +2247,12 @@ header.main-header{justify-content:space-between}
                 } else {
                     const oldIframe = document.getElementById('mainVideoFrame');
                     if (!oldIframe) throw new Error('The classroom iframe is missing.');
-                    const freshIframe = oldIframe.cloneNode(false);
-                    freshIframe.removeAttribute('src');
-                    freshIframe.removeAttribute('srcdoc');
+                    const freshIframe = document.createElement('iframe');
+                    for (const attribute of Array.from(oldIframe.attributes)) {
+                        if (attribute.name !== 'src' && attribute.name !== 'srcdoc') {
+                            freshIframe.setAttribute(attribute.name, attribute.value);
+                        }
+                    }
                     oldIframe.onload = null;
                     oldIframe.onerror = null;
                     oldIframe.replaceWith(freshIframe);
