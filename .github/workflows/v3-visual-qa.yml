@@ -1,4 +1,4 @@
-name: V3.2 Responsive & Entry Lifecycle Visual QA
+name: V3.3 Responsive & Recovery Visual QA
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
   browser-visual-qa:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout V3.2
+      - name: Checkout current V3 branch ref
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
