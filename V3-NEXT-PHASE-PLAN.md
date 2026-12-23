@@ -242,7 +242,7 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 | Required-field feedback | Teacher missing fields relied mainly on a toast; student validation displayed a password error even when other fields were missing. | Per-field inline errors, `aria-invalid`, first-invalid focus, and error clearing as fields are corrected. |
 | Mobile typography | Responsive CSS order could reduce input text below the 16px mobile target. | A final mobile-scoped 16px rule in the last-loaded V3 stylesheet, verified in Chromium. |
 | Success state | The direct link was already present beside the room credentials; it needed stronger scanability and responsive wrapping. | Retained the existing link and copy action; refined the information grid and narrow-screen wrapping. |
-| Theme/header | Mobile header controls, menu theme toggle, and dark-theme support already existed on V3.1; a legacy mobile rule still forced classroom controls into a vertical stack. | Preserved theme behavior, overrode the legacy rule so classroom controls stay in one compact horizontal row, and added browser assertions for row layout, icon-only labels, touch targets, and persisted theme switching. |
+| Theme/header | Mobile header controls, menu theme toggle, and dark-theme support already existed on V3.1; a legacy mobile rule still forced classroom controls into a vertical stack. | Preserved theme behavior, overrode legacy mobile rules to force the classroom header and its controls into one compact non-wrapping horizontal row, and added browser assertions for row layout, icon-only labels, touch targets, and persisted theme switching. |
 
 ### Implemented changes
 
@@ -254,7 +254,7 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - Added inline required-field errors, `aria-invalid` state, focus to the first invalid field, and clearing of field errors as users correct input. Existing room ID, class name, and password rules remain intact.
 - Kept the class-created success panel's room ID, password, and direct join link together, with individual copy actions. The same direct link remains available in the classroom menu.
 - Refined success information layout and touch-sized copy controls; responsive form inputs remain at least 16px on mobile.
-- Verified mobile top navigation and classroom controls remain icon-only with accessible labels; classroom controls retain touch-sized hit areas and the classroom header stays in a compact single row.
+- Verified mobile top navigation and classroom controls remain icon-only with accessible labels; classroom controls retain touch-sized hit areas and the classroom header stays in a compact single row (58px target height).
 
 ### Browser evidence
 
