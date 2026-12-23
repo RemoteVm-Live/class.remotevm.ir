@@ -2,7 +2,7 @@
 
 ## Status
 
-- Working branch: `V3`
+- Working branch: `V3.1` (created from `V3` at `a7da4ee984fe9617a62242c0d23d670d62631fa5`)
 - Base: `redesign-gpt` at `ef92f5dc36fa43cd0b254c54c565c62c04a197ce`
 - Reference project: [RemoteVM Call — Final-v3](https://github.com/RemoteVm-Live/call.remo/tree/Final-v3)
 - Reference revision inspected: `405be07f7a24792c445e63e8d6f6bb4266c7c14a`
@@ -189,7 +189,7 @@ Run automated tests for lifecycle and protected contracts, then perform manual b
 - No Production deployment, merge to main, or merge to redesign-gpt has been performed.
 ## 6. Release boundary
 
-All work remains on branch `V3`. Do not merge to `redesign-gpt` or `main`, change the production Pages source, or deploy to `class.remotevm.ir` without separate authorization.
+All work in this continuation remains on branch `V3.1`, created from `V3`. Do not merge to `V3`, `redesign-gpt`, or `main`; do not change the production Pages source or deploy to `class.remotevm.ir` without separate authorization.
 
 ## 7.7 — Entry experience refinement (planned next phase)
 
@@ -231,3 +231,32 @@ The current entry page has a strong identity panel, but the role-selection area 
 - Implement the approved visual/interaction changes in a separate commit on V3.
 - Extend regression tests for role selection, form visibility, field contracts, validation, history controls, and URL generation.
 - Do not merge, deploy, or modify main / redesign-gpt as part of this phase.
+
+
+## 7.8 — Live VDO.Ninja iframe theme synchronization
+
+**Status: implemented on `V3.1`; automated regression coverage added.**
+
+### Implementation
+
+- The existing `assets/js/v3-iframe-api.js` bridge remains the only messaging path to the embedded VDO.Ninja page.
+- The bridge sends the documented IFRAME API `style` command with a theme-specific CSS stylesheet, using the iframe's exact active origin rather than wildcard `*`.
+- The stylesheet adapts the embedded page canvas, text, form controls, links, and common menu/dialog surfaces to the selected RemoteVM Class light/dark palette. Video and media elements are intentionally excluded.
+- `setTheme()` dispatches `remotevm:theme-change` after updating the parent theme and persisted preference.
+- The bridge applies the current theme after iframe load and re-applies the latest selected theme after iframe replacement/re-entry.
+- If the theme changes before the iframe is ready, the event is retained as the current selection and the latest state is sent when the iframe loads.
+- Theme changes do not modify iframe `src`, rebuild the iframe, reload the embedded page, or change the teacher/student URL builders.
+
+### Protected contracts
+
+- `SERVER_URL` remains `https://server.online-exam.ir`.
+- Teacher URL remains `/?proxy&director=...&password=...&showdirector` with the existing optional `&minidirector`.
+- Student URL remains `/?room=...&p=...&sl&broadcast`.
+- Existing iframe permissions, lifecycle reset behavior, whiteboard launch, and LocalStorage keys remain unchanged.
+
+### Acceptance and verification
+
+- Node regression tests verify initial theme application, live light/dark updates, pending theme selection before iframe load, origin-targeted messages, and reapplication after iframe replacement.
+- Existing design-system tests verify URL builder, backend, theme preference, and UI contracts.
+- Browser visual QA runs against the checked-out branch; its classroom view remains a local shell simulation with a blank iframe and does not prove live cross-origin rendering.
+- Actual CSS rendering inside the deployed `server.online-exam.ir` fork, camera/microphone sessions, and host/student collaboration require a live runtime check and are not claimed as verified by local browser tests.
