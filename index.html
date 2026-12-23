@@ -1133,7 +1133,7 @@ header.main-header{justify-content:space-between}
                 </form>
 
                 <!-- Success Message -->
-                <div id="successMessage" style="display: none;" aria-live="polite">
+                <div id="successMessage" style="display: none;" role="status" aria-live="polite">
                     <div class="success-section">
                         <div class="success-icon">
                             <i class="fas fa-check-circle"></i>
@@ -1482,7 +1482,7 @@ header.main-header{justify-content:space-between}
             const studentSelect = document.getElementById('studentClassHistory');
             
             const teacherClasses = JSON.parse(localStorage.getItem('teacherClasses') || '[]');
-            teacherSelect.innerHTML = '<option value="">انتخاب کلاس قبلی (اختیاری)</option>';
+            teacherSelect.innerHTML = '<option value="">' + (teacherClasses.length ? 'انتخاب کلاس قبلی (اختیاری)' : 'هنوز کلاسی ذخیره نشده است') + '</option>';
             teacherClasses.forEach(cls => {
                 const option = document.createElement('option');
                 option.value = cls.roomId;
@@ -1491,7 +1491,7 @@ header.main-header{justify-content:space-between}
             });
 
             const studentClasses = JSON.parse(localStorage.getItem('studentClasses') || '[]');
-            studentSelect.innerHTML = '<option value="">انتخاب کلاس قبلی (اختیاری)</option>';
+            studentSelect.innerHTML = '<option value="">' + (studentClasses.length ? 'انتخاب کلاس قبلی (اختیاری)' : 'هنوز کلاسی ذخیره نشده است') + '</option>';
             studentClasses.forEach(cls => {
                 const option = document.createElement('option');
                 option.value = cls.roomId;
@@ -1542,13 +1542,17 @@ header.main-header{justify-content:space-between}
         function selectRole(role) {
             currentRole = role;
             document.getElementById('roleSelection').style.display = 'none';
-            
+            const activeForm = document.getElementById(role === 'teacher' ? 'teacherForm' : 'studentForm');
+
             if (role === 'teacher') {
-                document.getElementById('teacherForm').classList.add('active');
+                activeForm.classList.add('active');
                 generateRoomId();
             } else {
-                document.getElementById('studentForm').classList.add('active');
+                activeForm.classList.add('active');
             }
+
+            const firstInput = activeForm.querySelector('.form-input');
+            if (firstInput) requestAnimationFrame(() => firstInput.focus());
         }
 
         function generateRoomId() {
