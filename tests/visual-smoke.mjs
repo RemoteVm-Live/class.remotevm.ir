@@ -53,7 +53,11 @@ const viewports = [
 ];
 
 const waitForLayout = page => page.waitForTimeout(180);
-const capture = (page, name) => page.screenshot({ path: resolve(output, name + '.png'), fullPage: true });
+const capture = async (page, name) => {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: resolve(output, name + '.png'), fullPage: true });
+};
 
 try {
   for (const viewport of viewports) {
@@ -172,6 +176,8 @@ try {
       success.linkText === success.linkHref && success.linkHref.includes('/?room=') &&
       success.linkHref.includes('&p=Class1234&sl&broadcast') && success.linkCopy,
       JSON.stringify(success));
+    await page.locator('#toast').evaluate(el => el.classList.remove('show'));
+    await page.waitForTimeout(650); // allow the success panel's scroll/fade transition to settle
     await capture(page, 'teacher-class-created-' + viewport.name);
 
     // Return to role selection and test student validation and history.
@@ -219,11 +225,14 @@ try {
     }));
     record(viewport.name + ' menu theme control switches and persists dark theme',
       dark.theme === 'dark' && dark.stored === 'dark' && dark.pressed === 'true', JSON.stringify(dark));
+    await page.locator('#toast').evaluate(el => el.classList.remove('show'));
     await capture(page, 'entry-dark-theme-' + viewport.name);
 
     // Render classroom shell without starting a live camera/microphone session.
     await page.evaluate(() => {
       document.getElementById('hamburgerMenu').classList.remove('active');
+      document.body.style.overflow = '';
+      document.getElementById('toast').classList.remove('show');
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('mainHeader').style.display = 'none';
       document.getElementById('classroomHeader').style.display = 'flex';
