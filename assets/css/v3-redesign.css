@@ -102,7 +102,7 @@ header.main-header {
 .entry-eyebrow span { width:8px; height:8px; background:#8bd1b5; box-shadow:none; }
 .entry-copy h1 {
   max-width:10ch; margin:18px 0 18px; color:#fff;
-  font-size:clamp(2.45rem,4.4vw,4.15rem); font-weight:800;
+  font-size:clamp(2rem,3.4vw,3.15rem); font-weight:800;
   line-height:1.45; letter-spacing:-.055em;
 }
 .entry-copy h1 em { color:#a6dfc9; }
