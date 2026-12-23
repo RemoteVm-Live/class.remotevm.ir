@@ -6,6 +6,7 @@ on:
       - V3.1
     paths:
       - 'index.html'
+      - 'assets/css/v3-redesign.css'
       - 'assets/js/v3-iframe-api.js'
       - 'tests/v3-design-system.test.mjs'
       - 'tests/v3-iframe-theme.test.mjs'
