@@ -288,7 +288,7 @@ try {
       leaveState.savedHistory && leaveState.activeSessionCleared && leaveState.banner === 'default',
       JSON.stringify(leaveState));
     await page.locator('.role-btn.student').click();
-    await page.locator('#studentForm .history-disclosure summary').click();
+    await page.locator('#studentForm .history-disclosure').evaluate(el => { el.open = true; });
     await page.locator('#studentClassHistory').selectOption('saved123');
     await page.evaluate(() => loadStudentClass());
     record(viewport.name + ' saved class can be selected again without parent reload',
