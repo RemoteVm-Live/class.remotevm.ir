@@ -84,6 +84,12 @@ try {
       })
     );
     record(viewport.name + ' role choices meet touch target minimum', roleTargets);
+    if (viewport.mobile) {
+      const mainHeader = await page.locator('#mainHeader .hamburger-btn').evaluate(button =>
+        button.getAttribute('aria-label') && button.querySelector('i') && button.textContent.trim() === ''
+      );
+      record(viewport.name + ' top navigation uses an accessible icon-only menu button', mainHeader);
+    }
 
     // Keyboard activation: the teacher path must work with Enter, not only pointer clicks.
     await page.locator('.role-btn.teacher').focus();
@@ -92,6 +98,8 @@ try {
     await page.keyboard.press('Enter');
     await waitForLayout(page);
     record(viewport.name + ' keyboard Enter opens teacher form', await page.locator('#teacherForm').evaluate(el => el.classList.contains('active')));
+    record(viewport.name + ' keyboard role selection moves focus into teacher form',
+      await page.locator('#teacherName').evaluate(el => el === document.activeElement));
     await capture(page, 'teacher-form-' + viewport.name);
 
     const teacherLayout = await page.evaluate(() => {
@@ -112,6 +120,8 @@ try {
 
     record(viewport.name + ' teacher history is secondary and collapsed',
       await page.locator('#teacherForm .history-disclosure').evaluate(el => !el.open));
+    record(viewport.name + ' empty teacher history has a clear state',
+      (await page.locator('#teacherClassHistory option').first().textContent()).includes('هنوز کلاسی'));
     record(viewport.name + ' teacher password visibility control exists',
       await page.locator('#teacherForm .password-visibility-toggle').count() === 1);
 
@@ -175,6 +185,8 @@ try {
     await capture(page, 'student-form-' + viewport.name);
     record(viewport.name + ' student history is secondary and collapsed',
       await page.locator('#studentForm .history-disclosure').evaluate(el => !el.open));
+    record(viewport.name + ' empty student history has a clear state',
+      (await page.locator('#studentClassHistory option').first().textContent()).includes('هنوز کلاسی'));
 
     await page.locator('#studentForm .btn-primary').click();
     await waitForLayout(page);
