@@ -9,7 +9,6 @@ on:
       - 'assets/css/v3-redesign.css'
       - 'assets/js/v3-iframe-api.js'
       - 'assets/js/v3-iframe-lifecycle.js'
-      - 'assets/css/v3-redesign.css'
       - 'V3-NEXT-PHASE-PLAN.md'
       - 'tests/v3-iframe-lifecycle.test.mjs'
       - 'tests/v3-design-system.test.mjs'
