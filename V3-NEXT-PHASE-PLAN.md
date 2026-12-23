@@ -346,3 +346,9 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - The existing Node design/iframe regression workflow is configured to run on pushes to `V3.1` when the relevant source/test paths change.
 - Per the execution instruction for this continuation, no staged browser-test or screenshot-capture phase was performed.
 - Actual rendering inside the live VDO.Ninja cross-origin page, device permissions, and live host/student session behavior remain runtime concerns and are not claimed as verified here.
+
+
+### Phase 8 regression run
+
+- Node-only V3 design and iframe regression workflow: [run 51212302131](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51212302131) — **success**.
+- This run executed the repository's Node regression suite after the adaptive theme, markup, and test changes. The subsequent CSS-only adjustment preserves the teacher-only whiteboard visibility rule; no browser screenshot or browser QA run was started for Phase 8.
