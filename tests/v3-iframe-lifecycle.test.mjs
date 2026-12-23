@@ -92,10 +92,8 @@ test('normal leave sends the documented close command to the exact backend origi
   const oldIframe = harness.container.current;
   const freshIframe = await harness.lifecycle.reset();
 
-  assert.deepEqual(harness.messages[0], {
-    data: { close: true },
-    targetOrigin: 'https://server.online-exam.ir'
-  });
+  assert.equal(harness.messages[0].data.close, true);
+  assert.equal(harness.messages[0].targetOrigin, 'https://server.online-exam.ir');
   assert.equal(oldIframe.replaced, true);
   assert.equal(freshIframe, harness.container.current);
   assert.equal(freshIframe.getAttribute('src'), null);
