@@ -260,6 +260,8 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 
 - `tests/visual-smoke.mjs` now captures initial role selection, teacher form, teacher validation errors, class-created confirmation, student form, student validation errors, dark theme, classroom header, Help, and 404.
 - Browser checks run at 320, 390, 768, 1024, and 1440 CSS-pixel widths. They assert no horizontal overflow, native role-button semantics, keyboard activation/focus, form fit, field-level validation, history disclosure/empty states, password reveal, direct-link generation/copy affordance, theme persistence, and mobile icon-only header controls.
+- Final Browser Visual QA: [run 51208747114](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51208747114) — **119 assertions passed, 0 failures**. The run uploads the responsive screenshot artifact (`class-v3-visual-qa`).
+- Final design/iframe regression: [run 51207752646](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51207752646) — **17 tests passed, 0 failures**.
 - The browser suite does not create a live classroom or contact the production video backend. Invalid credentials against the real server, camera/microphone permissions, real host/student sessions, whiteboard collaboration, and live leave/re-entry remain runtime checks outside this local browser harness.
 
 
