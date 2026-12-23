@@ -93,3 +93,44 @@ test('teacher class details expose the generated direct join link in success and
   assert.match(html, /menuDirectLink\.href = directLink/);
   assert.match(html, /copyText\('directLinkDisplay'\)/);
 });
+
+
+test('role selection uses native accessible buttons with clear teacher/student intent', () => {
+  assert.match(html, /<button type="button" class="role-btn teacher"/);
+  assert.match(html, /<button type="button" class="role-btn student"/);
+  assert.match(html, /aria-describedby="teacherRoleDescription"/);
+  assert.match(html, /aria-describedby="studentRoleDescription"/);
+  assert.match(html, /role-selection-heading/);
+  assert.match(redesignCss, /\.role-btn:focus-visible/);
+});
+
+test('teacher and student forms keep history secondary and expose password visibility controls', () => {
+  assert.match(html, /<details class="history-disclosure">/);
+  assert.match(html, /id="teacherClassHistory"/);
+  assert.match(html, /id="studentClassHistory"/);
+  assert.match(html, /togglePasswordVisibility\('roomPassword', this\)/);
+  assert.match(html, /togglePasswordVisibility\('studentRoomPassword', this\)/);
+  assert.match(html, /id="teacherNameError"/);
+  assert.match(html, /id="studentNameError"/);
+  assert.match(html, /id="studentRoomIdError"/);
+  assert.match(html, /clearRequiredFieldError/);
+  assert.match(redesignCss, /\.history-disclosure/);
+  assert.match(redesignCss, /\.input-with-action/);
+});
+
+test('teacher success state exposes a copyable direct link alongside room credentials', () => {
+  assert.match(html, /id="roomIdDisplay"/);
+  assert.match(html, /id="roomPassDisplay"/);
+  assert.match(html, /id="directLinkDisplay"/);
+  assert.match(html, /copyText\('directLinkDisplay'\)/);
+  assert.match(html, /menuDirectLink/);
+  assert.match(redesignCss, /#teacherForm \.info-item/);
+});
+
+test('dark theme is persisted, menu-accessible and applied to entry and classroom surfaces', () => {
+  assert.match(html, /id="themeToggleBtn"/);
+  assert.match(html, /function toggleTheme\(\)/);
+  assert.match(html, /localStorage\.setItem\(['"]rv3-theme['"]/);
+  assert.match(redesignCss, /html\[data-theme="dark"\]/);
+  assert.match(redesignCss, /html\[data-theme="dark"\] \.history-disclosure/);
+});
