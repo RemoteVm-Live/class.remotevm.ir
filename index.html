@@ -1034,40 +1034,42 @@ header.main-header{justify-content:space-between}
             </div>
 
             <!-- Role Selection -->
-            <section id="roleSelection">
+            <section id="roleSelection" aria-labelledby="roleSelectionTitle">
+                <div class="role-selection-heading">
+                    <h2 id="roleSelectionTitle">از کجا شروع می‌کنید؟</h2>
+                    <p>نقش خود را انتخاب کنید تا مراحل بعدی متناسب با شما نمایش داده شود.</p>
+                </div>
                 <div class="role-buttons">
-                    <div class="role-btn teacher" onclick="selectRole('teacher')" tabindex="0" role="button" aria-label="ورود به عنوان استاد">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                        <h3>ورود به عنوان استاد</h3>
-                        <p>کلاس جدید ایجاد کنید و درس را مدیریت کنید</p>
-                    </div>
-                    <div class="role-btn student" onclick="selectRole('student')" tabindex="0" role="button" aria-label="پیوستن به کلاس">
-                        <i class="fas fa-user-graduate"></i>
+                    <button type="button" class="role-btn teacher" onclick="selectRole('teacher')" aria-label="ایجاد کلاس به عنوان استاد" aria-describedby="teacherRoleDescription" aria-controls="teacherForm">
+                        <span class="role-card-kicker">برای مدرس</span>
+                        <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
+                        <h3>ایجاد کلاس جدید</h3>
+                        <p id="teacherRoleDescription">اتاق آموزشی بسازید، رمز تعیین کنید و لینک ورود را برای دانشجویان بفرستید.</p>
+                        <span class="role-card-action">شروع ساخت کلاس <i class="fas fa-arrow-left" aria-hidden="true"></i></span>
+                    </button>
+                    <button type="button" class="role-btn student" onclick="selectRole('student')" aria-label="پیوستن به کلاس به عنوان دانشجو" aria-describedby="studentRoleDescription" aria-controls="studentForm">
+                        <span class="role-card-kicker">برای دانشجو</span>
+                        <i class="fas fa-user-graduate" aria-hidden="true"></i>
                         <h3>پیوستن به کلاس</h3>
-                        <p>با شناسه و رمز کلاس به درس بپیوندید</p>
-                    </div>
+                        <p id="studentRoleDescription">با نام، شناسه اتاق و رمز دریافتی از استاد وارد جلسه شوید.</p>
+                        <span class="role-card-action">ورود به کلاس <i class="fas fa-arrow-left" aria-hidden="true"></i></span>
+                    </button>
                 </div>
             </section>
 
             <!-- Teacher Form -->
             <section class="form-section" id="teacherForm">
                 <h2 style="margin-bottom: 1rem; color: var(--teacher-color); font-size: 1.2rem;">
-                    <i class="fas fa-chalkboard-teacher"></i> ایجاد کلاس جدید
+                    <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> ایجاد کلاس جدید
                 </h2>
+                <p class="form-intro">مشخصات کلاس و رمز ورود را تعیین کنید. پس از ساخت، لینک مستقیم را برای دانشجویان ارسال کنید.</p>
                 
                 <form onsubmit="return false;">
                     <div class="form-group">
-                        <label class="form-label" for="teacherClassHistory">کلاس‌های قبلی</label>
-                        <select class="form-select" id="teacherClassHistory" onchange="loadTeacherClass()">
-                            <option value="">انتخاب کلاس قبلی (اختیاری)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="teacherName">نام شما <span style="color: var(--danger);">*</span></label>
-                        <input type="text" class="form-input" id="teacherName" placeholder="مثال: دکتر احمدی" required aria-required="true" aria-describedby="teacherNameHelp">
-                        <div class="help-text" id="teacherNameHelp">
-                            <i class="fas fa-info-circle"></i> نام کامل خود را وارد کنید
-                        </div>
+                        <label class="form-label" for="teacherName">نام مدرس <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="teacherName" placeholder="مثال: دکتر احمدی" autocomplete="name" required aria-required="true" aria-describedby="teacherNameHelp teacherNameError">
+                        <div class="help-text" id="teacherNameHelp">نامی که دانشجویان در کلاس می‌بینند.</div>
+                        <div class="error-message" id="teacherNameError" role="alert">وارد کردن نام مدرس الزامی است.</div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="className">نام کلاس <span style="color: var(--danger);">*</span></label>
@@ -1091,7 +1093,10 @@ header.main-header{justify-content:space-between}
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="roomPassword">رمز عبور اتاق <span style="color: var(--danger);">*</span></label>
-                        <input type="password" class="form-input" id="roomPassword" placeholder="رمز عبور امن وارد کنید" required aria-required="true" aria-describedby="roomPasswordHelp roomPasswordError" oninput="validatePassword(this)">
+                        <div class="input-with-action">
+                            <input type="password" class="form-input" id="roomPassword" placeholder="رمز عبور امن وارد کنید" autocomplete="new-password" required aria-required="true" aria-describedby="roomPasswordHelp roomPasswordError" oninput="validatePassword(this)">
+                            <button type="button" class="input-action-btn password-visibility-toggle" onclick="togglePasswordVisibility('roomPassword', this)" aria-label="نمایش رمز عبور" aria-controls="roomPassword" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+                        </div>
                         <div class="help-text" id="roomPasswordHelp">
                             <i class="fas fa-info-circle"></i> حداقل ۴ کاراکتر (یا ۸ کاراکتر با حروف و اعداد در حالت پیچیده)
                         </div>
@@ -1107,7 +1112,17 @@ header.main-header{justify-content:space-between}
                             <label for="minimalRoom">اتاق مینیمال (پیش‌فرض) / پیشرفته</label>
                         </div>
                     </div>
-                    <div class="button-group">
+                    <details class="history-disclosure">
+                    <summary><i class="fas fa-history" aria-hidden="true"></i> استفاده از کلاس قبلی <span>اختیاری</span></summary>
+                    <div class="form-group">
+                        <label class="form-label" for="teacherClassHistory">کلاس‌های قبلی</label>
+                        <select class="form-select" id="teacherClassHistory" onchange="loadTeacherClass()">
+                            <option value="">انتخاب کلاس قبلی (اختیاری)</option>
+                        </select>
+                        <p class="history-help">با انتخاب یک مورد، اطلاعات همان کلاس در فرم قرار می‌گیرد.</p>
+                    </div>
+                </details>
+                <div class="button-group">
                         <button type="button" class="btn btn-primary" onclick="createClassroom()">
                             <i class="fas fa-plus-circle"></i> ایجاد و ورود
                         </button>
@@ -1164,41 +1179,43 @@ header.main-header{justify-content:space-between}
             <!-- Student Form -->
             <section class="form-section" id="studentForm">
                 <h2 style="margin-bottom: 1rem; color: var(--student-color); font-size: 1.2rem;">
-                    <i class="fas fa-user-graduate"></i> پیوستن به کلاس
+                    <i class="fas fa-user-graduate" aria-hidden="true"></i> پیوستن به کلاس
                 </h2>
+                <p class="form-intro">اطلاعات ورود را دقیقاً مطابق مشخصاتی که از مدرس دریافت کرده‌اید وارد کنید.</p>
                 
                 <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label class="form-label" for="studentName">نام دانشجو <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="studentName" placeholder="مثال: علی حسینی" autocomplete="name" required aria-required="true" aria-describedby="studentNameHelp studentNameError">
+                        <div class="help-text" id="studentNameHelp">این نام برای شناسایی شما در کلاس نمایش داده می‌شود.</div>
+                        <div class="error-message" id="studentNameError" role="alert">وارد کردن نام دانشجو الزامی است.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="studentRoomId">شناسه اتاق <span style="color: var(--danger);">*</span></label>
+                        <input type="text" class="form-input" id="studentRoomId" placeholder="شناسه دریافت‌شده از استاد" autocomplete="off" required aria-required="true" aria-describedby="studentRoomIdHelp studentRoomIdError">
+                        <div class="help-text" id="studentRoomIdHelp">شناسه‌ای را وارد کنید که مدرس برای شما ارسال کرده است.</div>
+                        <div class="error-message" id="studentRoomIdError" role="alert">وارد کردن شناسه اتاق الزامی است.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="studentRoomPassword">رمز عبور اتاق <span style="color: var(--danger);">*</span></label>
+                        <div class="input-with-action">
+                            <input type="password" class="form-input" id="studentRoomPassword" placeholder="رمز عبور دریافت‌شده از استاد" autocomplete="current-password" required aria-required="true" aria-describedby="studentRoomPasswordHelp studentRoomPasswordError">
+                            <button type="button" class="input-action-btn password-visibility-toggle" onclick="togglePasswordVisibility('studentRoomPassword', this)" aria-label="نمایش رمز عبور" aria-controls="studentRoomPassword" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="help-text" id="studentRoomPasswordHelp">رمز عبور کلاس را از مدرس دریافت کنید.</div>
+                        <div class="error-message" id="studentRoomPasswordError" role="alert">وارد کردن رمز عبور الزامی است.</div>
+                    </div>
+                    <details class="history-disclosure">
+                    <summary><i class="fas fa-history" aria-hidden="true"></i> استفاده از کلاس قبلی <span>اختیاری</span></summary>
                     <div class="form-group">
                         <label class="form-label" for="studentClassHistory">کلاس‌های قبلی</label>
                         <select class="form-select" id="studentClassHistory" onchange="loadStudentClass()">
                             <option value="">انتخاب کلاس قبلی (اختیاری)</option>
                         </select>
+                        <p class="history-help">با انتخاب یک مورد، شناسه و رمز همان کلاس قرار می‌گیرد.</p>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="studentName">نام شما <span style="color: var(--danger);">*</span></label>
-                        <input type="text" class="form-input" id="studentName" placeholder="مثال: علی حسینی" required aria-required="true" aria-describedby="studentNameHelp">
-                        <div class="help-text" id="studentNameHelp">
-                            <i class="fas fa-info-circle"></i> نام کامل خود را وارد کنید
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="studentRoomId">شناسه اتاق <span style="color: var(--danger);">*</span></label>
-                        <input type="text" class="form-input" id="studentRoomId" placeholder="شناسه دریافت‌شده از استاد" required aria-required="true" aria-describedby="studentRoomIdHelp">
-                        <div class="help-text" id="studentRoomIdHelp">
-                            <i class="fas fa-info-circle"></i> شناسه اتاق را دقیق وارد کنید
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="studentRoomPassword">رمز عبور اتاق <span style="color: var(--danger);">*</span></label>
-                        <input type="password" class="form-input" id="studentRoomPassword" placeholder="رمز عبور دریافت‌شده از استاد" required aria-required="true" aria-describedby="studentRoomPasswordHelp studentRoomPasswordError">
-                        <div class="help-text" id="studentRoomPasswordHelp">
-                            <i class="fas fa-info-circle"></i> رمز عبور دریافت‌شده از استاد را وارد کنید
-                        </div>
-                        <div class="error-message" id="studentRoomPasswordError">
-                            رمز عبور نمی‌تواند خالی باشد
-                        </div>
-                    </div>
-                    <div class="button-group">
+                </details>
+                <div class="button-group">
                         <button type="button" class="btn btn-primary" onclick="joinClassroom()">
                             <i class="fas fa-sign-in-alt"></i> ورود به کلاس
                         </button>
@@ -1547,44 +1564,44 @@ header.main-header{justify-content:space-between}
             const value = input.value;
             const regex = /^[a-zA-Z0-9]{6,}$/;
             const errorElement = document.getElementById('roomIdError');
-            
-            if (!regex.test(value)) {
-                input.classList.add('error');
-                errorElement.classList.add('show');
-                input.value = value.replace(/[^a-zA-Z0-9]/g, '');
-            } else {
-                input.classList.remove('error');
-                errorElement.classList.remove('show');
-            }
+            const invalid = !regex.test(value);
+            input.classList.toggle('error', invalid);
+            input.setAttribute('aria-invalid', String(invalid));
+            errorElement.classList.toggle('show', invalid);
+            if (invalid) input.value = value.replace(/[^a-zA-Z0-9]/g, '');
         }
 
         function validateClassName(input) {
             const value = input.value;
             const regex = /^[a-zA-Z0-9]+$/;
             const errorElement = document.getElementById('classNameError');
-            
-            if (!regex.test(value)) {
-                input.classList.add('error');
-                errorElement.classList.add('show');
-                input.value = value.replace(/[^a-zA-Z0-9]/g, '');
-            } else {
-                input.classList.remove('error');
-                errorElement.classList.remove('show');
-            }
+            const invalid = !regex.test(value);
+            input.classList.toggle('error', invalid);
+            input.setAttribute('aria-invalid', String(invalid));
+            errorElement.classList.toggle('show', invalid);
+            if (invalid) input.value = value.replace(/[^a-zA-Z0-9]/g, '');
         }
 
         function validatePassword(input) {
             const value = input.value;
             const errorElement = document.getElementById('roomPasswordError');
-            let regex = isSimplePassword ? /^[a-zA-Z0-9]{4,}$/ : /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
-            
-            if (!regex.test(value)) {
-                input.classList.add('error');
-                errorElement.classList.add('show');
-            } else {
-                input.classList.remove('error');
-                errorElement.classList.remove('show');
-            }
+            const regex = isSimplePassword ? /^[a-zA-Z0-9]{4,}$/ : /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
+            const invalid = !regex.test(value);
+            input.classList.toggle('error', invalid);
+            input.setAttribute('aria-invalid', String(invalid));
+            errorElement.classList.toggle('show', invalid);
+        }
+
+        function togglePasswordVisibility(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input || !button) return;
+            const reveal = input.type === 'password';
+            input.type = reveal ? 'text' : 'password';
+            button.setAttribute('aria-pressed', String(reveal));
+            button.setAttribute('aria-label', reveal ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور');
+            button.innerHTML = reveal
+                ? '<i class="fas fa-eye-slash" aria-hidden="true"></i>'
+                : '<i class="fas fa-eye" aria-hidden="true"></i>';
         }
 
         function togglePasswordMode() {
@@ -1689,8 +1706,17 @@ header.main-header{justify-content:space-between}
             const roomId = document.getElementById('roomId').value.trim();
             const password = document.getElementById('roomPassword').value.trim();
             
+            const teacherNameInput = document.getElementById('teacherName');
+            const teacherNameError = document.getElementById('teacherNameError');
+            const missingTeacherName = !teacherName;
+            teacherNameInput.classList.toggle('error', missingTeacherName);
+            teacherNameInput.setAttribute('aria-invalid', String(missingTeacherName));
+            teacherNameError.classList.toggle('show', missingTeacherName);
+
             if (!teacherName || !className || !roomId || !password) {
-                showToast('لطفاً همه فیلدهای اجباری را پر کنید', 'error');
+                showToast('لطفاً فیلدهای مشخص‌شده را تکمیل کنید', 'error');
+                const firstInvalid = document.querySelector('#teacherForm .form-input.error, #teacherForm .form-input:invalid');
+                firstInvalid?.focus();
                 return;
             }
             
@@ -1791,16 +1817,30 @@ header.main-header{justify-content:space-between}
         }
 
         function joinClassroom() {
-            const studentName = document.getElementById('studentName').value.trim();
-            const roomId = document.getElementById('studentRoomId').value.trim();
-            const password = document.getElementById('studentRoomPassword').value.trim();
-            
-            if (!studentName || !roomId || !password) {
-                showToast('لطفاً همه فیلدها را پر کنید', 'error');
-                document.getElementById('studentRoomPasswordError').classList.add('show');
+            const studentNameInput = document.getElementById('studentName');
+            const studentRoomIdInput = document.getElementById('studentRoomId');
+            const studentPasswordInput = document.getElementById('studentRoomPassword');
+            const studentName = studentNameInput.value.trim();
+            const roomId = studentRoomIdInput.value.trim();
+            const password = studentPasswordInput.value.trim();
+            const requiredFields = [
+                [studentNameInput, 'studentNameError', studentName],
+                [studentRoomIdInput, 'studentRoomIdError', roomId],
+                [studentPasswordInput, 'studentRoomPasswordError', password]
+            ];
+            let firstInvalid = null;
+            requiredFields.forEach(([input, errorId, value]) => {
+                const invalid = !value;
+                input.classList.toggle('error', invalid);
+                input.setAttribute('aria-invalid', String(invalid));
+                document.getElementById(errorId).classList.toggle('show', invalid);
+                if (invalid && !firstInvalid) firstInvalid = input;
+            });
+
+            if (firstInvalid) {
+                showToast('لطفاً فیلدهای مشخص‌شده را تکمیل کنید', 'error');
+                firstInvalid.focus();
                 return;
-            } else {
-                document.getElementById('studentRoomPasswordError').classList.remove('show');
             }
             
             roomInfo = {
