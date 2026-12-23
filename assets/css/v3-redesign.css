@@ -768,6 +768,7 @@ header.classroom-header {
   transition:color .16s ease,background-color .16s ease,border-color .16s ease,transform .16s ease;
   touch-action:manipulation;
 }
+.classroom-header .top-controls .whiteboard-btn { display:none; }
 .classroom-header .top-controls .whiteboard-btn.show { display:inline-flex; }
 .classroom-header .top-controls .whiteboard-btn:hover,
 .classroom-header .top-controls .hamburger-btn:hover,
@@ -917,7 +918,6 @@ html[data-theme="dark"] .classroom-header .top-controls .btn.btn-danger:hover {
   .classroom-header .top-controls .whiteboard-btn,
   .classroom-header .top-controls .hamburger-btn,
   .classroom-header .top-controls .btn {
-    display:inline-flex;
     flex:0 0 40px;
     align-items:center;
     justify-content:center;
