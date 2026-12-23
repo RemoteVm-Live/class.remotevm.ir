@@ -1901,6 +1901,7 @@ header.main-header{justify-content:space-between}
             }
             // The bridge binds the current browsing context and waits for load.
             // Do not announce class entry before that navigation has completed.
+            // Navigation is bounded; a timeout returns the user to the entry screen.
             await bridge.navigate(url);
         }
 
