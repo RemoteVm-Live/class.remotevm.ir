@@ -41,6 +41,85 @@
     return true;
   };
 
+  const getSelectedTheme = () =>
+    document.documentElement?.dataset?.theme === 'dark' ? 'dark' : 'light';
+
+  // Keep this stylesheet limited to VDO.Ninja interface chrome. Video/media
+  // elements and their rendering are intentionally not modified.
+  const buildThemeStylesheet = (theme) => {
+    const palette = theme === 'dark'
+      ? {
+          canvas: '#101918',
+          surface: '#182421',
+          surfaceRaised: '#22332e',
+          text: '#edf4ef',
+          muted: '#b0c0b7',
+          border: '#40574e',
+          accent: '#87d8bd',
+          input: '#111c19'
+        }
+      : {
+          canvas: '#f2f4f0',
+          surface: '#ffffff',
+          surfaceRaised: '#e9eeea',
+          text: '#172c30',
+          muted: '#5d7070',
+          border: '#b9c9c1',
+          accent: '#087f78',
+          input: '#ffffff'
+        };
+
+    return `/* RemoteVM Class synchronized VDO.Ninja UI theme: ${theme} */
+:root {
+  color-scheme: ${theme};
+  --rv3-embed-canvas: ${palette.canvas};
+  --rv3-embed-surface: ${palette.surface};
+  --rv3-embed-raised: ${palette.surfaceRaised};
+  --rv3-embed-text: ${palette.text};
+  --rv3-embed-muted: ${palette.muted};
+  --rv3-embed-border: ${palette.border};
+  --rv3-embed-accent: ${palette.accent};
+}
+html, body {
+  color: var(--rv3-embed-text) !important;
+  background-color: var(--rv3-embed-canvas) !important;
+}
+button, input, select, textarea {
+  color: var(--rv3-embed-text);
+  border-color: var(--rv3-embed-border);
+}
+input, select, textarea {
+  background-color: ${palette.input};
+}
+a { color: var(--rv3-embed-accent); }
+[role="dialog"], [role="menu"], .modal, .dialog, .menu, .settings,
+#menu, #settings, #options {
+  color: var(--rv3-embed-text);
+  background-color: var(--rv3-embed-surface);
+  border-color: var(--rv3-embed-border);
+}
+`;
+  };
+
+  let selectedTheme = getSelectedTheme();
+
+  const syncIframeTheme = () => {
+    selectedTheme = getSelectedTheme();
+    return send({ style: buildThemeStylesheet(selectedTheme) });
+  };
+
+  window.addEventListener('remotevm:theme-change', (event) => {
+    const requestedTheme = event?.detail?.theme;
+    if (requestedTheme === 'dark' || requestedTheme === 'light') {
+      selectedTheme = requestedTheme;
+    } else {
+      selectedTheme = getSelectedTheme();
+    }
+    // The IFRAME API style command updates the embedded UI without navigation.
+    // If the frame is not ready yet, requestInitialState applies the latest theme.
+    send({ style: buildThemeStylesheet(selectedTheme) });
+  });
+
   const requestInitialState = () => {
     activeOrigin = getOrigin();
     connectedPeers = Object.create(null);
@@ -51,6 +130,7 @@
     setStatus('connecting', 'در حال برقراری ارتباط');
     send({ getDetailedState: true, cib: 'remotevm-v3-state' });
     send({ getStreamIDs: true, cib: 'remotevm-v3-streams' });
+    syncIframeTheme();
   };
 
   const bindCurrentIframe = () => {
