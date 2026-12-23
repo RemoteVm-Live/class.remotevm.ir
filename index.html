@@ -1012,9 +1012,9 @@ header.main-header{justify-content:space-between}
                     <span>REMOTEVM <b>CLASS</b></span>
                 </div>
                 <div class="entry-copy">
-                    <p class="entry-eyebrow"><span></span> فضای یادگیری آنلاین</p>
-                    <h1>کلاس، جایی برای <em>یادگیری</em> است.</h1>
-                    <p class="entry-description">یک فضای متمرکز برای تدریس زنده، گفت‌وگو و همراهی استاد و دانش‌آموز؛ بدون پیچیدگی‌های اضافه.</p>
+                    <p class="entry-eyebrow" id="entryStoryEyebrow"><span></span> فضای یادگیری آنلاین</p>
+                    <h1 id="entryStoryTitle">کلاس، جایی برای <em>یادگیری</em> است.</h1>
+                    <p class="entry-description" id="entryStoryDescription">یک فضای متمرکز برای تدریس زنده، گفت‌وگو و همراهی استاد و دانش‌آموز؛ بدون پیچیدگی‌های اضافه.</p>
                 </div>
                 <div class="entry-signal" aria-hidden="true">
                     <div class="signal-orbit orbit-one"></div>
@@ -1023,12 +1023,12 @@ header.main-header{justify-content:space-between}
                     <span class="signal-node node-a"></span>
                     <span class="signal-node node-b"></span>
                     <span class="signal-node node-c"></span>
-                    <span class="signal-core"><i class="fas fa-graduation-cap"></i></span>
+                    <span class="signal-core"><i id="entryStoryIcon" class="fas fa-graduation-cap"></i></span>
                 </div>
                 <div class="entry-foot">
                     <span>یادگیری زنده، ارتباط ساده</span>
                     <span class="entry-foot-line"></span>
-                    <span>01 / CLASSROOM</span>
+                    <span id="entryStoryFooter">01 / CLASSROOM</span>
                 </div>
             </aside>
             <section class="login-card" aria-label="ورود به کلاس">
@@ -1547,8 +1547,45 @@ header.main-header{justify-content:space-between}
         /* ========================================
            Role Selection & Room Management
            ======================================== */
+        function updateEntryStory(mode = 'default') {
+            const story = document.querySelector('.entry-story');
+            if (!story) return;
+
+            const copy = {
+                default: {
+                    eyebrow: 'فضای یادگیری آنلاین',
+                    title: 'کلاس، جایی برای <em>یادگیری</em> است.',
+                    description: 'یک فضای متمرکز برای تدریس زنده، گفت‌وگو و همراهی استاد و دانش‌آموز؛ بدون پیچیدگی‌های اضافه.',
+                    footer: '01 / CLASSROOM',
+                    icon: 'fas fa-graduation-cap'
+                },
+                teacher: {
+                    eyebrow: 'ویژه مدرس‌ها',
+                    title: 'کلاس خودتان را <em>بسازید.</em>',
+                    description: 'فضای آموزشی اختصاصی ایجاد کنید، رمز ورود را تعیین کنید و لینک کلاس را با دانشجویان به اشتراک بگذارید.',
+                    footer: '02 / CREATE CLASS',
+                    icon: 'fas fa-chalkboard-teacher'
+                },
+                student: {
+                    eyebrow: 'ویژه دانشجویان',
+                    title: 'به کلاس خود <em>ملحق شوید.</em>',
+                    description: 'با شناسه اتاق و رمز دریافتی از مدرس وارد جلسه شوید و یادگیری را در کنار دیگران ادامه دهید.',
+                    footer: '03 / JOIN CLASS',
+                    icon: 'fas fa-user-graduate'
+                }
+            };
+            const selected = copy[mode] || copy.default;
+            story.dataset.mode = mode in copy ? mode : 'default';
+            document.getElementById('entryStoryEyebrow').innerHTML = '<span></span>' + selected.eyebrow;
+            document.getElementById('entryStoryTitle').innerHTML = selected.title;
+            document.getElementById('entryStoryDescription').textContent = selected.description;
+            document.getElementById('entryStoryFooter').textContent = selected.footer;
+            document.getElementById('entryStoryIcon').className = selected.icon;
+        }
+
         function selectRole(role) {
             currentRole = role;
+            updateEntryStory(role);
             document.getElementById('roleSelection').style.display = 'none';
             const activeForm = document.getElementById(role === 'teacher' ? 'teacherForm' : 'studentForm');
 
@@ -1651,6 +1688,7 @@ header.main-header{justify-content:space-between}
             document.getElementById('successMessage').style.display = 'none';
             document.getElementById('roleSelection').style.display = 'block';
             currentRole = null;
+            updateEntryStory('default');
             document.getElementById('roleSelection').querySelector('.role-btn').focus();
         }
 
@@ -2126,13 +2164,14 @@ header.main-header{justify-content:space-between}
             if (!confirm('آیا از خروج از کلاس اطمینان دارید؟')) return;
 
             leaveClassInProgress = true;
+            let resetError = null;
+
             try {
-                if (isFullscreen) {
-                    toggleFullscreen();
-                }
+                if (isFullscreen) toggleFullscreen();
 
                 const menu = document.getElementById('hamburgerMenu');
                 menu.classList.remove('active');
+                document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', 'false'));
                 document.body.style.overflow = '';
 
                 if (timerInterval) {
@@ -2140,15 +2179,39 @@ header.main-header{justify-content:space-between}
                     timerInterval = null;
                 }
 
-                // Ask VDO.Ninja to hang up, then replace its iframe browsing context.
-                // This avoids reusing a stale cross-origin page on the next class entry.
-                if (window.RemoteVMClassIframeLifecycle) {
-                    await window.RemoteVMClassIframeLifecycle.reset();
+                // Hang up the embedded VDO.Ninja session and replace its browsing
+                // context before exposing the entry UI. This avoids stale sessions.
+                const lifecycle = window.RemoteVMClassIframeLifecycle;
+                if (lifecycle?.reset) {
+                    const freshIframe = await lifecycle.reset();
+                    if (!freshIframe) throw new Error('The classroom iframe could not be reset.');
                 } else {
-                    const iframe = document.getElementById('mainVideoFrame');
-                    if (iframe) iframe.src = 'about:blank';
+                    const oldIframe = document.getElementById('mainVideoFrame');
+                    if (!oldIframe) throw new Error('The classroom iframe is missing.');
+                    const freshIframe = oldIframe.cloneNode(false);
+                    freshIframe.removeAttribute('src');
+                    freshIframe.removeAttribute('srcdoc');
+                    oldIframe.onload = null;
+                    oldIframe.onerror = null;
+                    oldIframe.replaceWith(freshIframe);
                 }
+            } catch (error) {
+                resetError = error;
+                console.error('Error while leaving classroom:', error);
 
+                // A failed hangup must not trap the user in the classroom UI.
+                // Force the previous browsing context to unload as a last resort.
+                const iframe = document.getElementById('mainVideoFrame');
+                if (iframe) {
+                    try {
+                        iframe.onload = null;
+                        iframe.onerror = null;
+                        iframe.src = 'about:blank';
+                    } catch (fallbackError) {
+                        console.error('Unable to unload the previous classroom iframe:', fallbackError);
+                    }
+                }
+            } finally {
                 document.getElementById('classroomContainer').classList.remove('active');
                 document.getElementById('classroomHeader').style.display = 'none';
                 document.getElementById('mainHeader').style.display = 'flex';
@@ -2159,38 +2222,36 @@ header.main-header{justify-content:space-between}
                 document.getElementById('successMessage').style.display = 'none';
                 document.getElementById('roleSelection').style.display = 'block';
 
-                document.querySelectorAll('.form-input').forEach(input => input.value = '');
+                document.querySelectorAll('.form-input').forEach(input => {
+                    input.value = '';
+                    input.classList.remove('error');
+                    input.setAttribute('aria-invalid', 'false');
+                });
+                document.querySelectorAll('.error-message').forEach(error => error.classList.remove('show'));
+                document.getElementById('teacherClassHistory').value = '';
+                document.getElementById('studentClassHistory').value = '';
 
                 const whiteboardBtn = document.getElementById('whiteboardBtn');
-                whiteboardBtn.classList.remove('show');
+                if (whiteboardBtn) whiteboardBtn.classList.remove('show');
 
                 currentRole = null;
                 roomInfo = {};
                 userInfo = {};
                 classStartTime = null;
                 directLink = '';
-
-                showToast('شما از کلاس خارج شدید', 'success');
                 localStorage.removeItem('roomInfo');
                 localStorage.removeItem('userInfo');
-            } catch (error) {
-                console.error('Error while leaving classroom:', error);
-                showToast('خطا هنگام خروج؛ محیط کلاس بازنشانی شد.', 'error');
 
-                const iframe = document.getElementById('mainVideoFrame');
-                if (iframe) iframe.src = 'about:blank';
-
-                document.getElementById('classroomContainer').classList.remove('active');
-                document.getElementById('classroomHeader').style.display = 'none';
-                document.getElementById('mainHeader').style.display = 'flex';
-                document.getElementById('loginScreen').style.display = 'flex';
-                currentRole = null;
-                roomInfo = {};
-                userInfo = {};
-                classStartTime = null;
-                directLink = '';
-            } finally {
+                // History keys are intentionally preserved and re-read without
+                // reloading the parent document.
+                populateClassHistory();
+                updateEntryStory('default');
                 leaveClassInProgress = false;
+
+                showToast(
+                    resetError ? 'اتصال قبلی متوقف شد؛ برای ورود دوباره تلاش کنید.' : 'شما از کلاس خارج شدید',
+                    resetError ? 'warning' : 'success'
+                );
             }
         }
 
