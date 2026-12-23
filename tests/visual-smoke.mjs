@@ -123,6 +123,11 @@ try {
     await page.keyboard.press('Enter');
     await waitForLayout(page);
     record(viewport.name + ' keyboard Enter opens teacher form', await page.locator('#teacherForm').evaluate(el => el.classList.contains('active')));
+    record(viewport.name + ' teacher-specific banner is active',
+      await page.locator('.entry-story').getAttribute('data-mode') === 'teacher' &&
+      (await page.locator('#entryStoryTitle').textContent()).includes('بسازید'));
+    record(viewport.name + ' create-class action exposes its dedicated CTA',
+      await page.locator('.role-btn.teacher .role-card-action').isVisible());
     record(viewport.name + ' keyboard role selection moves focus into teacher form',
       await page.locator('#teacherName').evaluate(el => el === document.activeElement));
     await capture(page, 'teacher-form-' + viewport.name);
@@ -204,11 +209,18 @@ try {
     // Return to role selection and test student validation and history.
     await page.locator('#teacherForm .btn-secondary').click();
     await waitForLayout(page);
+    record(viewport.name + ' back action restores the default entry banner',
+      await page.locator('.entry-story').getAttribute('data-mode') === 'default');
     await page.locator('.role-btn.student').focus();
     await page.keyboard.press('Enter');
     await waitForLayout(page);
     record(viewport.name + ' keyboard Enter opens student form',
       await page.locator('#studentForm').evaluate(el => el.classList.contains('active')));
+    record(viewport.name + ' student-specific banner is active',
+      await page.locator('.entry-story').getAttribute('data-mode') === 'student' &&
+      (await page.locator('#entryStoryTitle').textContent()).includes('ملحق شوید'));
+    record(viewport.name + ' join-class action exposes its dedicated CTA',
+      await page.locator('.role-btn.student .role-card-action').isVisible());
     await capture(page, 'student-form-' + viewport.name);
     record(viewport.name + ' student history is secondary and collapsed',
       await page.locator('#studentForm .history-disclosure').evaluate(el => !el.open));
@@ -235,6 +247,52 @@ try {
     record(viewport.name + ' student password visibility toggles',
       await page.locator('#studentRoomPassword').evaluate(el => el.type === 'text'));
     await page.locator('#studentForm .password-visibility-toggle').click();
+
+    // Exercise parent-page leave and saved-class re-entry with a deterministic
+    // iframe replacement stub; real cross-origin hangup is covered by Node tests.
+    await page.evaluate(() => {
+      localStorage.setItem('teacherClasses', JSON.stringify([{ className: 'Math1404', roomId: 'teacher123', password: 'Teach1234', teacherName: 'دکتر احمدی' }]));
+      localStorage.setItem('studentClasses', JSON.stringify([{ roomId: 'saved123', password: 'Saved1234', studentName: 'علی حسینی' }]));
+      populateClassHistory();
+      window.confirm = () => true;
+      window.RemoteVMClassIframeLifecycle = {
+        async reset() {
+          const oldFrame = document.getElementById('mainVideoFrame');
+          const freshFrame = oldFrame.cloneNode(false);
+          freshFrame.removeAttribute('src');
+          oldFrame.replaceWith(freshFrame);
+          return freshFrame;
+        }
+      };
+      currentRole = 'student';
+      roomInfo = { roomId: 'class123456', password: 'Class1234' };
+      userInfo = { role: 'student', name: 'علی حسینی' };
+      localStorage.setItem('roomInfo', JSON.stringify(roomInfo));
+      localStorage.setItem('userInfo', JSON.stringify(userInfo));
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainHeader').style.display = 'none';
+      document.getElementById('classroomHeader').style.display = 'flex';
+      document.getElementById('classroomContainer').classList.add('active');
+    });
+    await page.evaluate(() => leaveClass());
+    const leaveState = await page.evaluate(() => ({
+      entryVisible: getComputedStyle(document.getElementById('loginScreen')).display !== 'none',
+      classroomClosed: !document.getElementById('classroomContainer').classList.contains('active'),
+      iframeSrc: document.getElementById('mainVideoFrame').getAttribute('src'),
+      savedHistory: JSON.parse(localStorage.getItem('studentClasses') || '[]').some(item => item.roomId === 'saved123'),
+      activeSessionCleared: !localStorage.getItem('roomInfo') && !localStorage.getItem('userInfo'),
+      banner: document.querySelector('.entry-story').dataset.mode
+    }));
+    record(viewport.name + ' leave restores entry and preserves saved class history',
+      leaveState.entryVisible && leaveState.classroomClosed && leaveState.iframeSrc === null &&
+      leaveState.savedHistory && leaveState.activeSessionCleared && leaveState.banner === 'default',
+      JSON.stringify(leaveState));
+    await page.locator('.role-btn.student').click();
+    await page.locator('#studentClassHistory').selectOption('saved123');
+    await page.evaluate(() => loadStudentClass());
+    record(viewport.name + ' saved class can be selected again without parent reload',
+      await page.locator('#studentRoomId').inputValue() === 'saved123' &&
+      await page.locator('#studentRoomPassword').inputValue() === 'Saved1234');
 
     // Theme preference is tested through the actual menu control.
     await page.evaluate(() => toggleHamburgerMenu());
