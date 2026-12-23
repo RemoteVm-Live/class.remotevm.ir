@@ -156,3 +156,25 @@ test('navigation refuses destinations outside the configured backend origin', as
   );
   assert.equal(harness.oldIframe.getAttribute('src'), null);
 });
+
+
+test('a newer navigation cancels the older attempt and only the current load resolves', async () => {
+  const harness = createHarness();
+  const first = harness.bridge.navigate('https://server.online-exam.ir/?room=first&p=secret');
+  const second = harness.bridge.navigate('https://server.online-exam.ir/?room=second&p=secret');
+
+  await assert.rejects(first, /superseded/);
+  harness.oldIframe.dispatch('load');
+  assert.equal(await second, harness.oldIframe);
+});
+
+test('replacing the iframe cancels any pending navigation from the old browsing context', async () => {
+  const harness = createHarness();
+  const pending = harness.bridge.navigate('https://server.online-exam.ir/?room=old&p=secret');
+  const replacement = harness.replaceIframe();
+
+  await assert.rejects(pending, /iframe was replaced/);
+  const next = harness.bridge.navigate('https://server.online-exam.ir/?room=new&p=secret');
+  replacement.dispatch('load');
+  assert.equal(await next, replacement);
+});
