@@ -4,11 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f2f4f0" id="rv3ThemeColor">
+    <meta name="color-scheme" content="light dark">
     <script>
-      try {
-        const savedTheme = localStorage.getItem('rv3-theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
-      } catch (_) {}
+      (() => {
+        const root = document.documentElement;
+        let preference = 'system';
+        try {
+          const saved = localStorage.getItem('rv3-theme');
+          if (saved === 'light' || saved === 'dark' || saved === 'system') preference = saved;
+        } catch (_) {}
+        const systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.themePreference = preference;
+        root.dataset.theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
+      })();
     </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
@@ -1248,14 +1256,14 @@ header.main-header{justify-content:space-between}
         
         <div class="top-controls">
             <!-- دکمه تخته وایت برد - فقط برای استاد نمایش داده می‌شود -->
-            <button class="whiteboard-btn" id="whiteboardBtn" onclick="openWhiteboardNewTab()" title="باز کردن تخته وایت برد در پنجره جدید" aria-label="باز کردن تخته وایت‌برد">
-                <i class="fas fa-chalkboard"></i> تخته وایت برد
+            <button type="button" class="whiteboard-btn" id="whiteboardBtn" onclick="openWhiteboardNewTab()" title="باز کردن تخته وایت‌برد در پنجره جدید" aria-label="باز کردن تخته وایت‌برد">
+                <i class="fas fa-chalkboard" aria-hidden="true"></i><span>تخته وایت‌برد</span>
             </button>
-            <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" aria-expanded="false">
-                <i class="fas fa-bars"></i>
+            <button type="button" class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" title="باز کردن منو" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
-            <button class="btn btn-danger" onclick="leaveClass()" aria-label="خروج از کلاس" title="خروج از کلاس">
-                <i class="fas fa-sign-out-alt"></i> خروج
+            <button type="button" class="btn btn-danger" onclick="leaveClass()" aria-label="خروج از کلاس" title="خروج از کلاس">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>خروج</span>
             </button>
         </div>
     </header>
@@ -1275,7 +1283,7 @@ header.main-header{justify-content:space-between}
 <li><a href="https://about.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-info-circle"></i> درباره ما</a></li>
 </ul>
             <ul class="menu-items menu-preferences">
-                <li><button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="تغییر به تم تاریک" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i><span>تم تاریک</span></button></li>
+                <li><button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="تغییر حالت تم؛ حالت فعلی: سیستم" title="چرخه بین تم سیستم، روشن و تاریک"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span>تم: سیستم</span></button></li>
             </ul>
             <div class="teacher-info-box" id="teacherInfoBox" style="display: none;">
                 <h3 style="color: var(--teacher-color); margin-bottom: 0.8rem; font-size: 1rem;">اطلاعات کلاس (استاد)</h3>
@@ -1657,30 +1665,75 @@ header.main-header{justify-content:space-between}
             if (isOpen) updateHamburgerMenu();
         }
 
+        const themeMediaQuery = window.matchMedia
+            ? window.matchMedia('(prefers-color-scheme: dark)')
+            : null;
+
+        function resolveThemePreference(preference) {
+            if (preference === 'light' || preference === 'dark') return preference;
+            return themeMediaQuery && themeMediaQuery.matches ? 'dark' : 'light';
+        }
+
         function syncThemeControl() {
-            const isDark = document.documentElement.dataset.theme === 'dark';
+            const root = document.documentElement;
+            const preference = root.dataset.themePreference || 'system';
+            const resolved = root.dataset.theme === 'dark' ? 'dark' : 'light';
             const button = document.getElementById('themeToggleBtn');
             const meta = document.getElementById('rv3ThemeColor');
+            const labels = {
+                system: { icon: 'fa-circle-half-stroke', text: 'سیستم' },
+                light: { icon: 'fa-sun', text: 'روشن' },
+                dark: { icon: 'fa-moon', text: 'تاریک' }
+            };
+            const current = labels[preference] || labels.system;
             if (button) {
-                button.setAttribute('aria-pressed', String(isDark));
-                button.setAttribute('aria-label', isDark ? 'تغییر به تم روشن' : 'تغییر به تم تاریک');
-                button.innerHTML = isDark
-                    ? '<i class="fas fa-sun" aria-hidden="true"></i><span>تم روشن</span>'
-                    : '<i class="fas fa-moon" aria-hidden="true"></i><span>تم تاریک</span>';
+                button.setAttribute('aria-label', 'تغییر حالت تم؛ حالت فعلی: ' + current.text);
+                button.title = 'حالت فعلی: ' + current.text + '؛ برای تغییر کلیک کنید';
+                button.innerHTML = '<i class="fas ' + current.icon + '" aria-hidden="true"></i><span>تم: ' + current.text + '</span>';
             }
-            if (meta) meta.setAttribute('content', isDark ? '#101918' : '#f2f4f0');
+            if (meta) meta.setAttribute('content', resolved === 'dark' ? '#101918' : '#f2f4f0');
         }
-        function setTheme(theme) {
-            const nextTheme = theme === 'dark' ? 'dark' : 'light';
-            document.documentElement.dataset.theme = nextTheme;
-            try { localStorage.setItem('rv3-theme', nextTheme); } catch (_) {}
+
+        function applyThemePreference(preference, persist) {
+            const root = document.documentElement;
+            const validPreference = ['system', 'light', 'dark'].includes(preference) ? preference : 'system';
+            const previousTheme = root.dataset.theme || 'light';
+            const nextTheme = resolveThemePreference(validPreference);
+            root.dataset.themePreference = validPreference;
+            root.dataset.theme = nextTheme;
+            if (persist) {
+                try { localStorage.setItem('rv3-theme', validPreference); } catch (_) {}
+            }
             syncThemeControl();
-            window.dispatchEvent(new CustomEvent('remotevm:theme-change', {
-                detail: { theme: nextTheme }
-            }));
+            if (previousTheme !== nextTheme) {
+                window.dispatchEvent(new CustomEvent('remotevm:theme-change', {
+                    detail: { theme: nextTheme, preference: validPreference }
+                }));
+            }
+            return nextTheme;
         }
+
+        function setTheme(theme) {
+            return applyThemePreference(theme, true);
+        }
+
         function toggleTheme() {
-            setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+            const current = document.documentElement.dataset.themePreference || 'system';
+            const next = current === 'system' ? 'light' : (current === 'light' ? 'dark' : 'system');
+            setTheme(next);
+        }
+
+        if (themeMediaQuery) {
+            const handleSystemThemeChange = () => {
+                if ((document.documentElement.dataset.themePreference || 'system') === 'system') {
+                    applyThemePreference('system', false);
+                }
+            };
+            if (typeof themeMediaQuery.addEventListener === 'function') {
+                themeMediaQuery.addEventListener('change', handleSystemThemeChange);
+            } else if (typeof themeMediaQuery.addListener === 'function') {
+                themeMediaQuery.addListener(handleSystemThemeChange);
+            }
         }
 
         document.addEventListener('keydown', function(event) {
