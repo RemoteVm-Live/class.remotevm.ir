@@ -1067,7 +1067,7 @@ header.main-header{justify-content:space-between}
                 <form onsubmit="return false;">
                     <div class="form-group">
                         <label class="form-label" for="teacherName">نام مدرس <span style="color: var(--danger);">*</span></label>
-                        <input type="text" class="form-input" id="teacherName" placeholder="مثال: دکتر احمدی" autocomplete="name" required aria-required="true" aria-describedby="teacherNameHelp teacherNameError">
+                        <input type="text" class="form-input" id="teacherName" placeholder="مثال: دکتر احمدی" autocomplete="name" oninput="clearRequiredFieldError(this, 'teacherNameError')" required aria-required="true" aria-describedby="teacherNameHelp teacherNameError">
                         <div class="help-text" id="teacherNameHelp">نامی که دانشجویان در کلاس می‌بینند.</div>
                         <div class="error-message" id="teacherNameError" role="alert">وارد کردن نام مدرس الزامی است.</div>
                     </div>
@@ -1078,7 +1078,7 @@ header.main-header{justify-content:space-between}
                             <i class="fas fa-info-circle"></i> فقط حروف انگلیسی (a-z, A-Z) و اعداد (0-9) مجاز است
                         </div>
                         <div class="error-message" id="classNameError">
-                            نام کلاس باید فقط شامل حروف انگلیسی و اعداد باشد
+                            نام کلاس الزامی است و باید فقط شامل حروف انگلیسی و اعداد باشد
                         </div>
                     </div>
                     <div class="form-group">
@@ -1186,20 +1186,20 @@ header.main-header{justify-content:space-between}
                 <form onsubmit="return false;">
                     <div class="form-group">
                         <label class="form-label" for="studentName">نام دانشجو <span style="color: var(--danger);">*</span></label>
-                        <input type="text" class="form-input" id="studentName" placeholder="مثال: علی حسینی" autocomplete="name" required aria-required="true" aria-describedby="studentNameHelp studentNameError">
+                        <input type="text" class="form-input" id="studentName" placeholder="مثال: علی حسینی" autocomplete="name" oninput="clearRequiredFieldError(this, 'studentNameError')" required aria-required="true" aria-describedby="studentNameHelp studentNameError">
                         <div class="help-text" id="studentNameHelp">این نام برای شناسایی شما در کلاس نمایش داده می‌شود.</div>
                         <div class="error-message" id="studentNameError" role="alert">وارد کردن نام دانشجو الزامی است.</div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="studentRoomId">شناسه اتاق <span style="color: var(--danger);">*</span></label>
-                        <input type="text" class="form-input" id="studentRoomId" placeholder="شناسه دریافت‌شده از استاد" autocomplete="off" required aria-required="true" aria-describedby="studentRoomIdHelp studentRoomIdError">
+                        <input type="text" class="form-input" id="studentRoomId" placeholder="شناسه دریافت‌شده از استاد" autocomplete="off" oninput="clearRequiredFieldError(this, 'studentRoomIdError')" required aria-required="true" aria-describedby="studentRoomIdHelp studentRoomIdError">
                         <div class="help-text" id="studentRoomIdHelp">شناسه‌ای را وارد کنید که مدرس برای شما ارسال کرده است.</div>
                         <div class="error-message" id="studentRoomIdError" role="alert">وارد کردن شناسه اتاق الزامی است.</div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="studentRoomPassword">رمز عبور اتاق <span style="color: var(--danger);">*</span></label>
                         <div class="input-with-action">
-                            <input type="password" class="form-input" id="studentRoomPassword" placeholder="رمز عبور دریافت‌شده از استاد" autocomplete="current-password" required aria-required="true" aria-describedby="studentRoomPasswordHelp studentRoomPasswordError">
+                            <input type="password" class="form-input" id="studentRoomPassword" placeholder="رمز عبور دریافت‌شده از استاد" autocomplete="current-password" oninput="clearRequiredFieldError(this, 'studentRoomPasswordError')" required aria-required="true" aria-describedby="studentRoomPasswordHelp studentRoomPasswordError">
                             <button type="button" class="input-action-btn password-visibility-toggle" onclick="togglePasswordVisibility('studentRoomPassword', this)" aria-label="نمایش رمز عبور" aria-controls="studentRoomPassword" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
                         </div>
                         <div class="help-text" id="studentRoomPasswordHelp">رمز عبور کلاس را از مدرس دریافت کنید.</div>
@@ -1592,6 +1592,13 @@ header.main-header{justify-content:space-between}
             errorElement.classList.toggle('show', invalid);
         }
 
+        function clearRequiredFieldError(input, errorId) {
+            if (!input || !input.value.trim()) return;
+            input.classList.remove('error');
+            input.setAttribute('aria-invalid', 'false');
+            document.getElementById(errorId)?.classList.remove('show');
+        }
+
         function togglePasswordVisibility(inputId, button) {
             const input = document.getElementById(inputId);
             if (!input || !button) return;
@@ -1706,37 +1713,58 @@ header.main-header{justify-content:space-between}
             const roomId = document.getElementById('roomId').value.trim();
             const password = document.getElementById('roomPassword').value.trim();
             
-            const teacherNameInput = document.getElementById('teacherName');
-            const teacherNameError = document.getElementById('teacherNameError');
-            const missingTeacherName = !teacherName;
-            teacherNameInput.classList.toggle('error', missingTeacherName);
-            teacherNameInput.setAttribute('aria-invalid', String(missingTeacherName));
-            teacherNameError.classList.toggle('show', missingTeacherName);
-
-            if (!teacherName || !className || !roomId || !password) {
+            const teacherRequiredFields = [
+                [document.getElementById('teacherName'), 'teacherNameError', teacherName],
+                [document.getElementById('className'), 'classNameError', className],
+                [document.getElementById('roomId'), 'roomIdError', roomId],
+                [document.getElementById('roomPassword'), 'roomPasswordError', password]
+            ];
+            let firstInvalid = null;
+            teacherRequiredFields.forEach(([input, errorId, value]) => {
+                const invalid = !value;
+                input.classList.toggle('error', invalid);
+                input.setAttribute('aria-invalid', String(invalid));
+                document.getElementById(errorId).classList.toggle('show', invalid);
+                if (invalid && !firstInvalid) firstInvalid = input;
+            });
+            if (firstInvalid) {
                 showToast('لطفاً فیلدهای مشخص‌شده را تکمیل کنید', 'error');
-                const firstInvalid = document.querySelector('#teacherForm .form-input.error, #teacherForm .form-input:invalid');
-                firstInvalid?.focus();
+                firstInvalid.focus();
                 return;
             }
             
             const roomIdRegex = /^[a-zA-Z0-9]{6,}$/;
             if (!roomIdRegex.test(roomId)) {
+                const input = document.getElementById('roomId');
+                input.classList.add('error');
+                input.setAttribute('aria-invalid', 'true');
+                document.getElementById('roomIdError').classList.add('show');
                 showToast('شناسه اتاق باید حداقل ۶ کاراکتر و فقط شامل حروف انگلیسی و اعداد باشد', 'error');
+                input.focus();
                 return;
             }
 
             const classNameRegex = /^[a-zA-Z0-9]+$/;
             if (!classNameRegex.test(className)) {
+                const input = document.getElementById('className');
+                input.classList.add('error');
+                input.setAttribute('aria-invalid', 'true');
+                document.getElementById('classNameError').classList.add('show');
                 showToast('نام کلاس باید فقط شامل حروف انگلیسی و اعداد باشد', 'error');
+                input.focus();
                 return;
             }
 
             const passwordRegex = isSimplePassword ? /^[a-zA-Z0-9]{4,}$/ : /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
             if (!passwordRegex.test(password)) {
-                showToast(isSimplePassword 
-                    ? 'رمز عبور باید حداقل ۴ کاراکتر و فقط شامل حروف و اعداد باشد' 
+                const input = document.getElementById('roomPassword');
+                input.classList.add('error');
+                input.setAttribute('aria-invalid', 'true');
+                document.getElementById('roomPasswordError').classList.add('show');
+                showToast(isSimplePassword
+                    ? 'رمز عبور باید حداقل ۴ کاراکتر و فقط شامل حروف و اعداد باشد'
                     : 'رمز عبور باید حداقل ۸ کاراکتر و شامل حروف و اعداد باشد', 'error');
+                input.focus();
                 return;
             }
             
