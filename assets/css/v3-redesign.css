@@ -1171,3 +1171,18 @@ html[data-theme="dark"] .role-btn:hover .role-card-action {
   .role-btn .role-card-action i { transition:none!important; }
   .role-btn:hover,.role-btn:active { transform:none; }
 }
+
+
+/* Preserve the 40px minimum classroom control target on very narrow phones. */
+@media(max-width:360px) {
+  .classroom-header .top-controls .whiteboard-btn,
+  .classroom-header .top-controls .hamburger-btn,
+  .classroom-header .top-controls .btn {
+    flex-basis:40px;
+    width:40px;
+    min-width:40px;
+    max-width:40px;
+    height:40px;
+    min-height:40px;
+  }
+}
