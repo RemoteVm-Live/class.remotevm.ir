@@ -1899,8 +1899,8 @@ header.main-header{justify-content:space-between}
             if (!bridge || typeof bridge.navigate !== 'function') {
                 throw new Error('Classroom iframe bridge is not ready.');
             }
-            // Do not expose a successful transition until the current iframe
-            // browsing context has completed its navigation load event.
+            // The bridge binds the current browsing context and waits for load.
+            // Do not announce class entry before that navigation has completed.
             await bridge.navigate(url);
         }
 
