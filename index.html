@@ -1647,6 +1647,9 @@ header.main-header{justify-content:space-between}
             document.documentElement.dataset.theme = nextTheme;
             try { localStorage.setItem('rv3-theme', nextTheme); } catch (_) {}
             syncThemeControl();
+            window.dispatchEvent(new CustomEvent('remotevm:theme-change', {
+                detail: { theme: nextTheme }
+            }));
         }
         function toggleTheme() {
             setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
