@@ -2,7 +2,8 @@
 
 ## Status
 
-- Working branch: `V3.1` (created from `V3` at `a7da4ee984fe9617a62242c0d23d670d62631fa5`)
+- Current working branch: `V3.2` (created from `V3.1` at `780eb83c1b8f6a3539a95e3cffa641feac2695c8`)
+- Previous implementation branch: `V3.1` (created from `V3` at `a7da4ee984fe9617a62242c0d23d670d62631fa5`)
 - Base: `redesign-gpt` at `ef92f5dc36fa43cd0b254c54c565c62c04a197ce`
 - Reference project: [RemoteVM Call — Final-v3](https://github.com/RemoteVm-Live/call.remo/tree/Final-v3)
 - Reference revision inspected: `405be07f7a24792c445e63e8d6f6bb4266c7c14a`
@@ -352,3 +353,74 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 
 - Node-only V3 design and iframe regression workflow: [run 51212302131](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51212302131) — **success**.
 - This run executed the repository's Node regression suite after the adaptive theme, markup, and test changes. The subsequent CSS-only adjustment preserves the teacher-only whiteboard visibility rule; no browser screenshot or browser QA run was started for Phase 8.
+
+
+## 9 — Phase 9: Reliable Exit/Re-entry, Contextual Entry Banners & Role Actions
+
+**Execution branch:** `V3.2`, forked from the verified `V3.1` head.  
+**Deployment boundary:** no merge and no production deployment.  
+**Reference implementation:** [call.remo — feat/create-call-auto-scroll](https://github.com/RemoteVm-Live/call.remo/tree/feat/create-call-auto-scroll).
+
+### 9.0 — Reference findings and protected behavior
+
+- The reference sends the VDO.Ninja `{ close: true }` command to the configured backend origin, allows a short processing window, then replaces the old iframe browsing context.
+- V3.2 retains the existing VDO.Ninja IFRAME API bridge and origin checks. It must not use wildcard `*` targets.
+- The configured backend remains `https://server.online-exam.ir`.
+- Preserve the exact teacher and student URL builders, including their current query parameters and optional teacher `minidirector` behavior.
+- Preserve iframe permissions, whiteboard destination, fullscreen behavior, timer semantics, role validation, and the stored class-history schema.
+- Remove only the active-session keys `roomInfo` and `userInfo` on exit. Never remove `teacherClasses` or `studentClasses`.
+
+### 9.1 — Deterministic iframe hangup and replacement
+
+- Send `postMessage({ close: true }, SERVER_ORIGIN)` only when the iframe's current origin exactly matches the configured backend.
+- Listen for the bridge's validated `disconnect` / `disconnected` event and allow a bounded 250ms grace period when no acknowledgement arrives.
+- Keep teardown idempotent: concurrent exit/reset calls must share one in-flight reset operation.
+- Detach old load/error callbacks, clone the iframe without child content, remove `src` and `srcdoc`, and replace the old browsing context.
+- Preserve iframe identity attributes and permissions, then dispatch `remotevm:iframe-reset` so the bridge can bind to the replacement.
+- On exceptional replacement failure, force the previous frame to unload and return control to the parent entry UI.
+
+### 9.2 — Exit and immediate re-entry without parent reload
+
+- Consolidate successful and exceptional exit cleanup so neither path can strand the page in the classroom view.
+- Stop the class timer, exit fullscreen, close the menu, and clear stale classroom UI state.
+- Restore the role selector only after the iframe teardown attempt has completed.
+- Clear active-session LocalStorage keys while preserving both class-history collections.
+- Re-populate both history selectors immediately from LocalStorage.
+- Clear validation/error states and reset the contextual entry banner.
+- Ensure the next teacher/student entry uses the new iframe browsing context and the existing URL builder.
+- Do not use `location.reload()` or require a browser refresh to re-enter a saved class.
+
+### 9.3 — Contextual entry banners
+
+- Default role-selection state: general RemoteVM Class learning-space message and identity.
+- Teacher / create-class state: dedicated create-class headline, copy, semantic amber accent, and teacher icon.
+- Student / join-class state: dedicated join-class headline, copy, semantic blue accent, and student icon.
+- Update the banner when a role is selected; restore the default banner on Back and after leaving a class.
+- Use the existing SVG/CSS visual system rather than heavy external image assets.
+- Respect light/dark themes, responsive layout, and reduced-motion preferences.
+
+### 9.4 — Create/join role-action visual optimization
+
+- Refine both primary role actions as distinct, native, accessible action cards.
+- Improve hierarchy between role label, icon, title, explanatory copy, and the final action affordance.
+- Add restrained role-specific accents: amber for create-class / teacher and blue for join-class / student.
+- Define hover, active, focus-visible, and keyboard interaction states.
+- Improve surface, border, radius, spacing, contrast, and CTA affordance in both themes.
+- Preserve the existing role button IDs, labels, descriptions, click handlers, and form transitions.
+- At narrow mobile widths, retain the compact grid composition and ensure the entire card remains an obvious touch target.
+
+### 9.5 — Automated regression and acceptance
+
+- Node lifecycle tests must cover exact-origin close messaging, disconnect acknowledgement, bounded timeout, unexpected-origin rejection, iframe replacement, permission preservation, and concurrent reset idempotency.
+- Design tests must cover role-specific banner changes/reset, role action states in both themes, and the no-reload exit contract.
+- CI must run on pushes to `V3.2` and include design, iframe theme, and lifecycle suites.
+- Browser QA should verify mobile/tablet/desktop entry layouts, role transitions, and button states.
+- Live runtime acceptance must separately verify real host and student sessions, actual disconnect, and immediate saved-class re-entry against the backend. A local browser harness cannot prove cross-origin media/session teardown.
+- Any unobservable live-backend behavior must remain explicitly unverified.
+
+### 9.6 — Execution record
+
+- Branch `V3.2` was created from `V3.1` at `780eb83c1b8f6a3539a95e3cffa641feac2695c8`.
+- Implemented files: `assets/js/v3-iframe-lifecycle.js`, `index.html`, `assets/css/v3-redesign.css`, `tests/v3-iframe-lifecycle.test.mjs`, `tests/v3-design-system.test.mjs`, and `.github/workflows/v3.1-iframe-theme-regression.yml`.
+- Automated workflow execution and browser/live-backend acceptance are pending final verification.
+- No merge or production deployment is authorized by this phase.
