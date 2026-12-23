@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../assets/js/v3-iframe-lifecycle.js', import.meta.url), 'utf8');
 
-function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secret', acknowledge = true } = {}) {
+function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secret', acknowledge = true, throwOnPost = false } = {}) {
   const messages = [];
   const events = [];
   const listeners = new Map();
@@ -53,6 +53,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
       attributes: [...attributes].map(([name, value]) => ({ name, value })),
       contentWindow: {
         postMessage(data, targetOrigin) {
+          if (throwOnPost) throw new Error('postMessage failed');
           messages.push({ data, targetOrigin });
           if (acknowledge && data?.close === true) {
             dispatch({ type: 'remotevm:vdo-message', detail: { action: 'disconnected' } });
@@ -102,6 +103,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
 
   return {
     messages, events, timers, window, container,
+    listenerCount: type => (listeners.get(type) || []).length,
     lifecycle: window.RemoteVMClassIframeLifecycle,
     get createdCount() { return createdCount; },
     runTimers() {
@@ -171,4 +173,14 @@ test('concurrent reset requests share one teardown operation', async () => {
   assert.equal(harness.messages.length, 1);
   assert.equal(harness.createdCount, 1);
   assert.equal(harness.events.filter(event => event.type === 'remotevm:iframe-reset').length, 1);
+});
+
+test('hangup failure still replaces the frame and releases listener and timer', async () => {
+  const harness = createHarness({ throwOnPost: true });
+  const old = harness.container.current;
+  const fresh = await harness.lifecycle.reset();
+  assert.notEqual(fresh, old);
+  assert.equal(old.isConnected, false);
+  assert.equal(harness.timers.size, 0);
+  assert.equal(harness.listenerCount('remotevm:vdo-message'), 0);
 });
