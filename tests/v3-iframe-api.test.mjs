@@ -154,5 +154,5 @@ test('navigation refuses destinations outside the configured backend origin', as
     harness.bridge.navigate('https://attacker.example/room'),
     /does not match the configured backend origin/
   );
-  assert.equal(harness.oldIframe.getAttribute('src'), '');
+  assert.equal(harness.oldIframe.getAttribute('src'), null);
 });
