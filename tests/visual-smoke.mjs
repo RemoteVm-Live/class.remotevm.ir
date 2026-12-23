@@ -268,12 +268,15 @@ try {
       record(viewport.name + ' classroom header controls are icon-only and labelled', iconOnly);
       const headerLayout = await page.locator('.classroom-header').evaluate(header => ({
         height: header.getBoundingClientRect().height,
+        headerDirection: getComputedStyle(header).flexDirection,
+        headerWrap: getComputedStyle(header).flexWrap,
         controlsDirection: getComputedStyle(header.querySelector('.top-controls')).flexDirection,
         infoWrap: getComputedStyle(header.querySelector('.class-info')).flexWrap
       }));
       record(viewport.name + ' classroom header remains compact and horizontal',
-        headerLayout.height <= 70 && headerLayout.controlsDirection === 'row' && headerLayout.infoWrap === 'nowrap',
-        JSON.stringify(headerLayout));
+        headerLayout.height <= 70 && headerLayout.headerDirection === 'row' &&
+        headerLayout.headerWrap === 'nowrap' && headerLayout.controlsDirection === 'row' &&
+        headerLayout.infoWrap === 'nowrap', JSON.stringify(headerLayout));
       const targets = await page.locator('.classroom-header .top-controls > button').evaluateAll(buttons =>
         buttons.every(button => {
           const rect = button.getBoundingClientRect();
