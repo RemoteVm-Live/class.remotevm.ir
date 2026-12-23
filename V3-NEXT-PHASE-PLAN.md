@@ -301,3 +301,48 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - Protected URL builders, `SERVER_URL`, LocalStorage keys/data shapes, iframe permissions, whiteboard destination, class timer, menu and fullscreen behavior are preserved.
 - No merge, Production Pages change, or deployment was performed.
 - Remaining boundary: actual cross-origin VDO.Ninja rendering and real host/student camera, microphone, credentials, whiteboard, and immediate re-entry behavior still require a live class runtime check. Local Playwright screenshots use a classroom shell simulation and do not establish those runtime claims.
+
+
+
+## 8 — Phase 8: Adaptive Theme & Classroom Header Redesign
+
+**Status: implemented on `V3.1`. No browser-test phase was requested for this continuation.**
+
+### 8.0 — Adaptive theme preference
+
+- The first visit now defaults to `system`, resolving the initial appearance from `prefers-color-scheme` before the page is painted.
+- The menu theme control cycles through three explicit preferences: System → Light → Dark → System.
+- `rv3-theme` stores the preference (`system`, `light`, or `dark`); existing `light` and `dark` values remain valid and retain their meaning.
+- While System is selected, the page listens for operating-system/browser color-scheme changes and updates the resolved theme without a page reload.
+- Manual Light/Dark choices remain authoritative until the user returns to System.
+- The document `color-scheme`, theme-color metadata, entry surfaces, menu, classroom header, controls, and VDO.Ninja bridge all follow the resolved theme.
+- The existing `remotevm:theme-change` event continues to expose the resolved `theme`; it now also includes the selected `preference`. The iframe bridge continues to receive only `light` or `dark` and uses the existing origin-restricted IFRAME API style command.
+
+### 8.1 — Classroom header and mobile control rail
+
+- Consolidated the final classroom header presentation into one last-loaded responsive layer to neutralize legacy wrap/column rules.
+- Desktop keeps readable labels and a horizontal control group.
+- Mobile uses one non-wrapping row: class title truncates, role becomes a compact semantic icon, timer remains legible, and teacher whiteboard/menu/leave controls become icon-only with accessible names.
+- Control targets remain 40px or larger; the header is constrained to a 58px mobile row and 48px in short landscape layouts.
+- The active video stage height is calculated against the compact header height, preserving the available teaching area.
+- Fullscreen control and connection status are visually aligned with the shared control/surface tokens. The video itself remains media-first and is not recolored.
+
+### 8.2 — Theme-consistent navigation surfaces
+
+- Replaced fixed classroom-header colors with shared light/dark surface, text, border, control, hover, and menu tokens.
+- Aligned the entry top bar, classroom header, hamburger menu, theme preference control, classroom action buttons, and fullscreen affordance.
+- Teacher and student colors remain semantic; destructive exit remains visibly distinct in both themes.
+- Reduced-motion preferences continue to suppress non-essential transitions.
+
+### 8.3 — Protected contracts
+
+- No changes to `SERVER_URL`, teacher/student URL builders, class-room LocalStorage data shape, role validation, whiteboard destination, timer logic, iframe permissions, or iframe lifecycle.
+- No iframe URL parameters, `src` mutation, or reload were introduced for theme changes.
+- No changes to `V3`, `redesign-gpt`, or `main`; no merge or deployment.
+
+### 8.4 — Regression coverage and execution boundary
+
+- Updated `tests/v3-design-system.test.mjs` to cover system-default resolution, explicit overrides, three-state theme cycling, system preference change handling, theme-aware surfaces, and compact single-row classroom controls.
+- The existing Node design/iframe regression workflow is configured to run on pushes to `V3.1` when the relevant source/test paths change.
+- Per the execution instruction for this continuation, no staged browser-test or screenshot-capture phase was performed.
+- Actual rendering inside the live VDO.Ninja cross-origin page, device permissions, and live host/student session behavior remain runtime concerns and are not claimed as verified here.
