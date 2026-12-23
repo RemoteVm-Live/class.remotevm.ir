@@ -1,13 +1,17 @@
-name: V3.1 Iframe Theme Regression
+name: V3.2 Iframe Lifecycle, Theme & Entry Regression
 
 on:
   push:
     branches:
-      - V3.1
+      - V3.2
     paths:
       - 'index.html'
       - 'assets/css/v3-redesign.css'
       - 'assets/js/v3-iframe-api.js'
+      - 'assets/js/v3-iframe-lifecycle.js'
+      - 'assets/css/v3-redesign.css'
+      - 'V3-NEXT-PHASE-PLAN.md'
+      - 'tests/v3-iframe-lifecycle.test.mjs'
       - 'tests/v3-design-system.test.mjs'
       - 'tests/v3-iframe-theme.test.mjs'
       - '.github/workflows/v3.1-iframe-theme-regression.yml'
@@ -20,7 +24,7 @@ jobs:
   iframe-theme-regression:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout V3.1
+      - name: Checkout V3.2
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
@@ -29,4 +33,4 @@ jobs:
         with:
           node-version: 20
       - name: Run V3 design and iframe theme regression tests
-        run: node --test tests/v3-design-system.test.mjs tests/v3-iframe-theme.test.mjs
+        run: node --test tests/v3-design-system.test.mjs tests/v3-iframe-theme.test.mjs tests/v3-iframe-lifecycle.test.mjs
