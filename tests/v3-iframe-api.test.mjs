@@ -190,3 +190,17 @@ test('replacing the iframe cancels any pending navigation from the old browsing 
   current.dispatch('load');
   assert.equal(await next, current);
 });
+
+test('leaving cancels a pending navigation before a late load', async () => {
+  const harness = createHarness();
+  const pending = harness.bridge.navigate('https://server.online-exam.ir/?room=old');
+  const old = harness.currentIframe;
+  harness.bridge.cancelNavigation();
+  await assert.rejects(pending, /cancelled on leave/);
+  assert.equal(harness.timers.size, 0);
+  old.dispatch('load');
+  const next = harness.bridge.navigate('https://server.online-exam.ir/?room=new');
+  const fresh = harness.currentIframe;
+  fresh.dispatch('load');
+  assert.equal(await next, fresh);
+});
