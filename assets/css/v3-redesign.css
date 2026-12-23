@@ -429,3 +429,91 @@ html[data-theme="dark"] .toast { background:#203b34; border-color:#47645a; }
   .classroom-header { min-height:48px; padding-top:4px; padding-bottom:4px; }
   .classroom-container.active { height:calc(100dvh - 48px); }
 }
+
+
+/* Phase 7.7 — entry hierarchy, role actions, compact history and form affordances. */
+.role-selection-heading { margin:0 0 18px; }
+.role-selection-heading h2 { margin:0 0 5px; color:var(--rv3-text); font-size:1.12rem; font-weight:850; }
+.role-selection-heading p { margin:0; color:var(--rv3-muted); font-size:.8rem; line-height:1.9; }
+.role-btn {
+  position:relative; width:100%; min-width:0; font:inherit; text-align:right;
+  appearance:none; -webkit-appearance:none; cursor:pointer;
+}
+.role-btn:focus-visible { outline:3px solid var(--rv3-cyan); outline-offset:4px; }
+.role-card-kicker {
+  display:inline-flex; align-items:center; min-height:25px; margin-bottom:16px; padding:3px 9px;
+  color:var(--rv3-muted); background:rgba(145,168,184,.09); border:1px solid var(--rv3-line);
+  border-radius:99px; font-size:.7rem; font-weight:750;
+}
+.role-btn.teacher .role-card-kicker { color:var(--rv3-amber); background:rgba(232,173,88,.08); border-color:rgba(232,173,88,.2); }
+.role-btn.student .role-card-kicker { color:var(--rv3-cyan); background:rgba(80,228,239,.07); border-color:rgba(80,228,239,.2); }
+.role-card-action {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;
+  margin-top:18px; padding-top:13px; color:var(--rv3-text); border-top:1px solid var(--rv3-line);
+  font-size:.78rem; font-weight:800;
+}
+.role-card-action i { color:var(--rv3-cyan); transition:transform var(--rv3-fast) var(--rv3-ease); }
+.role-btn:hover .role-card-action i { transform:translateX(-4px); }
+.role-btn.teacher .role-card-action i { color:var(--rv3-amber); }
+.form-intro { margin:-10px 0 22px; color:var(--rv3-muted); font-size:.82rem; line-height:1.9; }
+.history-disclosure {
+  margin:20px 0 4px; border:1px solid var(--rv3-line); border-radius:13px;
+  background:rgba(145,168,184,.045); overflow:hidden;
+}
+.history-disclosure summary {
+  display:flex; align-items:center; gap:9px; min-height:46px; padding:10px 13px;
+  color:var(--rv3-muted); font-size:.8rem; font-weight:750; cursor:pointer; list-style:none;
+}
+.history-disclosure summary::-webkit-details-marker { display:none; }
+.history-disclosure summary::after { content:"+"; margin-inline-start:auto; color:var(--rv3-cyan); font-size:1.1rem; }
+.history-disclosure[open] summary::after { content:"−"; }
+.history-disclosure summary i { color:var(--rv3-cyan); }
+.history-disclosure summary span { color:var(--rv3-faint); font-size:.68rem; font-weight:500; }
+.history-disclosure .form-group { margin:0; padding:0 13px 13px; }
+.history-help { margin:6px 0 0; color:var(--rv3-faint); font-size:.72rem; line-height:1.8; }
+.input-with-action { position:relative; display:flex; align-items:stretch; min-width:0; }
+.input-with-action .form-input { min-width:0; padding-inline-end:52px; }
+.input-action-btn {
+  position:absolute; inset-inline-end:5px; top:50%; display:grid; place-items:center;
+  width:40px; height:40px; padding:0; color:var(--rv3-muted); background:transparent;
+  border:0; border-radius:9px; transform:translateY(-50%); cursor:pointer;
+}
+.input-action-btn:hover,.input-action-btn:focus-visible { color:var(--rv3-cyan); background:rgba(80,228,239,.09); }
+.input-action-btn:focus-visible { outline:2px solid var(--rv3-cyan); outline-offset:1px; }
+.error-message { margin-top:6px; font-size:.75rem; line-height:1.8; }
+.form-input.error,.form-select.error { border-color:var(--rv3-danger)!important; box-shadow:0 0 0 3px rgba(255,119,127,.1); }
+.form-input[aria-invalid="true"] { border-color:var(--rv3-danger); }
+#teacherForm .success-section { width:100%; }
+#teacherForm .info-box { display:grid; gap:9px; }
+#teacherForm .info-item { display:grid; grid-template-columns:minmax(76px,.28fr) minmax(0,1fr); align-items:center; gap:10px; padding:10px 12px; }
+#teacherForm .info-label { white-space:nowrap; }
+#teacherForm .class-link-value { max-width:none; width:100%; }
+#teacherForm .class-direct-link { overflow-wrap:anywhere; word-break:break-word; }
+#teacherForm .copy-btn,.teacher-info-box .copy-btn { flex:0 0 40px; width:40px; min-width:40px; min-height:40px; }
+.teacher-info-item > div { min-width:0; }
+.menu-direct-link { overflow-wrap:anywhere; word-break:break-word; }
+@media(max-width:760px) {
+  .role-selection-heading { margin-bottom:13px; }
+  .role-selection-heading h2 { font-size:1.02rem; }
+  .role-selection-heading p { font-size:.76rem; }
+  .role-btn { min-height:0; }
+  .role-card-kicker { margin-bottom:8px; }
+  .role-card-action { margin-top:10px; padding-top:9px; }
+  .form-intro { margin-top:-7px; margin-bottom:18px; }
+  .history-disclosure { margin-top:16px; }
+  #teacherForm .info-item { grid-template-columns:1fr; gap:5px; }
+  #teacherForm .class-link-value { max-width:100%; }
+}
+@media(max-width:380px) {
+  .role-selection-heading p { max-width:34ch; }
+  .history-disclosure summary { padding-inline:10px; }
+  #teacherForm .success-section { padding:16px; }
+}
+html[data-theme="dark"] .history-disclosure { background:#1b2b26; border-color:#40574e; }
+html[data-theme="dark"] .history-disclosure summary { color:#d4e1d9; }
+html[data-theme="dark"] .history-help { color:#9fb1a7; }
+html[data-theme="dark"] .role-card-kicker { background:#22332d; border-color:#40574e; }
+html[data-theme="dark"] .role-btn:focus-visible { outline-color:#87d8bd; }
+html[data-theme="dark"] .input-action-btn { color:#b0c0b7; }
+html[data-theme="dark"] .input-action-btn:hover { color:#87d8bd; background:#263832; }
+html[data-theme="dark"] .form-input.error,html[data-theme="dark"] .form-select.error { border-color:#f08a8e!important; }
