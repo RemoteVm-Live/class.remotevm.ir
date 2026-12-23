@@ -535,3 +535,7 @@ html[data-theme="dark"] .form-input.error,html[data-theme="dark"] .form-select.e
   display:inline-block; width:auto; height:auto; margin:0; padding:0;
   color:inherit; background:none; border:0; border-radius:0; font-size:.8rem;
 }
+
+@media(max-width:760px) {
+  .form-input,.form-select { font-size:16px; }
+}
