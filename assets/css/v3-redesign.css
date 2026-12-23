@@ -517,3 +517,16 @@ html[data-theme="dark"] .role-btn:focus-visible { outline-color:#87d8bd; }
 html[data-theme="dark"] .input-action-btn { color:#b0c0b7; }
 html[data-theme="dark"] .input-action-btn:hover { color:#87d8bd; background:#263832; }
 html[data-theme="dark"] .form-input.error,html[data-theme="dark"] .form-select.error { border-color:#f08a8e!important; }
+
+@media(max-width:480px) {
+  .role-btn {
+    display:grid; grid-template-columns:44px minmax(0,1fr); grid-template-rows:auto auto auto auto;
+    align-content:center; align-items:center; justify-items:start; column-gap:13px; row-gap:0;
+    min-height:0; padding:15px;
+  }
+  .role-btn .role-card-kicker { grid-column:2; grid-row:1; margin:0 0 4px; }
+  .role-btn > i { grid-column:1; grid-row:1 / span 3; align-self:center; width:44px; height:44px; margin:0; }
+  .role-btn h3 { grid-column:2; grid-row:2; margin:0 0 2px; }
+  .role-btn p { grid-column:2; grid-row:3; margin:0; }
+  .role-btn .role-card-action { grid-column:1 / -1; grid-row:4; align-self:stretch; margin-top:11px; }
+}
