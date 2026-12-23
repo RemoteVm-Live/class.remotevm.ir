@@ -193,7 +193,19 @@ a { color: var(--rv3-embed-accent); }
       cancelActiveNavigation = null;
     }
 
-    const targetFrame = iframe;
+    // Each attempt owns a fresh browsing context. Set src before insertion so
+    // the blank frame created on leave cannot complete this navigation.
+    const previousFrame = iframe;
+    if (!previousFrame.parentNode) {
+      return Promise.reject(new Error('The classroom iframe is detached.'));
+    }
+    const targetFrame = document.createElement('iframe');
+    for (const attribute of Array.from(previousFrame.attributes)) {
+      if (attribute.name !== 'src' && attribute.name !== 'srcdoc') {
+        targetFrame.setAttribute(attribute.name, attribute.value);
+      }
+    }
+    bindIframe(targetFrame);
     const generation = ++navigationGeneration;
     return new Promise((resolve, reject) => {
       let settled = false;
@@ -223,14 +235,15 @@ a { color: var(--rv3-embed-accent); }
         () => finish(new Error('Timed out waiting for the classroom iframe to load.')),
         timeoutMs
       );
-
       cancelActiveNavigation = cancel;
-      activeOrigin = null;
       targetFrame.addEventListener('load', onLoad, { once: true });
       targetFrame.addEventListener('error', onError, { once: true });
       try {
         targetFrame.src = destination.href;
+        activeOrigin = expectedOrigin;
+        previousFrame.replaceWith(targetFrame);
       } catch (error) {
+        if (previousFrame.isConnected) bindIframe(previousFrame);
         finish(error);
       }
     });
