@@ -9,28 +9,8 @@
   const HANGUP_GRACE_MS = 1200;
   let resetPromise = null;
 
-  function waitForDisconnectOrGracePeriod() {
-    return new Promise(resolve => {
-      let settled = false;
-      const finish = () => {
-        if (settled) return;
-        settled = true;
-        window.removeEventListener('remotevm:vdo-message', onVdoMessage);
-        window.clearTimeout(timeoutId);
-        resolve();
-      };
-      const onVdoMessage = event => {
-        const action = event?.detail?.action;
-        if (action === 'disconnect' || action === 'disconnected') finish();
-      };
-      const timeoutId = window.setTimeout(finish, HANGUP_GRACE_MS);
-      window.addEventListener('remotevm:vdo-message', onVdoMessage);
-    });
-  }
-
   async function requestHangup(iframe) {
     if (!iframe?.contentWindow || !iframe.getAttribute('src')) return false;
-
     let targetOrigin;
     try {
       targetOrigin = new URL(iframe.getAttribute('src'), window.location.href).origin;
@@ -39,14 +19,34 @@
     }
     if (targetOrigin !== SERVER_ORIGIN) return false;
 
+    let finish;
+    let timeoutId;
+    let onVdoMessage;
     try {
-      const disconnectWait = waitForDisconnectOrGracePeriod();
+      const disconnected = new Promise(resolve => {
+        let settled = false;
+        finish = () => {
+          if (settled) return;
+          settled = true;
+          resolve();
+        };
+        onVdoMessage = event => {
+          const action = event?.detail?.action;
+          if (action === 'disconnect' || action === 'disconnected') finish();
+        };
+        window.addEventListener('remotevm:vdo-message', onVdoMessage);
+        timeoutId = window.setTimeout(finish, HANGUP_GRACE_MS);
+      });
       iframe.contentWindow.postMessage({ close: true }, SERVER_ORIGIN);
-      await disconnectWait;
+      await disconnected;
       return true;
     } catch (error) {
       console.warn('RemoteVM Class: iframe hangup request failed.', error);
       return false;
+    } finally {
+      if (finish) finish();
+      if (onVdoMessage) window.removeEventListener('remotevm:vdo-message', onVdoMessage);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     }
   }
 
@@ -78,7 +78,11 @@
 
     // The hangup request is best-effort (VDO.Ninja does not guarantee an ACK).
     // Regardless of ACK/timeout, destroy the old browsing context before reuse.
-    await requestHangup(oldIframe);
+    try {
+      await requestHangup(oldIframe);
+    } catch (error) {
+      console.warn('RemoteVM Class: continuing reset after hangup failure.', error);
+    }
 
     try {
       const freshIframe = createFreshIframe(oldIframe);
