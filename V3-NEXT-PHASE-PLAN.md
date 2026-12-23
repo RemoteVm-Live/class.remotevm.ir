@@ -421,6 +421,10 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 ### 9.6 — Execution record
 
 - Branch `V3.2` was created from `V3.1` at `780eb83c1b8f6a3539a95e3cffa641feac2695c8`.
-- Implemented files: `assets/js/v3-iframe-lifecycle.js`, `index.html`, `assets/css/v3-redesign.css`, `tests/v3-iframe-lifecycle.test.mjs`, `tests/v3-design-system.test.mjs`, and `.github/workflows/v3.1-iframe-theme-regression.yml`.
-- Automated workflow execution and browser/live-backend acceptance are pending final verification.
-- No merge or production deployment is authorized by this phase.
+- Implemented files: `assets/js/v3-iframe-lifecycle.js`, `index.html`, `assets/css/v3-redesign.css`, `tests/v3-iframe-lifecycle.test.mjs`, `tests/v3-design-system.test.mjs`, `tests/visual-smoke.mjs`, `.github/workflows/v3.1-iframe-theme-regression.yml`, and `.github/workflows/v3-visual-qa.yml`.
+- Node regression: [run 51221919553](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51221919553) — **26 tests passed, 0 failures**.
+- Responsive Browser Visual QA: [run 51221925118](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51221925118) — **154 assertions passed, 0 failures** across 320, 390, 768, 1024, and 1440 CSS-pixel viewports. The suite includes contextual teacher/student banners, role actions, saved-class return without parent reload, theme switching, and classroom touch-target checks.
+- Screenshot artifact: [class-v3-visual-qa](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51221925118/artifacts/17616627224).
+- The leave/re-entry browser scenario uses a deterministic iframe-reset stub. The separate Node lifecycle suite verifies the exact-origin `close: true` message, disconnect acknowledgement, bounded timeout, origin rejection, browsing-context replacement, preserved permissions, and concurrent-reset idempotency.
+- **Live backend boundary:** actual VDO.Ninja host/student sessions, remote media teardown, and immediate re-entry against `server.online-exam.ir` have not been exercised in a live class. These remain manual runtime acceptance items; no production deployment was performed.
+- No merge to `V3.1`, `V3`, `redesign-gpt`, or `main`, and no production deployment was performed.
