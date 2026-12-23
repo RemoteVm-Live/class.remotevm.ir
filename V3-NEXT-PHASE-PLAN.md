@@ -232,6 +232,18 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - Extend regression tests for role selection, form visibility, field contracts, validation, history controls, and URL generation.
 - Do not merge, deploy, or modify main / redesign-gpt as part of this phase.
 
+### Findings recorded before implementation
+
+| Area | Observed issue | Resolution |
+|---|---|---|
+| Role selection | Role cards were clickable `div` elements with button semantics added manually; this made native keyboard behavior and focus handling less reliable. | Native buttons, explicit accessible descriptions, focus-visible styling, Enter activation, and first-field focus handoff. |
+| Form hierarchy | Previous-class selects appeared before required fields and competed with the main task. | Collapsed optional history disclosures placed after primary fields, with explicit empty-history text. |
+| Password fields | Password values had no inline reveal affordance. | Accessible reveal/hide controls for teacher and student forms. |
+| Required-field feedback | Teacher missing fields relied mainly on a toast; student validation displayed a password error even when other fields were missing. | Per-field inline errors, `aria-invalid`, first-invalid focus, and error clearing as fields are corrected. |
+| Mobile typography | Responsive CSS order could reduce input text below the 16px mobile target. | A final mobile-scoped 16px rule in the last-loaded V3 stylesheet, verified in Chromium. |
+| Success state | The direct link was already present beside the room credentials; it needed stronger scanability and responsive wrapping. | Retained the existing link and copy action; refined the information grid and narrow-screen wrapping. |
+| Theme/header | Mobile header controls, menu theme toggle, and dark-theme support already existed on V3.1. | Preserved the existing behavior and added browser assertions for icon-only labelled controls and persisted theme switching. |
+
 ### Implemented changes
 
 - Replaced the clickable `div[role=button]` role cards with native `button` elements, explicit accessible names/descriptions, clear teacher/student intent, keyboard activation, visible focus, and a direct focus handoff to the first form field.
