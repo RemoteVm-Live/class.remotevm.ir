@@ -13,7 +13,10 @@ function makeFrame(attributes = {}) {
   const attrs = new Map(Object.entries(attributes));
   const calls = [];
   const frame = {
-    attributes: attrs,
+    get attributes() { return [...attrs].map(([name, value]) => ({ name, value })); },
+    nextSibling: null,
+    parentNode: harness.container,
+    isConnected: true,
     calls,
     onload: () => {},
     onerror: () => {},
@@ -27,6 +30,11 @@ function makeFrame(attributes = {}) {
     removeAttribute(name) { attrs.delete(name); },
     cloneNode() {
       return makeFrame(Object.fromEntries(attrs.entries()));
+    },
+    remove() {
+      this.isConnected = false;
+      this.replaced = true;
+      if (harness.currentFrame === this) harness.currentFrame = null;
     },
     replaceWith(replacement) {
       harness.currentFrame = replacement;
@@ -45,18 +53,18 @@ let harness;
 function setup(src = 'https://server.online-exam.ir/?room=room123&p=secret&sl&broadcast') {
   const delays = [];
   const events = [];
-  harness = {
-    currentFrame: makeFrame({
+  harness = { container: { insertBefore(next) { next.parentNode = this; harness.currentFrame = next; } } };
+  harness.currentFrame = makeFrame({
       id: 'mainVideoFrame',
       class: 'video-iframe',
       title: 'محیط کلاس آنلاین VDO.Ninja',
       allow: 'camera; microphone; display-capture; fullscreen',
       allowfullscreen: '',
       src
-    })
-  };
+    });
 
   const document = {
+    createElement(tag) { assert.equal(tag, 'iframe'); return makeFrame(); },
     getElementById(id) {
       return id === 'mainVideoFrame' ? harness.currentFrame : null;
     }
@@ -65,9 +73,12 @@ function setup(src = 'https://server.online-exam.ir/?room=room123&p=secret&sl&br
     location: { href: 'https://class.remotevm.ir/' },
     setTimeout(callback, delay) {
       delays.push(delay);
-      callback();
+      queueMicrotask(callback);
       return delays.length;
     },
+    clearTimeout() {},
+    addEventListener() {},
+    removeEventListener() {},
     dispatchEvent(event) { events.push(event); }
   };
   class CustomEvent {
