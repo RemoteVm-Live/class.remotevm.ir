@@ -530,3 +530,8 @@ html[data-theme="dark"] .form-input.error,html[data-theme="dark"] .form-select.e
   .role-btn p { grid-column:2; grid-row:3; margin:0; }
   .role-btn .role-card-action { grid-column:1 / -1; grid-row:4; align-self:stretch; margin-top:11px; }
 }
+
+.role-card-action i {
+  display:inline-block; width:auto; height:auto; margin:0; padding:0;
+  color:inherit; background:none; border:0; border-radius:0; font-size:.8rem;
+}
