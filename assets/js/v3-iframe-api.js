@@ -133,23 +133,86 @@ a { color: var(--rv3-embed-accent); }
     syncIframeTheme();
   };
 
-  const bindCurrentIframe = () => {
-    const nextIframe = videoContainer.querySelector('#mainVideoFrame');
-    if (nextIframe === iframe) return;
+  const bindIframe = (nextIframe) => {
+    if (!nextIframe || nextIframe === iframe) return iframe;
 
     if (iframe) iframe.removeEventListener('load', requestInitialState);
     iframe = nextIframe;
     activeOrigin = null;
     connectedPeers = Object.create(null);
 
-    if (iframe) iframe.addEventListener('load', requestInitialState);
+    iframe.addEventListener('load', requestInitialState);
     setStatus('connecting', 'در انتظار ورود به کلاس');
+    return iframe;
   };
+
+  const bindCurrentIframe = () => {
+    const nextIframe = videoContainer.querySelector('#mainVideoFrame');
+    if (nextIframe !== iframe) bindIframe(nextIframe);
+  };
+
+  // Bind synchronously when the lifecycle module replaces the browsing context.
+  window.addEventListener('remotevm:iframe-reset', (event) => {
+    const nextIframe = event?.detail?.iframe || videoContainer.querySelector('#mainVideoFrame');
+    bindIframe(nextIframe);
+  });
 
   bindCurrentIframe();
 
+  // Defensive fallback for iframe replacements outside the managed leave flow.
   const iframeObserver = new MutationObserver(bindCurrentIframe);
   iframeObserver.observe(videoContainer, { childList: true, subtree: true });
+
+  const navigate = (url, timeoutMs = 20000) => {
+    bindCurrentIframe();
+    if (!iframe || typeof url !== 'string' || !url.trim()) {
+      return Promise.reject(new Error('The classroom iframe or destination URL is unavailable.'));
+    }
+
+    let destination;
+    let expectedOrigin;
+    try {
+      destination = new URL(url, window.location.href);
+      expectedOrigin = new URL(SERVER_URL).origin;
+    } catch {
+      return Promise.reject(new Error('The classroom destination URL is invalid.'));
+    }
+    if (destination.origin !== expectedOrigin) {
+      return Promise.reject(new Error('The classroom destination does not match the configured backend origin.'));
+    }
+
+    const targetFrame = iframe;
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const cleanup = () => {
+        targetFrame.removeEventListener('load', onLoad);
+        targetFrame.removeEventListener('error', onError);
+        window.clearTimeout(timeoutId);
+      };
+      const finish = (error) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (error) reject(error);
+        else resolve(targetFrame);
+      };
+      const onLoad = () => finish();
+      const onError = () => finish(new Error('The classroom iframe failed to load.'));
+      const timeoutId = window.setTimeout(
+        () => finish(new Error('Timed out waiting for the classroom iframe to load.')),
+        timeoutMs
+      );
+
+      activeOrigin = null;
+      targetFrame.addEventListener('load', onLoad, { once: true });
+      targetFrame.addEventListener('error', onError, { once: true });
+      try {
+        targetFrame.src = destination.href;
+      } catch (error) {
+        finish(error);
+      }
+    });
+  };
 
   window.addEventListener('message', (event) => {
     if (!iframe || event.source !== iframe.contentWindow) return;
@@ -198,6 +261,7 @@ a { color: var(--rv3-embed-accent); }
 
   window.RemoteVMVdoBridge = Object.freeze({
     send,
+    navigate,
     requestState: () => send({ getDetailedState: true }),
     requestStreams: () => send({ getStreamIDs: true }),
     getConnectedPeerCount: () => Object.keys(connectedPeers).length

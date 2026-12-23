@@ -31,6 +31,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Run Node lifecycle and bridge regression tests
+        run: node --test tests/*.test.mjs
       - name: Install Playwright
         run: |
           npm install --no-save --no-package-lock playwright

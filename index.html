@@ -1894,11 +1894,32 @@ header.main-header{justify-content:space-between}
             showToast('کلاس با موفقیت ایجاد شد!', 'success');
         }
 
+        async function navigateClassroomIframe(url) {
+            const bridge = window.RemoteVMVdoBridge;
+            if (!bridge || typeof bridge.navigate !== 'function') {
+                throw new Error('Classroom iframe bridge is not ready.');
+            }
+            await bridge.navigate(url);
+        }
+
+        function restoreEntryAfterJoinFailure() {
+            const classroom = document.getElementById('classroomContainer');
+            const classroomHeader = document.getElementById('classroomHeader');
+            if (classroom) classroom.classList.remove('active');
+            if (classroomHeader) classroomHeader.style.display = 'none';
+            document.getElementById('mainHeader').style.display = 'flex';
+            document.getElementById('loginScreen').style.display = 'flex';
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
         function enterClassAsTeacher() {
             showLoading(true);
             
             fetch(SERVER_URL, { method: 'HEAD', mode: 'no-cors' })
-                .then(() => {
+                .then(async () => {
                     document.getElementById('mainHeader').style.display = 'none';
                     document.getElementById('loginScreen').style.display = 'none';
                     document.getElementById('classroomContainer').classList.add('active');
@@ -1918,7 +1939,7 @@ header.main-header{justify-content:space-between}
                     if (isMinimalRoom) {
                         teacherUrl += '&minidirector';
                     }
-                    document.getElementById('mainVideoFrame').src = teacherUrl;
+                    await navigateClassroomIframe(teacherUrl);
                     
                     updateHamburgerMenu();
                     
@@ -1933,9 +1954,11 @@ header.main-header{justify-content:space-between}
                     showLoading(false);
                     showToast('به کلاس خوش آمدید!', 'success');
                 })
-                .catch(() => {
+                .catch((error) => {
+                    console.error('Classroom entry failed:', error);
+                    restoreEntryAfterJoinFailure();
                     showLoading(false);
-                    showToast('خطا در اتصال به سرور. لطفاً بعداً تلاش کنید.', 'error');
+                    showToast('بارگذاری کلاس انجام نشد. اتصال را بررسی کنید و دوباره تلاش کنید.', 'error');
                 });
         }
 
@@ -1983,7 +2006,7 @@ header.main-header{justify-content:space-between}
             showLoading(true);
             
             fetch(SERVER_URL, { method: 'HEAD', mode: 'no-cors' })
-                .then(() => {
+                .then(async () => {
                     document.getElementById('mainHeader').style.display = 'none';
                     document.getElementById('loginScreen').style.display = 'none';
                     document.getElementById('classroomContainer').classList.add('active');
@@ -2000,7 +2023,7 @@ header.main-header{justify-content:space-between}
                     document.getElementById('videoLabel').style.background = 'var(--student-color)';
                     
                     const studentUrl = `${SERVER_URL}/?room=${roomInfo.roomId}&p=${roomInfo.password}&sl&broadcast`;
-                    document.getElementById('mainVideoFrame').src = studentUrl;
+                    await navigateClassroomIframe(studentUrl);
                     
                     updateHamburgerMenu();
                     
@@ -2013,9 +2036,11 @@ header.main-header{justify-content:space-between}
                     showLoading(false);
                     showToast('به کلاس خوش آمدید!', 'success');
                 })
-                .catch(() => {
+                .catch((error) => {
+                    console.error('Classroom entry failed:', error);
+                    restoreEntryAfterJoinFailure();
                     showLoading(false);
-                    showToast('خطا در اتصال به سرور. لطفاً بعداً تلاش کنید.', 'error');
+                    showToast('بارگذاری کلاس انجام نشد. اتصال را بررسی کنید و دوباره تلاش کنید.', 'error');
                 });
         }
 
