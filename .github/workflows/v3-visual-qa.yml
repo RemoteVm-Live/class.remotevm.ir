@@ -1,10 +1,11 @@
-name: V3 Browser Visual QA
+name: V3.2 Responsive & Entry Lifecycle Visual QA
 
 on:
   push:
     branches:
       - V3
       - V3.1
+      - V3.2
     paths:
       - 'index.html'
       - 'help.html'
@@ -22,7 +23,7 @@ jobs:
   browser-visual-qa:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout V3
+      - name: Checkout V3.2
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
@@ -34,7 +35,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
-      - name: Capture responsive screenshots and test entry flows
+      - name: Capture responsive screenshots, contextual banners and leave/re-entry flows
         run: node tests/visual-smoke.mjs
       - name: Upload visual QA screenshots
         if: always()
