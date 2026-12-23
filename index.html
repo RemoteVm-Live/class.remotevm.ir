@@ -20,39 +20,72 @@
     </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
-    <!-- SEO Meta Tags -->
-    <title>RemoteVM Class - پلتفرم آموزش آنلاین حرفه‌ای</title>
-    <meta name="description" content="پلتفرم RemoteVM Class برای برگزاری کلاس‌های آنلاین با کیفیت بالا، مناسب برای اساتید و دانش‌آموزان.">
-    <meta name="keywords" content="کلاس آنلاین, آموزش مجازی, RemoteVM, تدریس آنلاین, وبینار آموزشی, پلتفرم یادگیری">
+    <!-- SEO: Persian landing page for RemoteVM virtual classroom -->
+    <title>کلاس مجازی RemoteVM | ایجاد و پیوستن به کلاس آنلاین</title>
+    <meta name="description" content="کلاس مجازی RemoteVM برای برگزاری کلاس آنلاین؛ مدرس کلاس ایجاد می‌کند و دانشجویان با شناسه و رمز به جلسه می‌پیوندند.">
     <meta name="author" content="RemoteVM">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://class.remotevm.ir/">
     
-    <!-- Open Graph / Social Media -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="RemoteVM Class - پلتفرم آموزش آنلاین حرفه‌ای">
-    <meta property="og:description" content="با RemoteVM Class کلاس‌های آنلاین خود را با کیفیت بالا برگزار کنید یا به کلاس‌های موجود بپیوندید.">
-    <meta property="og:url" content="https://class.remotevm.ir">
-    <meta property="og:site_name" content="RemoteVM Class">
+    <meta property="og:title" content="کلاس مجازی RemoteVM | کلاس آنلاین">
+    <meta property="og:description" content="در RemoteVM کلاس مجازی ایجاد کنید یا با شناسه و رمز به کلاس آنلاین بپیوندید.">
+    <meta property="og:url" content="https://class.remotevm.ir/">
+    <meta property="og:site_name" content="RemoteVM">
     <meta property="og:image" content="https://class.remotevm.ir/og-image.png">
+    <meta property="og:image:alt" content="RemoteVM؛ سامانه کلاس مجازی">
     <meta property="og:locale" content="fa_IR">
     
-    <!-- Schema Markup -->
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="کلاس مجازی RemoteVM">
+    <meta name="twitter:description" content="ایجاد کلاس آنلاین و پیوستن به جلسه با شناسه و رمز در RemoteVM.">
+    <meta name="twitter:image" content="https://class.remotevm.ir/og-image.png">
+    
+    <!-- Structured data: organization, website and web application -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "RemoteVM Class",
-      "description": "پلتفرم آموزش آنلاین برای برگزاری کلاس‌های مجازی با امکانات پیشرفته برای اساتید و دانش‌آموزان.",
-      "url": "https://class.remotevm.ir",
-      "applicationCategory": "Education",
-      "operatingSystem": "Web",
-      "inLanguage": "fa-IR",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "IRR",
-        "availability": "https://schema.org/InStock"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://remotevm.ir/#organization",
+          "name": "RemoteVM",
+          "url": "https://remotevm.ir/"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://class.remotevm.ir/#website",
+          "url": "https://class.remotevm.ir/",
+          "name": "کلاس مجازی RemoteVM",
+          "inLanguage": "fa-IR",
+          "publisher": {
+            "@id": "https://remotevm.ir/#organization"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://class.remotevm.ir/#webapplication",
+          "name": "کلاس مجازی RemoteVM",
+          "alternateName": "RemoteVM Class",
+          "url": "https://class.remotevm.ir/",
+          "description": "سامانه کلاس مجازی RemoteVM برای ایجاد کلاس آنلاین توسط مدرس و پیوستن دانشجویان به جلسه با شناسه و رمز.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "browserRequirements": "مرورگر مدرن با پشتیبانی از JavaScript",
+          "inLanguage": "fa-IR",
+          "publisher": {
+            "@id": "https://remotevm.ir/#organization"
+          },
+          "featureList": [
+            "ایجاد کلاس مجازی توسط مدرس",
+            "پیوستن به کلاس با شناسه و رمز",
+            "ارتباط تصویری و صوتی در کلاس آنلاین",
+            "اشتراک‌گذاری صفحه‌نمایش"
+          ]
+        }
+      ]
     }
     </script>
     
@@ -980,6 +1013,7 @@ header.main-header{justify-content:space-between}
     <link rel="stylesheet" href="/assets/css/v3-classroom.css">
     <link rel="stylesheet" href="/assets/css/v3-responsive.css">
     <link rel="stylesheet" href="/assets/css/v3-redesign.css">
+    <link rel="stylesheet" href="/assets/css/v3-entry-mobile-v36.css">
 </head>
 <body>
     <!-- Main Header -->
@@ -1013,9 +1047,9 @@ header.main-header{justify-content:space-between}
                     <span>REMOTEVM <b>CLASS</b></span>
                 </div>
                 <div class="entry-copy">
-                    <p class="entry-eyebrow" id="entryStoryEyebrow"><span></span> فضای یادگیری آنلاین</p>
-                    <h1 id="entryStoryTitle">کلاس، جایی برای <em>یادگیری</em> است.</h1>
-                    <p class="entry-description" id="entryStoryDescription">یک فضای متمرکز برای تدریس زنده، گفت‌وگو و همراهی استاد و دانش‌آموز؛ بدون پیچیدگی‌های اضافه.</p>
+                    <p class="entry-eyebrow" id="entryStoryEyebrow"><span></span> آموزش زنده</p>
+                    <h1 id="entryStoryTitle">کلاس مجازی</h1>
+                    <p class="entry-description" id="entryStoryDescription">برای برگزاری کلاس، ارتباط تصویری و اشتراک‌گذاری صفحه‌نمایش.</p>
                 </div>
                 <div class="entry-signal" aria-hidden="true">
                     <div class="signal-orbit orbit-one"></div>
@@ -1038,29 +1072,29 @@ header.main-header{justify-content:space-between}
                 <div class="login-logo">
                     <i class="fas fa-graduation-cap"></i>
                 </div>
-                <h1 class="login-title">کلاس آنلاین RemoteVM</h1>
-                <p class="login-subtitle">پلتفرم آموزش مجازی حرفه‌ای</p>
+                <h2 class="login-title">ورود به کلاس</h2>
+                <p class="login-subtitle">ایجاد کلاس یا پیوستن به جلسه</p>
             </div>
 
             <!-- Role Selection -->
             <section id="roleSelection" aria-labelledby="roleSelectionTitle">
                 <div class="role-selection-heading">
-                    <h2 id="roleSelectionTitle">از کجا شروع می‌کنید؟</h2>
-                    <p>نقش خود را انتخاب کنید تا مراحل بعدی متناسب با شما نمایش داده شود.</p>
+                    <h3 id="roleSelectionTitle">انتخاب مسیر</h3>
+                    <p>یکی از گزینه‌های زیر را انتخاب کنید.</p>
                 </div>
                 <div class="role-buttons">
                     <button type="button" class="role-btn teacher" onclick="selectRole('teacher')" aria-label="ایجاد کلاس به عنوان استاد" aria-describedby="teacherRoleDescription" aria-controls="teacherForm">
                         <span class="role-card-kicker">برای مدرس</span>
                         <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
                         <h3>ایجاد کلاس جدید</h3>
-                        <p id="teacherRoleDescription">اتاق آموزشی بسازید، رمز تعیین کنید و لینک ورود را برای دانشجویان بفرستید.</p>
+                        <p id="teacherRoleDescription"><span class="role-description-full">اتاق آموزشی بسازید، رمز تعیین کنید و لینک ورود را برای دانشجویان بفرستید.</span><span class="role-description-compact">کلاس بسازید و لینک ورود را ارسال کنید.</span></p>
                         <span class="role-card-action">شروع ساخت کلاس <i class="fas fa-arrow-left" aria-hidden="true"></i></span>
                     </button>
                     <button type="button" class="role-btn student" onclick="selectRole('student')" aria-label="پیوستن به کلاس به عنوان دانشجو" aria-describedby="studentRoleDescription" aria-controls="studentForm">
                         <span class="role-card-kicker">برای دانشجو</span>
                         <i class="fas fa-user-graduate" aria-hidden="true"></i>
                         <h3>پیوستن به کلاس</h3>
-                        <p id="studentRoleDescription">با نام، شناسه اتاق و رمز دریافتی از استاد وارد جلسه شوید.</p>
+                        <p id="studentRoleDescription"><span class="role-description-full">با نام، شناسه اتاق و رمز دریافتی از استاد وارد جلسه شوید.</span><span class="role-description-compact">با شناسه و رمز کلاس وارد شوید.</span></p>
                         <span class="role-card-action">ورود به کلاس <i class="fas fa-arrow-left" aria-hidden="true"></i></span>
                     </button>
                 </div>
@@ -1555,9 +1589,9 @@ header.main-header{justify-content:space-between}
 
             const copy = {
                 default: {
-                    eyebrow: 'فضای یادگیری آنلاین',
-                    title: 'کلاس، جایی برای <em>یادگیری</em> است.',
-                    description: 'یک فضای متمرکز برای تدریس زنده، گفت‌وگو و همراهی استاد و دانش‌آموز؛ بدون پیچیدگی‌های اضافه.',
+                    eyebrow: 'آموزش زنده',
+                    title: 'کلاس مجازی',
+                    description: 'برای برگزاری کلاس، ارتباط تصویری و اشتراک‌گذاری صفحه‌نمایش.',
                     footer: '01 / CLASSROOM',
                     icon: 'fas fa-graduation-cap'
                 },
