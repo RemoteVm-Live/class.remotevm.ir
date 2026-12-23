@@ -170,6 +170,15 @@ a { color: var(--rv3-embed-accent); }
   const iframeObserver = new MutationObserver(bindCurrentIframe);
   iframeObserver.observe(videoContainer, { childList: true, subtree: true });
 
+  // Invalidate pending loads immediately on leave, before waiting for hangup.
+  const cancelNavigation = () => {
+    navigationGeneration += 1;
+    if (cancelActiveNavigation) {
+      cancelActiveNavigation(new Error('Classroom navigation was cancelled on leave.'));
+      cancelActiveNavigation = null;
+    }
+  };
+
   const navigate = (url, timeoutMs = 20000) => {
     bindCurrentIframe();
     if (!iframe || typeof url !== 'string' || !url.trim()) {
@@ -297,6 +306,7 @@ a { color: var(--rv3-embed-accent); }
   window.RemoteVMVdoBridge = Object.freeze({
     send,
     navigate,
+    cancelNavigation,
     requestState: () => send({ getDetailedState: true }),
     requestStreams: () => send({ getStreamIDs: true }),
     getConnectedPeerCount: () => Object.keys(connectedPeers).length
