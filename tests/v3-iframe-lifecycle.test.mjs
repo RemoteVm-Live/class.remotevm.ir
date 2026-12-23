@@ -11,6 +11,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
   const listeners = new Map();
   const timers = new Map();
   let timerId = 0;
+  let createdCount = 0;
 
   const dispatch = event => {
     events.push(event);
@@ -36,7 +37,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
   };
 
   const container = { current: null };
-  const makeIframe = (initialSrc = src) => {
+  const makeIframe = (initialSrc = null) => {
     const attributes = new Map([
       ['id', 'mainVideoFrame'],
       ['class', 'video-iframe'],
@@ -46,6 +47,9 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
       ...(initialSrc ? [['src', initialSrc]] : [])
     ]);
     const iframe = {
+      parentNode: container,
+      isConnected: true,
+      attributes: [...attributes].map(([name, value]) => ({ name, value })),
       contentWindow: {
         postMessage(data, targetOrigin) {
           messages.push({ data, targetOrigin });
@@ -56,9 +60,16 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
       },
       getAttribute(name) { return attributes.has(name) ? attributes.get(name) : null; },
       hasAttribute(name) { return attributes.has(name); },
+      setAttribute(name, value) {
+        attributes.set(name, String(value));
+        this.attributes = [...attributes].map(([key, val]) => ({ name: key, value: val }));
+      },
       removeAttribute(name) { attributes.delete(name); },
-      cloneNode() { return makeIframe(this.getAttribute('src')); },
-      replaceWith(next) { container.current = next; this.replaced = true; },
+      remove() {
+        this.isConnected = false;
+        this.parentNode = null;
+        if (container.current === this) container.current = null;
+      },
       set onload(value) { this._onload = value; },
       get onload() { return this._onload; },
       set onerror(value) { this._onerror = value; },
@@ -66,9 +77,22 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
     };
     return iframe;
   };
-  container.current = makeIframe();
+  container.current = makeIframe(src);
+  container.insertBefore = (next, reference) => {
+    assert.equal(reference, null);
+    next.parentNode = container;
+    next.isConnected = true;
+    container.current = next;
+  };
 
-  const document = { getElementById(id) { return id === 'mainVideoFrame' ? container.current : null; } };
+  const document = {
+    getElementById(id) { return id === 'mainVideoFrame' ? container.current : null; },
+    createElement(tag) {
+      assert.equal(tag, 'iframe');
+      createdCount++;
+      return makeIframe();
+    }
+  };
   class CustomEvent {
     constructor(type, options = {}) { this.type = type; this.detail = options.detail; }
   }
@@ -78,6 +102,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
   return {
     messages, events, timers, window, container,
     lifecycle: window.RemoteVMClassIframeLifecycle,
+    get createdCount() { return createdCount; },
     runTimers() {
       for (const [id, timer] of [...timers]) {
         timers.delete(id);
@@ -87,18 +112,20 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
   };
 }
 
-test('normal leave sends the documented close command to the exact backend origin and replaces the iframe', async () => {
+test('normal leave sends close, removes the old iframe and creates a clean iframe element', async () => {
   const harness = createHarness();
   const oldIframe = harness.container.current;
   const freshIframe = await harness.lifecycle.reset();
 
   assert.equal(harness.messages[0].data.close, true);
   assert.equal(harness.messages[0].targetOrigin, 'https://server.online-exam.ir');
-  assert.equal(oldIframe.replaced, true);
+  assert.equal(oldIframe.isConnected, false);
+  assert.notEqual(freshIframe, oldIframe);
   assert.equal(freshIframe, harness.container.current);
   assert.equal(freshIframe.getAttribute('src'), null);
   assert.equal(freshIframe.getAttribute('allow'), 'camera; microphone; display-capture; fullscreen');
   assert.equal(freshIframe.getAttribute('title'), 'محیط کلاس آنلاین VDO.Ninja');
+  assert.equal(harness.createdCount, 1);
   assert.ok(harness.events.some(event => event.type === 'remotevm:iframe-reset'));
 });
 
@@ -119,12 +146,16 @@ test('missing acknowledgement is bounded by the hangup grace timeout', async () 
   assert.equal(await pending, true);
 });
 
-test('unexpected iframe origins never receive the close command but are still replaced on reset', async () => {
-  const harness = createHarness({ src: 'https://unexpected.example/room' });
+test('unexpected iframe origins never receive the close command but are still replaced', async () => {
+  const harness = createHarness({ src: 'https://unexpected.example/room', acknowledge: false });
   const oldIframe = harness.container.current;
-  const freshIframe = await harness.lifecycle.reset();
+  const pending = harness.lifecycle.reset();
+  await Promise.resolve();
+  harness.runTimers();
+  const freshIframe = await pending;
   assert.equal(harness.messages.length, 0);
-  assert.equal(oldIframe.replaced, true);
+  assert.equal(oldIframe.isConnected, false);
+  assert.notEqual(freshIframe, oldIframe);
   assert.equal(freshIframe.getAttribute('src'), null);
 });
 
@@ -137,5 +168,6 @@ test('concurrent reset requests share one teardown operation', async () => {
   harness.runTimers();
   await first;
   assert.equal(harness.messages.length, 1);
+  assert.equal(harness.createdCount, 1);
   assert.equal(harness.events.filter(event => event.type === 'remotevm:iframe-reset').length, 1);
 });
