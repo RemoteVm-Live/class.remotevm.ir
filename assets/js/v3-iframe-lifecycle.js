@@ -1,14 +1,35 @@
-/* RemoteVM Class V3 — deterministic VDO.Ninja iframe teardown.
-   The embedded page is asked to hang up, then its browsing context is replaced.
-   The iframe URL builder and backend remain owned by the existing application. */
+/* RemoteVM Class V3.2 — deterministic VDO.Ninja iframe teardown.
+   Sends the documented hangup command, gives the embedded app a bounded
+   opportunity to process it, then replaces the browsing context entirely. */
 
 (() => {
   'use strict';
 
   const SERVER_ORIGIN = new URL(SERVER_URL).origin;
+  const HANGUP_GRACE_MS = 250;
+  let resetPromise = null;
+
+  function waitForDisconnectOrGracePeriod() {
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.removeEventListener('remotevm:vdo-message', onVdoMessage);
+        window.clearTimeout(timeoutId);
+        resolve();
+      };
+      const onVdoMessage = event => {
+        const action = event?.detail?.action;
+        if (action === 'disconnect' || action === 'disconnected') finish();
+      };
+      const timeoutId = window.setTimeout(finish, HANGUP_GRACE_MS);
+      window.addEventListener('remotevm:vdo-message', onVdoMessage);
+    });
+  }
 
   async function requestHangup(iframe) {
-    if (!iframe || !iframe.contentWindow) return false;
+    if (!iframe?.contentWindow) return false;
 
     const currentSrc = iframe.getAttribute('src');
     if (!currentSrc) return false;
@@ -20,47 +41,51 @@
       return false;
     }
 
-    // Only send the VDO.Ninja command to the configured class backend.
+    // Never send control messages to an unexpected or opaque origin.
     if (targetOrigin !== SERVER_ORIGIN) return false;
 
-    let sent = false;
     try {
+      const disconnectWait = waitForDisconnectOrGracePeriod();
       iframe.contentWindow.postMessage({ close: true }, SERVER_ORIGIN);
-      sent = true;
+      await disconnectWait;
+      return true;
     } catch (error) {
       console.warn('RemoteVM Class: iframe hangup request failed.', error);
+      return false;
     }
-
-    // postMessage has no close acknowledgement. Allow the embedded app to
-    // process the normal hangup before its browsing context is destroyed.
-    await new Promise(resolve => window.setTimeout(resolve, 250));
-    return sent;
   }
 
-  async function reset() {
+  function createFreshIframe(oldIframe) {
+    const freshIframe = oldIframe.cloneNode(false);
+    freshIframe.removeAttribute('src');
+    freshIframe.removeAttribute('srcdoc');
+    freshIframe.onload = null;
+    freshIframe.onerror = null;
+    oldIframe.onload = null;
+    oldIframe.onerror = null;
+    oldIframe.replaceWith(freshIframe);
+    return freshIframe;
+  }
+
+  async function performReset() {
     const oldIframe = document.getElementById('mainVideoFrame');
     if (!oldIframe) return null;
 
+    await requestHangup(oldIframe);
+
     try {
-      await requestHangup(oldIframe);
-
-      // Clone the iframe element to preserve its permissions and presentation
-      // attributes while guaranteeing a fresh Window/browsing context.
-      const freshIframe = oldIframe.cloneNode(false);
-      freshIframe.removeAttribute('src');
-      oldIframe.onload = null;
-      oldIframe.onerror = null;
-      oldIframe.replaceWith(freshIframe);
-
+      // cloneNode(false) preserves the approved permissions, title, classes,
+      // and layout attributes while creating a new Window/browsing context.
+      const freshIframe = createFreshIframe(oldIframe);
       window.dispatchEvent(new CustomEvent('remotevm:iframe-reset', {
         detail: { iframe: freshIframe }
       }));
-
       return freshIframe;
     } catch (error) {
-      console.error('RemoteVM Class: iframe reset failed.', error);
+      console.error('RemoteVM Class: iframe replacement failed.', error);
 
-      // Last-resort navigation still unloads the previous cross-origin page.
+      // Last resort: force the old browsing context to unload. The caller
+      // still restores the entry UI and may retry without reloading the page.
       try {
         oldIframe.onload = null;
         oldIframe.onerror = null;
@@ -70,6 +95,14 @@
       }
       return document.getElementById('mainVideoFrame');
     }
+  }
+
+  function reset() {
+    if (resetPromise) return resetPromise;
+    resetPromise = performReset().finally(() => {
+      resetPromise = null;
+    });
+    return resetPromise;
   }
 
   window.RemoteVMClassIframeLifecycle = Object.freeze({
