@@ -1,0 +1,53 @@
+/* Classroom chrome lives outside the VDO.Ninja iframe. */
+#classroomHeader .rv3-classroom-details {
+  display: flex; align-items: center; gap: .5rem;
+}
+#classroomHeader #videoLabel,
+#classroomHeader #fullscreenBtn {
+  position: static; inset: auto; box-shadow: none;
+}
+#classroomHeader #videoLabel {
+  max-width: 18rem; border-radius: 10px;
+}
+#videoLabelText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#classroomHeader #fullscreenBtn {
+  flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px;
+}
+#classroomHeader .rv3-details-toggle { display: none; }
+#classroomHeader #rv3ConnectionStatus {
+  position: absolute; top: calc(100% + 6px); inset-inline-start: 12px;
+  inset-inline-end: auto; z-index: 20; pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  max-width: calc(100vw - 24px); padding: .45rem .8rem;
+  border-radius: 10px; background: #172c38; color: #fff;
+  font-size: .85rem; box-shadow: 0 4px 14px #0003;
+}
+#classroomHeader #rv3ConnectionStatus.rv3-status-visible {
+  opacity: 1; visibility: visible; transform: none;
+}
+#rv3ConnectionStatus[data-state="disconnected"] { background: #843c48 !important; }
+#rv3ConnectionStatus[data-state="connected"] { background: #176353 !important; }
+@media (max-width: 760px) {
+  #classroomHeader { flex-wrap: nowrap; gap: .35rem; }
+  #classroomHeader .class-info { flex-wrap: nowrap; min-width: 0; gap: .35rem; }
+  #classroomHeader .class-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #classroomHeader .top-controls { flex-shrink: 0; gap: .35rem; }
+  #classroomHeader .rv3-details-toggle {
+    display: inline-grid; place-items: center; flex: 0 0 42px;
+    width: 42px; height: 42px; border-radius: 12px;
+    border: 1px solid var(--rv3-line, #40574e);
+    background: var(--card-bg, #172c38); color: var(--text-primary, white);
+  }
+  #classroomHeader .rv3-classroom-details { display: none; }
+  #classroomHeader.rv3-details-open .rv3-classroom-details {
+    display: flex; position: absolute; top: calc(100% + 4px);
+    inset-inline-start: 8px; flex-direction: column; align-items: stretch;
+    padding: .65rem; border-radius: 14px; z-index: 25;
+    background: var(--card-bg, #172c38); box-shadow: 0 6px 20px #0004;
+  }
+  #classroomHeader #videoLabel { max-width: min(18rem, 80vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #classroomHeader #rv3ConnectionStatus { transition: none; }
+}
