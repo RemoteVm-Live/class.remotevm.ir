@@ -152,3 +152,35 @@ test('manual theme choice remains menu-accessible and the VDO.Ninja bridge recei
   assert.match(redesignCss, /html\[data-theme=\"dark\"\]/);
   assert.match(redesignCss, /html\[data-theme=\"dark\"\] \.history-disclosure/);
 });
+
+
+test('V3.2 entry banners change for create/join flows and reset to the default state', () => {
+  assert.match(html, /id="entryStoryEyebrow"/);
+  assert.match(html, /id="entryStoryTitle"/);
+  assert.match(html, /id="entryStoryDescription"/);
+  assert.match(html, /function updateEntryStory\(mode = 'default'\)/);
+  assert.match(html, /updateEntryStory\(role\)/);
+  assert.match(html, /updateEntryStory\('default'\)/);
+  assert.match(html, /02 \/ CREATE CLASS/);
+  assert.match(html, /03 \/ JOIN CLASS/);
+  assert.match(redesignCss, /\.entry-story\[data-mode="teacher"\]/);
+  assert.match(redesignCss, /\.entry-story\[data-mode="student"\]/);
+});
+
+test('V3.2 role actions have distinct, accessible, responsive interaction states in both themes', () => {
+  assert.match(redesignCss, /\.role-btn:hover/);
+  assert.match(redesignCss, /\.role-btn:active/);
+  assert.match(redesignCss, /\.role-btn:focus-visible/);
+  assert.match(redesignCss, /\.role-btn \.role-card-action/);
+  assert.match(redesignCss, /html\[data-theme="dark"\] \.role-btn/);
+  assert.match(redesignCss, /@media\(max-width:480px\)[\s\S]*?\.role-btn/);
+  assert.match(redesignCss, /prefers-reduced-motion:\s*reduce/);
+});
+
+test('V3.2 leave flow resets iframe, preserves class history, and restores entry without a page reload', () => {
+  assert.match(html, /await lifecycle\.reset\(\)/);
+  assert.match(html, /populateClassHistory\(\);[\s\S]*?updateEntryStory\('default'\)/);
+  assert.match(html, /localStorage\.removeItem\(['"]roomInfo['"]\)/);
+  assert.match(html, /localStorage\.removeItem\(['"]userInfo['"]\)/);
+  assert.doesNotMatch(html, /location\.reload\(/);
+});
