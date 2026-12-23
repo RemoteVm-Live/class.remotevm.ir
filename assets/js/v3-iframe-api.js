@@ -10,6 +10,8 @@
   let iframe = null;
   let activeOrigin = null;
   let connectedPeers = Object.create(null);
+  let navigationGeneration = 0;
+  let cancelActiveNavigation = null;
 
   const status = document.createElement('div');
   status.className = 'rv3-connection-status';
@@ -137,6 +139,11 @@ a { color: var(--rv3-embed-accent); }
     if (!nextIframe || nextIframe === iframe) return iframe;
 
     if (iframe) iframe.removeEventListener('load', requestInitialState);
+    if (cancelActiveNavigation) {
+      cancelActiveNavigation(new Error('The classroom iframe was replaced during navigation.'));
+      cancelActiveNavigation = null;
+    }
+    navigationGeneration += 1;
     iframe = nextIframe;
     activeOrigin = null;
     connectedPeers = Object.create(null);
@@ -181,13 +188,20 @@ a { color: var(--rv3-embed-accent); }
       return Promise.reject(new Error('The classroom destination does not match the configured backend origin.'));
     }
 
+    if (cancelActiveNavigation) {
+      cancelActiveNavigation(new Error('A newer classroom navigation superseded this attempt.'));
+      cancelActiveNavigation = null;
+    }
+
     const targetFrame = iframe;
+    const generation = ++navigationGeneration;
     return new Promise((resolve, reject) => {
       let settled = false;
       const cleanup = () => {
         targetFrame.removeEventListener('load', onLoad);
         targetFrame.removeEventListener('error', onError);
         window.clearTimeout(timeoutId);
+        if (cancelActiveNavigation === cancel) cancelActiveNavigation = null;
       };
       const finish = (error) => {
         if (settled) return;
@@ -196,13 +210,21 @@ a { color: var(--rv3-embed-accent); }
         if (error) reject(error);
         else resolve(targetFrame);
       };
-      const onLoad = () => finish();
+      const cancel = (error) => finish(error || new Error('Classroom navigation was cancelled.'));
+      const onLoad = () => {
+        if (generation !== navigationGeneration || targetFrame !== iframe) {
+          finish(new Error('A stale classroom navigation completed.'));
+          return;
+        }
+        finish();
+      };
       const onError = () => finish(new Error('The classroom iframe failed to load.'));
       const timeoutId = window.setTimeout(
         () => finish(new Error('Timed out waiting for the classroom iframe to load.')),
         timeoutMs
       );
 
+      cancelActiveNavigation = cancel;
       activeOrigin = null;
       targetFrame.addEventListener('load', onLoad, { once: true });
       targetFrame.addEventListener('error', onError, { once: true });
