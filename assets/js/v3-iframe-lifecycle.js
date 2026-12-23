@@ -60,12 +60,14 @@
       freshIframe.setAttribute(attribute.name, attribute.value);
     }
 
+    const parent = oldIframe.parentNode;
+    if (!parent) throw new Error('The previous classroom iframe has no parent container.');
+    const nextSibling = oldIframe.nextSibling;
+
     oldIframe.onload = null;
     oldIframe.onerror = null;
+    parent.insertBefore(freshIframe, nextSibling);
     oldIframe.remove();
-    const parent = oldIframe.parentNode;
-    if (parent) parent.appendChild(freshIframe);
-    else throw new Error('The previous classroom iframe has no parent container.');
 
     return freshIframe;
   }
@@ -78,7 +80,6 @@
     // Regardless of ACK/timeout, destroy the old browsing context before reuse.
     await requestHangup(oldIframe);
 
-    const parent = oldIframe.parentNode;
     try {
       const freshIframe = createFreshIframe(oldIframe);
       window.dispatchEvent(new CustomEvent('remotevm:iframe-reset', {
@@ -98,7 +99,6 @@
           console.error('RemoteVM Class: iframe fallback reset failed.', fallbackError);
         }
       }
-      if (!parent) return null;
       throw error;
     }
   }
