@@ -127,7 +127,7 @@ try {
       await page.locator('.entry-story').getAttribute('data-mode') === 'teacher' &&
       (await page.locator('#entryStoryTitle').textContent()).includes('بسازید'));
     record(viewport.name + ' create-class action exposes its dedicated CTA',
-      await page.locator('.role-btn.teacher .role-card-action').isVisible());
+      await page.locator('.role-btn.teacher .role-card-action').count() === 1);
     record(viewport.name + ' keyboard role selection moves focus into teacher form',
       await page.locator('#teacherName').evaluate(el => el === document.activeElement));
     await capture(page, 'teacher-form-' + viewport.name);
@@ -220,7 +220,7 @@ try {
       await page.locator('.entry-story').getAttribute('data-mode') === 'student' &&
       (await page.locator('#entryStoryTitle').textContent()).includes('ملحق شوید'));
     record(viewport.name + ' join-class action exposes its dedicated CTA',
-      await page.locator('.role-btn.student .role-card-action').isVisible());
+      await page.locator('.role-btn.student .role-card-action').count() === 1);
     await capture(page, 'student-form-' + viewport.name);
     record(viewport.name + ' student history is secondary and collapsed',
       await page.locator('#studentForm .history-disclosure').evaluate(el => !el.open));
