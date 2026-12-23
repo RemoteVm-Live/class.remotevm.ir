@@ -1,0 +1,31 @@
+name: V3.1 Iframe Theme Regression
+
+on:
+  push:
+    branches:
+      - V3.1
+    paths:
+      - 'index.html'
+      - 'assets/js/v3-iframe-api.js'
+      - 'tests/v3-design-system.test.mjs'
+      - 'tests/v3-iframe-theme.test.mjs'
+      - '.github/workflows/v3.1-iframe-theme-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iframe-theme-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout V3.1
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run V3 design and iframe theme regression tests
+        run: node --test tests/v3-design-system.test.mjs tests/v3-iframe-theme.test.mjs
