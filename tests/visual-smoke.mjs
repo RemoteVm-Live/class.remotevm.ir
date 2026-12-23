@@ -54,9 +54,30 @@ const viewports = [
 
 const waitForLayout = page => page.waitForTimeout(180);
 const capture = async (page, name) => {
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  const original = await page.evaluate(() => {
+    const toast = document.getElementById('toast');
+    const header = document.getElementById('mainHeader');
+    const root = document.documentElement;
+    const state = {
+      toastDisplay: toast?.style.display || '',
+      headerPosition: header?.style.position || '',
+      scrollBehavior: root.style.scrollBehavior || ''
+    };
+    if (toast) toast.style.display = 'none';
+    if (header) header.style.position = 'static';
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    return state;
+  });
   await page.waitForTimeout(100);
   await page.screenshot({ path: resolve(output, name + '.png'), fullPage: true });
+  await page.evaluate(state => {
+    const toast = document.getElementById('toast');
+    const header = document.getElementById('mainHeader');
+    if (toast) toast.style.display = state.toastDisplay;
+    if (header) header.style.position = state.headerPosition;
+    document.documentElement.style.scrollBehavior = state.scrollBehavior;
+  }, original);
 };
 
 try {
