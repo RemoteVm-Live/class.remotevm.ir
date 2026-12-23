@@ -38,78 +38,217 @@ await new Promise(resolveListen => server.listen(4173, '127.0.0.1', resolveListe
 
 const browser = await chromium.launch({ headless: true });
 const failures = [];
+let assertions = 0;
 const record = (label, ok, detail = '') => {
-  console.log(`${ok ? 'PASS' : 'FAIL'} ${label}${detail ? ' — ' + detail : ''}`);
+  assertions += 1;
+  console.log((ok ? 'PASS ' : 'FAIL ') + label + (detail ? ' — ' + detail : ''));
   if (!ok) failures.push(label);
 };
 const viewports = [
-  { name: 'mobile-320', width: 320, height: 740 },
-  { name: 'mobile-390', width: 390, height: 844 },
-  { name: 'tablet-768', width: 768, height: 1024 },
-  { name: 'tablet-1024', width: 1024, height: 900 },
-  { name: 'desktop-1440', width: 1440, height: 960 }
+  { name: 'mobile-320', width: 320, height: 740, mobile: true },
+  { name: 'mobile-390', width: 390, height: 844, mobile: true },
+  { name: 'tablet-768', width: 768, height: 1024, mobile: false },
+  { name: 'tablet-1024', width: 1024, height: 900, mobile: false },
+  { name: 'desktop-1440', width: 1440, height: 960, mobile: false }
 ];
+
+const waitForLayout = page => page.waitForTimeout(180);
+const capture = (page, name) => page.screenshot({ path: resolve(output, name + '.png'), fullPage: true });
 
 try {
   for (const viewport of viewports) {
     const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
-    page.on('pageerror', error => failures.push(`${viewport.name}: ${error.message}`));
+    page.on('pageerror', error => failures.push(viewport.name + ': ' + error.message));
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(450);
-    await page.screenshot({ path: resolve(output, `entry-${viewport.name}.png`), fullPage: true });
-    const width = await page.evaluate(() => ({
+    await waitForLayout(page);
+
+    await capture(page, 'entry-role-selection-' + viewport.name);
+    const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       content: document.documentElement.scrollWidth
     }));
-    record(`${viewport.name} entry has no horizontal overflow`, width.content <= width.viewport, JSON.stringify(width));
+    record(viewport.name + ' entry has no horizontal overflow', dimensions.content <= dimensions.viewport, JSON.stringify(dimensions));
 
-    if (viewport.name === 'desktop-1440' || viewport.name === 'mobile-390') {
-      await page.locator('.role-btn.teacher').click();
-      await page.waitForTimeout(600);
-      record(`${viewport.name} teacher form opens`, await page.locator('#teacherForm').isVisible());
-      const teacherBounds = await page.evaluate(() => {
-        const form = document.getElementById('teacherForm').getBoundingClientRect();
-        const shell = document.querySelector('.entry-shell').getBoundingClientRect();
-        return { formBottom: form.bottom, shellBottom: shell.bottom, pageHeight: document.documentElement.scrollHeight };
-      });
-      record(`${viewport.name} teacher form is not clipped`, teacherBounds.formBottom <= teacherBounds.shellBottom + 1 && teacherBounds.shellBottom <= teacherBounds.pageHeight + 1, JSON.stringify(teacherBounds));
-      await page.screenshot({ path: resolve(output, `teacher-form-${viewport.name}.png`), fullPage: true });
-      await page.locator('#teacherForm .btn-secondary').click();
-      await page.locator('.role-btn.student').click();
-      await page.waitForTimeout(600);
-      record(`${viewport.name} student form opens`, await page.locator('#studentForm').isVisible());
-      const studentBounds = await page.evaluate(() => {
-        const form = document.getElementById('studentForm').getBoundingClientRect();
-        const shell = document.querySelector('.entry-shell').getBoundingClientRect();
-        return { formBottom: form.bottom, shellBottom: shell.bottom, pageHeight: document.documentElement.scrollHeight };
-      });
-      record(`${viewport.name} student form is not clipped`, studentBounds.formBottom <= studentBounds.shellBottom + 1 && studentBounds.shellBottom <= studentBounds.pageHeight + 1, JSON.stringify(studentBounds));
-      await page.screenshot({ path: resolve(output, `student-form-${viewport.name}.png`), fullPage: true });
+    const roleSemantics = await page.locator('.role-btn').evaluateAll(buttons =>
+      buttons.length === 2 && buttons.every(button =>
+        button.tagName === 'BUTTON' && button.type === 'button' &&
+        button.getAttribute('aria-label') && button.getAttribute('aria-describedby')
+      )
+    );
+    record(viewport.name + ' role choices are native accessible buttons', roleSemantics);
 
-      await page.evaluate(() => {
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('mainHeader').style.display = 'none';
-        document.getElementById('classroomHeader').style.display = 'flex';
-        document.getElementById('classroomContainer').classList.add('active');
-      });
-      await page.screenshot({ path: resolve(output, `classroom-shell-${viewport.name}.png`), fullPage: true });
-      await page.close();
-    } else {
-      await page.close();
+    const roleTargets = await page.locator('.role-btn').evaluateAll(buttons =>
+      buttons.every(button => {
+        const rect = button.getBoundingClientRect();
+        return rect.width >= 44 && rect.height >= 44;
+      })
+    );
+    record(viewport.name + ' role choices meet touch target minimum', roleTargets);
+
+    // Keyboard activation: the teacher path must work with Enter, not only pointer clicks.
+    await page.locator('.role-btn.teacher').focus();
+    record(viewport.name + ' role action has visible keyboard focus',
+      await page.locator('.role-btn.teacher').evaluate(el => el.matches(':focus-visible')));
+    await page.keyboard.press('Enter');
+    await waitForLayout(page);
+    record(viewport.name + ' keyboard Enter opens teacher form', await page.locator('#teacherForm').evaluate(el => el.classList.contains('active')));
+    await capture(page, 'teacher-form-' + viewport.name);
+
+    const teacherLayout = await page.evaluate(() => {
+      const form = document.getElementById('teacherForm').getBoundingClientRect();
+      const shell = document.querySelector('.entry-shell').getBoundingClientRect();
+      const inputs = [...document.querySelectorAll('#teacherForm .form-input')];
+      return {
+        formBottom: form.bottom,
+        shellBottom: shell.bottom,
+        pageHeight: document.documentElement.scrollHeight,
+        minInputFont: Math.min(...inputs.map(input => parseFloat(getComputedStyle(input).fontSize)))
+      };
+    });
+    record(viewport.name + ' teacher form is not clipped',
+      teacherLayout.formBottom <= teacherLayout.shellBottom + 1 && teacherLayout.shellBottom <= teacherLayout.pageHeight + 1,
+      JSON.stringify(teacherLayout));
+    if (viewport.mobile) record(viewport.name + ' form inputs remain at least 16px', teacherLayout.minInputFont >= 16, String(teacherLayout.minInputFont));
+
+    record(viewport.name + ' teacher history is secondary and collapsed',
+      await page.locator('#teacherForm .history-disclosure').evaluate(el => !el.open));
+    record(viewport.name + ' teacher password visibility control exists',
+      await page.locator('#teacherForm .password-visibility-toggle').count() === 1);
+
+    // Trigger and inspect field-level validation before entering valid values.
+    await page.locator('#teacherForm .btn-primary').click();
+    await waitForLayout(page);
+    const teacherErrors = await page.evaluate(() => ({
+      name: document.getElementById('teacherNameError').classList.contains('show'),
+      className: document.getElementById('classNameError').classList.contains('show'),
+      password: document.getElementById('roomPasswordError').classList.contains('show'),
+      focused: document.activeElement?.id,
+      invalid: document.getElementById('teacherName').getAttribute('aria-invalid')
+    }));
+    record(viewport.name + ' teacher validation identifies missing fields',
+      teacherErrors.name && teacherErrors.className && teacherErrors.password && teacherErrors.focused === 'teacherName' && teacherErrors.invalid === 'true',
+      JSON.stringify(teacherErrors));
+    await capture(page, 'teacher-validation-' + viewport.name);
+
+    await page.locator('#teacherName').fill('دکتر احمدی');
+    await page.locator('#className').fill('Math1404');
+    await page.locator('#roomPassword').fill('Class1234');
+    await page.locator('#teacherForm .history-disclosure summary').click();
+    record(viewport.name + ' teacher history disclosure opens',
+      await page.locator('#teacherClassHistory').isVisible());
+    await page.locator('#teacherForm .history-disclosure summary').click();
+
+    await page.locator('#teacherForm .password-visibility-toggle').click();
+    record(viewport.name + ' teacher password visibility toggles accessibly',
+      await page.locator('#roomPassword').evaluate(el => el.type === 'text') &&
+      await page.locator('#teacherForm .password-visibility-toggle').getAttribute('aria-pressed') === 'true');
+    await page.locator('#teacherForm .password-visibility-toggle').click();
+
+    await page.locator('#teacherForm .btn-primary').click();
+    await waitForLayout(page);
+    const success = await page.evaluate(() => {
+      const link = document.getElementById('directLinkDisplay');
+      return {
+        visible: getComputedStyle(document.getElementById('successMessage')).display !== 'none',
+        roomId: document.getElementById('roomIdDisplay').textContent,
+        password: document.getElementById('roomPassDisplay').textContent,
+        linkText: link.textContent,
+        linkHref: link.href,
+        linkCopy: !!document.querySelector('[onclick*="directLinkDisplay"]')
+      };
+    });
+    record(viewport.name + ' class creation exposes ID, password and direct link',
+      success.visible && !!success.roomId && success.password === 'Class1234' &&
+      success.linkText === success.linkHref && success.linkHref.includes('/?room=') &&
+      success.linkHref.includes('&p=Class1234&sl&broadcast') && success.linkCopy,
+      JSON.stringify(success));
+    await capture(page, 'teacher-class-created-' + viewport.name);
+
+    // Return to role selection and test student validation and history.
+    await page.locator('#teacherForm .btn-secondary').click();
+    await waitForLayout(page);
+    await page.locator('.role-btn.student').focus();
+    await page.keyboard.press('Enter');
+    await waitForLayout(page);
+    record(viewport.name + ' keyboard Enter opens student form',
+      await page.locator('#studentForm').evaluate(el => el.classList.contains('active')));
+    await capture(page, 'student-form-' + viewport.name);
+    record(viewport.name + ' student history is secondary and collapsed',
+      await page.locator('#studentForm .history-disclosure').evaluate(el => !el.open));
+
+    await page.locator('#studentForm .btn-primary').click();
+    await waitForLayout(page);
+    const studentErrors = await page.evaluate(() => ({
+      name: document.getElementById('studentNameError').classList.contains('show'),
+      room: document.getElementById('studentRoomIdError').classList.contains('show'),
+      password: document.getElementById('studentRoomPasswordError').classList.contains('show'),
+      focused: document.activeElement?.id
+    }));
+    record(viewport.name + ' student validation identifies each missing field',
+      studentErrors.name && studentErrors.room && studentErrors.password && studentErrors.focused === 'studentName',
+      JSON.stringify(studentErrors));
+    await capture(page, 'student-validation-' + viewport.name);
+
+    await page.locator('#studentName').fill('علی حسینی');
+    await page.locator('#studentRoomId').fill('class123456');
+    await page.locator('#studentRoomPassword').fill('Class1234');
+    await page.locator('#studentForm .password-visibility-toggle').click();
+    record(viewport.name + ' student password visibility toggles',
+      await page.locator('#studentRoomPassword').evaluate(el => el.type === 'text'));
+    await page.locator('#studentForm .password-visibility-toggle').click();
+
+    // Theme preference is tested through the actual menu control.
+    await page.evaluate(() => toggleHamburgerMenu());
+    await page.locator('#themeToggleBtn').click();
+    const dark = await page.evaluate(() => ({
+      theme: document.documentElement.dataset.theme,
+      stored: localStorage.getItem('rv3-theme'),
+      pressed: document.getElementById('themeToggleBtn').getAttribute('aria-pressed')
+    }));
+    record(viewport.name + ' menu theme control switches and persists dark theme',
+      dark.theme === 'dark' && dark.stored === 'dark' && dark.pressed === 'true', JSON.stringify(dark));
+    await capture(page, 'entry-dark-theme-' + viewport.name);
+
+    // Render classroom shell without starting a live camera/microphone session.
+    await page.evaluate(() => {
+      document.getElementById('hamburgerMenu').classList.remove('active');
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainHeader').style.display = 'none';
+      document.getElementById('classroomHeader').style.display = 'flex';
+      document.getElementById('classroomContainer').classList.add('active');
+      document.getElementById('whiteboardBtn').classList.add('show');
+    });
+    await waitForLayout(page);
+    if (viewport.mobile) {
+      const iconOnly = await page.locator('.classroom-header .top-controls > button').evaluateAll(buttons =>
+        buttons.every(button => getComputedStyle(button).fontSize === '0px' && button.getAttribute('aria-label'))
+      );
+      record(viewport.name + ' classroom header controls are icon-only and labelled', iconOnly);
+      const targets = await page.locator('.classroom-header .top-controls > button').evaluateAll(buttons =>
+        buttons.every(button => {
+          const rect = button.getBoundingClientRect();
+          return rect.width >= 40 && rect.height >= 40;
+        })
+      );
+      record(viewport.name + ' classroom header controls remain touch-sized', targets);
     }
+    await capture(page, 'classroom-header-' + viewport.name);
+    const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    record(viewport.name + ' final state has no horizontal overflow', finalWidth);
+    await page.close();
   }
 
   for (const route of ['help.html', '404.html']) {
     for (const viewport of [viewports[1], viewports[4]]) {
       const page = await browser.newPage({ viewport });
-      await page.goto(`http://127.0.0.1:4173/${route}`, { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(450);
-      await page.screenshot({ path: resolve(output, `${route.replace('.html','')}-${viewport.name}.png`), fullPage: true });
+      await page.goto('http://127.0.0.1:4173/' + route, { waitUntil: 'domcontentloaded' });
+      await waitForLayout(page);
+      await capture(page, route.replace('.html', '') + '-' + viewport.name);
       const width = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth
       }));
-      record(`${route} at ${viewport.name} has no horizontal overflow`, width.content <= width.viewport, JSON.stringify(width));
+      record(route + ' at ' + viewport.name + ' has no horizontal overflow', width.content <= width.viewport, JSON.stringify(width));
       await page.close();
     }
   }
@@ -118,5 +257,5 @@ try {
   await new Promise(resolveClose => server.close(resolveClose));
 }
 
-console.log(`Visual QA failures: ${failures.length}`);
+console.log('Visual QA assertions: ' + assertions + '; failures: ' + failures.length);
 if (failures.length) process.exitCode = 1;
