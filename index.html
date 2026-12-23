@@ -1804,6 +1804,7 @@ header.main-header{justify-content:space-between}
            Classroom Creation & Joining
            ======================================== */
         function createClassroom() {
+            if (leaveClassInProgress) return;
             const teacherName = document.getElementById('teacherName').value.trim();
             const className = document.getElementById('className').value.trim();
             const roomId = document.getElementById('roomId').value.trim();
@@ -1940,6 +1941,7 @@ header.main-header{justify-content:space-between}
         }
 
         function enterClassAsTeacher() {
+            if (leaveClassInProgress) return;
             const attemptId = ++entryAttemptId;
             showLoading(true);
             
@@ -1990,6 +1992,7 @@ header.main-header{justify-content:space-between}
         }
 
         function joinClassroom() {
+            if (leaveClassInProgress) return;
             const studentNameInput = document.getElementById('studentName');
             const studentRoomIdInput = document.getElementById('studentRoomId');
             const studentPasswordInput = document.getElementById('studentRoomPassword');
@@ -2394,8 +2397,8 @@ header.main-header{justify-content:space-between}
             }
         }
     </script>
-    <script src="/assets/js/v3-iframe-api.js" defer></script>
     <script src="/assets/js/v3-iframe-lifecycle.js" defer></script>
+    <script src="/assets/js/v3-iframe-api.js" defer></script>
     <script src="/assets/js/v3-accessibility.js" defer></script>
 </body>
 </html>
