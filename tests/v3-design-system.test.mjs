@@ -73,28 +73,28 @@ test('full V3 redesign replaces the legacy dark template with a grounded learnin
 
 test('V3 theme defaults to the operating-system preference and supports explicit overrides', () => {
   assert.match(html, /let preference = 'system'/);
-  assert.match(html, /prefers-color-scheme:\\s*dark/);
-  assert.match(html, /root\\.dataset\\.themePreference = preference/);
-  assert.match(html, /root\\.dataset\\.theme = preference === 'system'/);
-  assert.match(html, /function resolveThemePreference\\(preference\\)/);
-  assert.match(html, /function applyThemePreference\\(preference, persist\\)/);
-  assert.match(html, /localStorage\\.setItem\\(['\"]rv3-theme['\"], validPreference\\)/);
-  assert.match(html, /themeMediaQuery\\.addEventListener\\('change'/);
-  assert.match(html, /current === 'system' \\? 'light'/);
+  assert.match(html, /prefers-color-scheme:\s*dark/);
+  assert.match(html, /root\.dataset\.themePreference = preference/);
+  assert.match(html, /root\.dataset\.theme = preference === 'system'/);
+  assert.match(html, /function resolveThemePreference\(preference\)/);
+  assert.match(html, /function applyThemePreference\(preference, persist\)/);
+  assert.match(html, /localStorage\.setItem\(['\"]rv3-theme['\"], validPreference\)/);
+  assert.match(html, /themeMediaQuery\.addEventListener\('change'/);
+  assert.match(html, /current === 'system' \? 'light'/);
   assert.match(html, /id=\"themeToggleBtn\"/);
   assert.match(html, /تم: سیستم/);
-  assert.match(redesignCss, /html\\[data-theme=\"dark\"\\][\\s\\S]*?--rv3-header-bg/);
-  assert.match(redesignCss, /color-scheme:\\s*dark/);
+  assert.match(redesignCss, /html\[data-theme=\"dark\"\][\s\S]*?--rv3-header-bg/);
+  assert.match(redesignCss, /color-scheme:\s*dark/);
 });
 
 test('classroom header uses a single compact row and theme-aware controls', () => {
-  assert.match(redesignCss, /header\\.classroom-header\\s*\\{[\\s\\S]*?flex-wrap:nowrap/);
-  assert.match(redesignCss, /\\.classroom-header \\.top-controls\\s*\\{[\\s\\S]*?flex-direction:row/);
-  assert.match(redesignCss, /@media\\(max-width:760px\\)[\\s\\S]*?height:58px/);
+  assert.match(redesignCss, /header\.classroom-header\s*\{[\s\S]*?flex-wrap:nowrap/);
+  assert.match(redesignCss, /\.classroom-header \.top-controls\s*\{[\s\S]*?flex-direction:row/);
+  assert.match(redesignCss, /@media\(max-width:760px\)[\s\S]*?height:58px/);
   assert.match(redesignCss, /flex:0 0 40px/);
   assert.match(redesignCss, /--rv3-control-bg/);
   assert.match(redesignCss, /--rv3-menu-bg/);
-  assert.match(redesignCss, /\\.classroom-container \\.fullscreen-btn/);
+  assert.match(redesignCss, /\.classroom-container \.fullscreen-btn/);
 });
 test('mobile classroom header keeps controls icon-only and touch-sized', () => {
   assert.match(redesignCss, /@media\(max-width:760px\)[\s\S]*?font-size:0/);
@@ -146,9 +146,9 @@ test('teacher success state exposes a copyable direct link alongside room creden
 
 test('manual theme choice remains menu-accessible and the VDO.Ninja bridge receives resolved theme changes', () => {
   assert.match(html, /id=\"themeToggleBtn\"/);
-  assert.match(html, /function toggleTheme\\(\\)/);
-  assert.match(html, /localStorage\\.setItem\\(['\"]rv3-theme['\"]/);
-  assert.match(html, /detail:\\s*\\{ theme: nextTheme, preference: validPreference \\}/);
-  assert.match(redesignCss, /html\\[data-theme=\"dark\"\\]/);
-  assert.match(redesignCss, /html\\[data-theme=\"dark\"\\] \\.history-disclosure/);
+  assert.match(html, /function toggleTheme\(\)/);
+  assert.match(html, /localStorage\.setItem\(['\"]rv3-theme['\"]/);
+  assert.match(html, /detail:\s*\{ theme: nextTheme, preference: validPreference \}/);
+  assert.match(redesignCss, /html\[data-theme=\"dark\"\]/);
+  assert.match(redesignCss, /html\[data-theme=\"dark\"\] \.history-disclosure/);
 });
