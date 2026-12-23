@@ -1245,7 +1245,7 @@ header.main-header{justify-content:space-between}
                 <span id="classNameDisplay">کلاس آنلاین</span>
             </div>
             <div class="user-role" id="userRoleDisplay">
-                <i class="fas fa-user"></i>
+                <i class="fas fa-user" id="userRoleIcon" aria-hidden="true"></i>
                 <span id="userNameDisplay">کاربر</span>
             </div>
             <div class="class-timer">
@@ -1940,6 +1940,21 @@ header.main-header{justify-content:space-between}
             document.getElementById('loginScreen').style.display = 'flex';
         }
 
+        function setClassroomUserRole(role, name) {
+            const roleEl = document.getElementById('userRoleDisplay');
+            const iconEl = document.getElementById('userRoleIcon');
+            const nameEl = document.getElementById('userNameDisplay');
+
+            if (!roleEl || !iconEl || !nameEl) {
+                throw new Error('Classroom header elements are missing.');
+            }
+
+            const isTeacher = role === 'teacher';
+            roleEl.className = `user-role ${role}`;
+            iconEl.className = `fas ${isTeacher ? 'fa-chalkboard-teacher' : 'fa-user-graduate'}`;
+            nameEl.textContent = `${name} (${isTeacher ? 'استاد' : 'دانش‌آموز'})`;
+        }
+
         function enterClassAsTeacher() {
             if (leaveClassInProgress) return;
             const attemptId = ++entryAttemptId;
@@ -1953,11 +1968,7 @@ header.main-header{justify-content:space-between}
                     document.getElementById('classroomHeader').style.display = 'flex';
                     
                     document.getElementById('classNameDisplay').textContent = roomInfo.className;
-                    document.getElementById('userNameDisplay').textContent = userInfo.name;
-                    document.getElementById('userRoleDisplay').className = 'user-role teacher';
-                    document.getElementById('userRoleDisplay').innerHTML = `
-                        <i class="fas fa-chalkboard-teacher"></i> ${userInfo.name} (استاد)
-                    `;
+                    setClassroomUserRole('teacher', userInfo.name);
                     
                     document.getElementById('videoLabelText').textContent = `استاد: ${userInfo.name}`;
                     document.getElementById('videoLabel').style.background = 'var(--teacher-color)';
@@ -2044,11 +2055,7 @@ header.main-header{justify-content:space-between}
                     document.getElementById('classroomHeader').style.display = 'flex';
                     
                     document.getElementById('classNameDisplay').textContent = `کلاس ${roomInfo.roomId}`;
-                    document.getElementById('userNameDisplay').textContent = userInfo.name;
-                    document.getElementById('userRoleDisplay').className = 'user-role student';
-                    document.getElementById('userRoleDisplay').innerHTML = `
-                        <i class="fas fa-user-graduate"></i> ${userInfo.name} (دانش‌آموز)
-                    `;
+                    setClassroomUserRole('student', userInfo.name);
                     
                     document.getElementById('videoLabelText').textContent = `دانش‌آموز: ${userInfo.name}`;
                     document.getElementById('videoLabel').style.background = 'var(--student-color)';
