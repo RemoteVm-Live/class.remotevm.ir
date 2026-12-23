@@ -48,6 +48,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
     ]);
     const iframe = {
       parentNode: container,
+      nextSibling: null,
       isConnected: true,
       attributes: [...attributes].map(([name, value]) => ({ name, value })),
       contentWindow: {
