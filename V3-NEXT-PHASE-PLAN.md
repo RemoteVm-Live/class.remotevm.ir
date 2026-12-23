@@ -191,11 +191,11 @@ Run automated tests for lifecycle and protected contracts, then perform manual b
 
 All work in this continuation remains on branch `V3.1`, created from `V3`. Do not merge to `V3`, `redesign-gpt`, or `main`; do not change the production Pages source or deploy to `class.remotevm.ir` without separate authorization.
 
-## 7.7 — Entry experience refinement (planned next phase)
+## 7.7 — Entry experience refinement
 
-**Status: planned; not part of the current implementation.**
+**Status: implemented on `V3.1`; automated regression and multi-viewport browser coverage added.**
 
-The current entry page has a strong identity panel, but the role-selection area and the first teacher/student forms still need a dedicated UX pass. This phase will review and improve those surfaces without changing the classroom runtime or protected VDO.Ninja contracts.
+The entry page, role actions, teacher/student forms, validation feedback, history shortcuts, and class-created success state have received a dedicated UX pass. The classroom runtime and protected VDO.Ninja contracts remain unchanged.
 
 ### Scope
 
@@ -228,9 +228,27 @@ The current entry page has a strong identity panel, but the role-selection area 
 - Capture real browser screenshots of initial entry, role selection, teacher form, student form, validation errors, and class-created confirmation at mobile, tablet, and desktop widths.
 - Perform keyboard-only and touch-target checks; no horizontal overflow at 320 CSS px.
 - Record a short evidence-based findings table before implementation.
-- Implement the approved visual/interaction changes in a separate commit on V3.
+- Implement the approved visual/interaction changes in separate commits on V3.1.
 - Extend regression tests for role selection, form visibility, field contracts, validation, history controls, and URL generation.
 - Do not merge, deploy, or modify main / redesign-gpt as part of this phase.
+
+### Implemented changes
+
+- Replaced the clickable `div[role=button]` role cards with native `button` elements, explicit accessible names/descriptions, clear teacher/student intent, keyboard activation, visible focus, and a direct focus handoff to the first form field.
+- Strengthened the role-selection hierarchy with a short decision heading and action-led cards; mobile cards use a compact single-column composition without nested-card clutter.
+- Rewrote form introductions and field helper text; teacher/student names and room fields retain their original IDs, input names, validation constraints, handlers, and storage shape.
+- Moved optional class history into collapsed `details` disclosures so it no longer competes with primary form fields. Empty histories now show an explicit empty-state option; populated history still loads the same stored class record.
+- Added accessible password reveal controls for teacher and student password fields without changing password values or validation modes.
+- Added inline required-field errors, `aria-invalid` state, focus to the first invalid field, and clearing of field errors as users correct input. Existing room ID, class name, and password rules remain intact.
+- Kept the class-created success panel's room ID, password, and direct join link together, with individual copy actions. The same direct link remains available in the classroom menu.
+- Refined success information layout and touch-sized copy controls; responsive form inputs remain at least 16px on mobile.
+- Verified mobile top navigation and classroom controls remain icon-only with accessible labels; classroom controls retain touch-sized hit areas.
+
+### Browser evidence
+
+- `tests/visual-smoke.mjs` now captures initial role selection, teacher form, teacher validation errors, class-created confirmation, student form, student validation errors, dark theme, classroom header, Help, and 404.
+- Browser checks run at 320, 390, 768, 1024, and 1440 CSS-pixel widths. They assert no horizontal overflow, native role-button semantics, keyboard activation/focus, form fit, field-level validation, history disclosure/empty states, password reveal, direct-link generation/copy affordance, theme persistence, and mobile icon-only header controls.
+- The browser suite does not create a live classroom or contact the production video backend. Invalid credentials against the real server, camera/microphone permissions, real host/student sessions, whiteboard collaboration, and live leave/re-entry remain runtime checks outside this local browser harness.
 
 
 ## 7.8 — Live VDO.Ninja iframe theme synchronization
@@ -260,3 +278,12 @@ The current entry page has a strong identity panel, but the role-selection area 
 - Existing design-system tests verify URL builder, backend, theme preference, and UI contracts.
 - Browser visual QA runs against the checked-out branch; its classroom view remains a local shell simulation with a blank iframe and does not prove live cross-origin rendering.
 - Actual CSS rendering inside the deployed `server.online-exam.ir` fork, camera/microphone sessions, and host/student collaboration require a live runtime check and are not claimed as verified by local browser tests.
+
+
+## 8. V3.1 execution summary
+
+- Branch: `V3.1`, based on `V3`; no changes to `V3`, `redesign-gpt`, or `main`.
+- Implemented phases: `7.0` through `7.8`. Phase `7.7` is now implemented and has expanded browser evidence; phase `7.8` provides live iframe theme synchronization through the existing IFRAME API bridge.
+- Protected URL builders, `SERVER_URL`, LocalStorage keys/data shapes, iframe permissions, whiteboard destination, class timer, menu and fullscreen behavior are preserved.
+- No merge, Production Pages change, or deployment was performed.
+- Remaining boundary: actual cross-origin VDO.Ninja rendering and real host/student camera, microphone, credentials, whiteboard, and immediate re-entry behavior still require a live class runtime check. Local Playwright screenshots use a classroom shell simulation and do not establish those runtime claims.
