@@ -1906,23 +1906,42 @@ header.main-header{justify-content:space-between}
             await bridge.navigate(url);
         }
 
-        function restoreEntryAfterJoinFailure() {
+        async function restoreEntryAfterJoinFailure() {
+            // A navigation timeout/load failure can leave a live VDO.Ninja
+            // browsing context behind. Tear it down before allowing another
+            // attempt, without reloading the parent document.
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            const lifecycle = window.RemoteVMClassIframeLifecycle;
+            if (lifecycle?.reset) {
+                try {
+                    await lifecycle.reset();
+                } catch (resetError) {
+                    console.error('Failed to reset iframe after classroom entry failure:', resetError);
+                    const iframe = document.getElementById('mainVideoFrame');
+                    if (iframe) {
+                        iframe.onload = null;
+                        iframe.onerror = null;
+                        iframe.src = 'about:blank';
+                    }
+                }
+            }
+
             const classroom = document.getElementById('classroomContainer');
             const classroomHeader = document.getElementById('classroomHeader');
             if (classroom) classroom.classList.remove('active');
             if (classroomHeader) classroomHeader.style.display = 'none';
             document.getElementById('mainHeader').style.display = 'flex';
             document.getElementById('loginScreen').style.display = 'flex';
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
         }
 
         function enterClassAsTeacher() {
             showLoading(true);
             
-            fetch(SERVER_URL, { method: 'HEAD', mode: 'no-cors' })
+            Promise.resolve()
                 .then(async () => {
                     document.getElementById('mainHeader').style.display = 'none';
                     document.getElementById('loginScreen').style.display = 'none';
@@ -1960,7 +1979,7 @@ header.main-header{justify-content:space-between}
                 })
                 .catch((error) => {
                     console.error('Classroom entry failed:', error);
-                    restoreEntryAfterJoinFailure();
+                    await restoreEntryAfterJoinFailure();
                     showLoading(false);
                     showToast('بارگذاری کلاس انجام نشد. اتصال را بررسی کنید و دوباره تلاش کنید.', 'error');
                 });
@@ -2009,7 +2028,7 @@ header.main-header{justify-content:space-between}
             
             showLoading(true);
             
-            fetch(SERVER_URL, { method: 'HEAD', mode: 'no-cors' })
+            Promise.resolve()
                 .then(async () => {
                     document.getElementById('mainHeader').style.display = 'none';
                     document.getElementById('loginScreen').style.display = 'none';
@@ -2042,7 +2061,7 @@ header.main-header{justify-content:space-between}
                 })
                 .catch((error) => {
                     console.error('Classroom entry failed:', error);
-                    restoreEntryAfterJoinFailure();
+                    await restoreEntryAfterJoinFailure();
                     showLoading(false);
                     showToast('بارگذاری کلاس انجام نشد. اتصال را بررسی کنید و دوباره تلاش کنید.', 'error');
                 });
