@@ -1362,6 +1362,7 @@ header.main-header{justify-content:space-between}
         let classStartTime = null;
         let timerInterval = null;
         let leaveClassInProgress = false;
+        let entryAttemptId = 0;
         let isFullscreen = false;
         let isSimplePassword = true;
         let isMinimalRoom = true;
@@ -1939,6 +1940,8 @@ header.main-header{justify-content:space-between}
         }
 
         function enterClassAsTeacher() {
+            const attemptId = ++entryAttemptId;
+            const attemptId = ++entryAttemptId;
             showLoading(true);
             
             Promise.resolve()
@@ -1963,6 +1966,7 @@ header.main-header{justify-content:space-between}
                         teacherUrl += '&minidirector';
                     }
                     await navigateClassroomIframe(teacherUrl);
+                    if (attemptId !== entryAttemptId) return;
                     
                     updateHamburgerMenu();
                     
@@ -1977,7 +1981,8 @@ header.main-header{justify-content:space-between}
                     showLoading(false);
                     showToast('به کلاس خوش آمدید!', 'success');
                 })
-                .catch((error) => {
+                .catch(async (error) => {
+                    if (attemptId !== entryAttemptId) return;
                     console.error('Classroom entry failed:', error);
                     await restoreEntryAfterJoinFailure();
                     showLoading(false);
@@ -2047,6 +2052,7 @@ header.main-header{justify-content:space-between}
                     
                     const studentUrl = `${SERVER_URL}/?room=${roomInfo.roomId}&p=${roomInfo.password}&sl&broadcast`;
                     await navigateClassroomIframe(studentUrl);
+                    if (attemptId !== entryAttemptId) return;
                     
                     updateHamburgerMenu();
                     
@@ -2059,7 +2065,8 @@ header.main-header{justify-content:space-between}
                     showLoading(false);
                     showToast('به کلاس خوش آمدید!', 'success');
                 })
-                .catch((error) => {
+                .catch(async (error) => {
+                    if (attemptId !== entryAttemptId) return;
                     console.error('Classroom entry failed:', error);
                     await restoreEntryAfterJoinFailure();
                     showLoading(false);
