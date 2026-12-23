@@ -2224,9 +2224,13 @@ header.main-header{justify-content:space-between}
             entryAttemptId += 1;
             showLoading(false);
             let resetError = null;
+            window.RemoteVMVdoBridge?.cancelNavigation?.();
 
             try {
-                if (isFullscreen) toggleFullscreen();
+                if (isFullscreen) {
+                    try { toggleFullscreen(); }
+                    catch (error) { console.warn('Unable to exit fullscreen:', error); }
+                }
 
                 const menu = document.getElementById('hamburgerMenu');
                 menu.classList.remove('active');
@@ -2261,16 +2265,24 @@ header.main-header{justify-content:space-between}
                 resetError = error;
                 console.error('Error while leaving classroom:', error);
 
-                // A failed hangup must not trap the user in the classroom UI.
-                // Force the previous browsing context to unload as a last resort.
+                // Replace the browsing context even if the managed reset failed.
                 const iframe = document.getElementById('mainVideoFrame');
-                if (iframe) {
+                if (iframe?.parentNode) {
                     try {
+                        const fresh = document.createElement('iframe');
+                        for (const attribute of Array.from(iframe.attributes)) {
+                            if (attribute.name !== 'src' && attribute.name !== 'srcdoc') {
+                                fresh.setAttribute(attribute.name, attribute.value);
+                            }
+                        }
                         iframe.onload = null;
                         iframe.onerror = null;
-                        iframe.src = 'about:blank';
+                        iframe.replaceWith(fresh);
+                        window.dispatchEvent(new CustomEvent('remotevm:iframe-reset', {
+                            detail: { iframe: fresh }
+                        }));
                     } catch (fallbackError) {
-                        console.error('Unable to unload the previous classroom iframe:', fallbackError);
+                        console.error('Unable to replace the previous classroom iframe:', fallbackError);
                     }
                 }
             } finally {
