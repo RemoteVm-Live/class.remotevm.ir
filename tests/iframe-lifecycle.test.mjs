@@ -91,7 +91,7 @@ test('leave requests a normal VDO.Ninja hangup using the exact backend origin', 
   assert.equal(oldFrame.calls[0].payload.close, true);
   assert.deepEqual(Object.keys(oldFrame.calls[0].payload), ['close']);
   assert.equal(oldFrame.calls[0].targetOrigin, 'https://server.online-exam.ir');
-  assert.deepEqual(delays, [250]);
+  assert.deepEqual(delays, [1200]);
 });
 
 test('reset replaces the iframe browsing context and preserves its permissions', async () => {
