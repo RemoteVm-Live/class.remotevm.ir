@@ -304,10 +304,11 @@ try {
     const dark = await page.evaluate(() => ({
       theme: document.documentElement.dataset.theme,
       stored: localStorage.getItem('rv3-theme'),
-      pressed: document.getElementById('themeToggleBtn').getAttribute('aria-pressed')
+      ariaLabel: document.getElementById('themeToggleBtn').getAttribute('aria-label'),
+      label: document.getElementById('themeToggleBtn').textContent
     }));
     record(viewport.name + ' menu theme control switches and persists dark theme',
-      dark.theme === 'dark' && dark.stored === 'dark' && dark.pressed === 'true', JSON.stringify(dark));
+      dark.theme === 'dark' && dark.stored === 'dark' && dark.ariaLabel.includes('تاریک') && dark.label.includes('تاریک'), JSON.stringify(dark));
     await page.locator('#toast').evaluate(el => el.classList.remove('show'));
     await capture(page, 'entry-dark-theme-' + viewport.name);
 
