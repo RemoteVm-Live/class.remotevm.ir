@@ -6,7 +6,8 @@
   'use strict';
 
   const SERVER_ORIGIN = new URL(SERVER_URL).origin;
-  const HANGUP_GRACE_MS = 250;
+  // Give the backend time to release the previous room session when it does not emit an acknowledgement.
+  const HANGUP_GRACE_MS = 1200;
   let resetPromise = null;
 
   function waitForDisconnectOrGracePeriod() {

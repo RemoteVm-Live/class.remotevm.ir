@@ -114,6 +114,7 @@ test('missing acknowledgement is bounded by the hangup grace timeout', async () 
   const pending = harness.lifecycle.requestHangup();
   await Promise.resolve();
   assert.equal(harness.timers.size, 1);
+  assert.equal([...harness.timers.values()][0].delay, 1200);
   harness.runTimers();
   assert.equal(await pending, true);
 });
