@@ -127,7 +127,7 @@ test('leaveClass awaits deterministic reset and never navigates to an empty ifra
   const leaveEnd = indexSource.indexOf('function showLoading(', leaveStart);
   assert.ok(leaveStart >= 0 && leaveEnd > leaveStart, 'leaveClass must remain a complete function');
   const leaveBody = indexSource.slice(leaveStart, leaveEnd);
-  assert.match(leaveBody, /await window\.RemoteVMClassIframeLifecycle\.reset\(\)/);
+  assert.match(leaveBody, /await lifecycle\.reset\(\)/);
   assert.doesNotMatch(leaveBody, /mainVideoFrame['"]\)\.src\s*=\s*['"]['"]/);
   assert.match(indexSource, /assets\/js\/v3-iframe-lifecycle\.js/);
 });
