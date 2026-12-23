@@ -6,6 +6,7 @@ on:
       - V3
       - V3.1
       - V3.2
+      - V3.3
     paths:
       - 'index.html'
       - 'help.html'
