@@ -25,7 +25,7 @@
 .entry-copy { margin-top:auto; margin-bottom:20px; }
 .entry-eyebrow { display:flex; align-items:center; gap:9px; color:var(--rv3-cyan); font-size:.78rem; font-weight:700; letter-spacing:.02em; }
 .entry-eyebrow span { width:7px; height:7px; border-radius:50%; background:var(--rv3-mint); box-shadow:0 0 0 5px rgba(121,242,192,.09); }
-.entry-copy h1 { max-width:12ch; margin:18px 0 14px; color:var(--rv3-text); font-size:clamp(1rem,1.8vw,1.65rem); line-height:1.45; font-weight:850; letter-spacing:-.045em; }
+.entry-copy h1 { max-width:12ch; margin:18px 0 14px; color:var(--rv3-text); font-size:clamp(2rem,3.6vw,3.3rem); line-height:1.45; font-weight:850; letter-spacing:-.045em; }
 .entry-copy h1 em { color:var(--rv3-cyan); font-style:normal; }
 .entry-description { max-width:34ch; color:var(--rv3-muted); font-size:.94rem; line-height:2.1; }
 .entry-signal { position:relative; width:210px; height:160px; margin:0 auto 22px; }

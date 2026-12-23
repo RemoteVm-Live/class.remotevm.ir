@@ -20,39 +20,72 @@
     </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
-    <!-- SEO Meta Tags -->
-    <title>RemoteVM Class - پلتفرم آموزش آنلاین حرفه‌ای</title>
-    <meta name="description" content="پلتفرم RemoteVM Class برای برگزاری کلاس‌های آنلاین با کیفیت بالا، مناسب برای اساتید و دانش‌آموزان.">
-    <meta name="keywords" content="کلاس آنلاین, آموزش مجازی, RemoteVM, تدریس آنلاین, وبینار آموزشی, پلتفرم یادگیری">
+    <!-- SEO: Persian landing page for RemoteVM virtual classroom -->
+    <title>کلاس مجازی RemoteVM | ایجاد و پیوستن به کلاس آنلاین</title>
+    <meta name="description" content="کلاس مجازی RemoteVM برای برگزاری کلاس آنلاین؛ مدرس کلاس ایجاد می‌کند و دانشجویان با شناسه و رمز به جلسه می‌پیوندند.">
     <meta name="author" content="RemoteVM">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://class.remotevm.ir/">
     
-    <!-- Open Graph / Social Media -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="RemoteVM Class - پلتفرم آموزش آنلاین حرفه‌ای">
-    <meta property="og:description" content="با RemoteVM Class کلاس‌های آنلاین خود را با کیفیت بالا برگزار کنید یا به کلاس‌های موجود بپیوندید.">
-    <meta property="og:url" content="https://class.remotevm.ir">
-    <meta property="og:site_name" content="RemoteVM Class">
+    <meta property="og:title" content="کلاس مجازی RemoteVM | کلاس آنلاین">
+    <meta property="og:description" content="در RemoteVM کلاس مجازی ایجاد کنید یا با شناسه و رمز به کلاس آنلاین بپیوندید.">
+    <meta property="og:url" content="https://class.remotevm.ir/">
+    <meta property="og:site_name" content="RemoteVM">
     <meta property="og:image" content="https://class.remotevm.ir/og-image.png">
+    <meta property="og:image:alt" content="RemoteVM؛ سامانه کلاس مجازی">
     <meta property="og:locale" content="fa_IR">
     
-    <!-- Schema Markup -->
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="کلاس مجازی RemoteVM">
+    <meta name="twitter:description" content="ایجاد کلاس آنلاین و پیوستن به جلسه با شناسه و رمز در RemoteVM.">
+    <meta name="twitter:image" content="https://class.remotevm.ir/og-image.png">
+    
+    <!-- Structured data: organization, website and web application -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "RemoteVM Class",
-      "description": "پلتفرم آموزش آنلاین برای برگزاری کلاس‌های مجازی با امکانات پیشرفته برای اساتید و دانش‌آموزان.",
-      "url": "https://class.remotevm.ir",
-      "applicationCategory": "Education",
-      "operatingSystem": "Web",
-      "inLanguage": "fa-IR",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "IRR",
-        "availability": "https://schema.org/InStock"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://remotevm.ir/#organization",
+          "name": "RemoteVM",
+          "url": "https://remotevm.ir/"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://class.remotevm.ir/#website",
+          "url": "https://class.remotevm.ir/",
+          "name": "کلاس مجازی RemoteVM",
+          "inLanguage": "fa-IR",
+          "publisher": {
+            "@id": "https://remotevm.ir/#organization"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://class.remotevm.ir/#webapplication",
+          "name": "کلاس مجازی RemoteVM",
+          "alternateName": "RemoteVM Class",
+          "url": "https://class.remotevm.ir/",
+          "description": "سامانه کلاس مجازی RemoteVM برای ایجاد کلاس آنلاین توسط مدرس و پیوستن دانشجویان به جلسه با شناسه و رمز.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "browserRequirements": "مرورگر مدرن با پشتیبانی از JavaScript",
+          "inLanguage": "fa-IR",
+          "publisher": {
+            "@id": "https://remotevm.ir/#organization"
+          },
+          "featureList": [
+            "ایجاد کلاس مجازی توسط مدرس",
+            "پیوستن به کلاس با شناسه و رمز",
+            "ارتباط تصویری و صوتی در کلاس آنلاین",
+            "اشتراک‌گذاری صفحه‌نمایش"
+          ]
+        }
+      ]
     }
     </script>
     
@@ -975,23 +1008,25 @@ header.main-header{justify-content:space-between}
 
 </style>
     <link rel="stylesheet" href="/assets/css/v3-design-system.css">
+    <link rel="stylesheet" href="/assets/css/v3-classroom-ui.css">
     <link rel="stylesheet" href="/assets/css/v3-login.css">
     <link rel="stylesheet" href="/assets/css/v3-classroom.css">
     <link rel="stylesheet" href="/assets/css/v3-responsive.css">
     <link rel="stylesheet" href="/assets/css/v3-redesign.css">
+    <link rel="stylesheet" href="/assets/css/v3-entry-mobile-v36.css">
 </head>
 <body>
     <!-- Main Header -->
     <header class="main-header" id="mainHeader">
         <a class="site-brand" href="https://remotevm.ir/" aria-label="RemoteVM - صفحه اصلی"><i class="fas fa-network-wired"></i><span>RemoteVM</span></a>
-        <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" aria-expanded="false" aria-controls="hamburgerMenu" aria-haspopup="dialog">
-            <i class="fas fa-bars" aria-hidden="true"></i>
+        <button class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" aria-expanded="false">
+            <i class="fas fa-bars"></i>
         </button>
     </header>
 
     <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-busy="false" aria-hidden="true">
-        <div class="spinner" aria-hidden="true"></div>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
         <div class="loading-text">در حال آماده‌سازی کلاس...</div>
     </div>
 
@@ -1012,9 +1047,9 @@ header.main-header{justify-content:space-between}
                     <span>REMOTEVM <b>CLASS</b></span>
                 </div>
                 <div class="entry-copy">
-                    <p class="entry-eyebrow" id="entryStoryEyebrow"><span></span> فضای یادگیری آنلاین</p>
-                    <h1 id="entryStoryTitle">کلاس، جایی برای <em>یادگیری</em> است.</h1>
-                    <p class="entry-description" id="entryStoryDescription">یک فضای متمرکز برای تدریس زنده، گفت‌وگو و همراهی استاد و دانش‌آموز؛ بدون پیچیدگی‌های اضافه.</p>
+                    <p class="entry-eyebrow" id="entryStoryEyebrow"><span></span> آموزش زنده</p>
+                    <h1 id="entryStoryTitle">کلاس مجازی</h1>
+                    <p class="entry-description" id="entryStoryDescription">برای برگزاری کلاس، ارتباط تصویری و اشتراک‌گذاری صفحه‌نمایش.</p>
                 </div>
                 <div class="entry-signal" aria-hidden="true">
                     <div class="signal-orbit orbit-one"></div>
@@ -1037,29 +1072,29 @@ header.main-header{justify-content:space-between}
                 <div class="login-logo">
                     <i class="fas fa-graduation-cap"></i>
                 </div>
-                <h1 class="login-title">کلاس آنلاین RemoteVM</h1>
-                <p class="login-subtitle">پلتفرم آموزش مجازی حرفه‌ای</p>
+                <h2 class="login-title">ورود به کلاس</h2>
+                <p class="login-subtitle">ایجاد کلاس یا پیوستن به جلسه</p>
             </div>
 
             <!-- Role Selection -->
             <section id="roleSelection" aria-labelledby="roleSelectionTitle">
                 <div class="role-selection-heading">
-                    <h2 id="roleSelectionTitle">از کجا شروع می‌کنید؟</h2>
-                    <p>نقش خود را انتخاب کنید تا مراحل بعدی متناسب با شما نمایش داده شود.</p>
+                    <h3 id="roleSelectionTitle">انتخاب مسیر</h3>
+                    <p>یکی از گزینه‌های زیر را انتخاب کنید.</p>
                 </div>
                 <div class="role-buttons">
-                    <button type="button" class="role-btn teacher" onclick="selectRole('teacher')" aria-label="ایجاد کلاس به عنوان استاد" aria-describedby="teacherRoleDescription" aria-controls="teacherForm">
+                    <button type="button" class="role-btn teacher" onclick="selectRole('teacher')" aria-label="ایجاد کلاس به عنوان مدرس" aria-describedby="teacherRoleDescription" aria-controls="teacherForm">
                         <span class="role-card-kicker">برای مدرس</span>
                         <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
                         <h3>ایجاد کلاس جدید</h3>
-                        <p id="teacherRoleDescription">اتاق آموزشی بسازید، رمز تعیین کنید و لینک ورود را برای دانشجویان بفرستید.</p>
+                        <p id="teacherRoleDescription"><span class="role-description-full">اتاق آموزشی بسازید، رمز تعیین کنید و لینک ورود را برای دانشجویان بفرستید.</span><span class="role-description-compact">کلاس بسازید و لینک ورود را ارسال کنید.</span></p>
                         <span class="role-card-action">شروع ساخت کلاس <i class="fas fa-arrow-left" aria-hidden="true"></i></span>
                     </button>
                     <button type="button" class="role-btn student" onclick="selectRole('student')" aria-label="پیوستن به کلاس به عنوان دانشجو" aria-describedby="studentRoleDescription" aria-controls="studentForm">
                         <span class="role-card-kicker">برای دانشجو</span>
                         <i class="fas fa-user-graduate" aria-hidden="true"></i>
                         <h3>پیوستن به کلاس</h3>
-                        <p id="studentRoleDescription">با نام، شناسه اتاق و رمز دریافتی از استاد وارد جلسه شوید.</p>
+                        <p id="studentRoleDescription"><span class="role-description-full">با نام، شناسه اتاق و رمز دریافتی از استاد وارد جلسه شوید.</span><span class="role-description-compact">با شناسه و رمز کلاس وارد شوید.</span></p>
                         <span class="role-card-action">ورود به کلاس <i class="fas fa-arrow-left" aria-hidden="true"></i></span>
                     </button>
                 </div>
@@ -1244,6 +1279,10 @@ header.main-header{justify-content:space-between}
                 <i class="fas fa-graduation-cap"></i>
                 <span id="classNameDisplay">کلاس آنلاین</span>
             </div>
+            <div class="user-role" id="userRoleDisplay">
+                <i class="fas fa-user"></i>
+                <span id="userNameDisplay">کاربر</span>
+            </div>
             <div class="class-timer">
                 <i class="fas fa-clock"></i>
                 <span id="classTimer">00:00:00</span>
@@ -1255,7 +1294,7 @@ header.main-header{justify-content:space-between}
             <button type="button" class="whiteboard-btn" id="whiteboardBtn" onclick="openWhiteboardNewTab()" title="باز کردن تخته وایت‌برد در پنجره جدید" aria-label="باز کردن تخته وایت‌برد">
                 <i class="fas fa-chalkboard" aria-hidden="true"></i><span>تخته وایت‌برد</span>
             </button>
-            <button type="button" class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" title="باز کردن منو" aria-expanded="false" aria-controls="hamburgerMenu" aria-haspopup="dialog">
+            <button type="button" class="hamburger-btn" onclick="toggleHamburgerMenu()" aria-label="باز کردن منو" title="باز کردن منو" aria-expanded="false">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
             <button type="button" class="btn btn-danger" onclick="leaveClass()" aria-label="خروج از کلاس" title="خروج از کلاس">
@@ -1265,7 +1304,7 @@ header.main-header{justify-content:space-between}
     </header>
 
     <!-- Hamburger Menu -->
-    <div class="hamburger-menu" id="hamburgerMenu" role="dialog" aria-modal="true" aria-label="منوی اصلی" aria-hidden="true" tabindex="-1" inert>
+    <div class="hamburger-menu" id="hamburgerMenu">
         <div class="hamburger-menu-content">
             <button type="button" class="hamburger-menu-close" onclick="toggleHamburgerMenu()" aria-label="بستن منو"><i class="fas fa-times" aria-hidden="true"></i><span>بستن</span></button>
             <ul class="menu-items">
@@ -1321,23 +1360,19 @@ header.main-header{justify-content:space-between}
             <!-- Video Section -->
             <div class="video-section">
                 <div class="video-container">
-                    <div class="video-label" id="videoLabel" hidden>
+                    <div class="video-label" id="videoLabel">
                         <i class="fas fa-video"></i>
                         <span id="videoLabelText">در حال اتصال...</span>
                     </div>
-
+                    
+                    <!-- Fullscreen Button -->
+                    <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="تمام صفحه" aria-label="تمام صفحه">
+                        <i class="fas fa-expand" id="fullscreenIcon"></i>
+                    </button>
+                    
                     <iframe class="video-iframe" id="mainVideoFrame" title="محیط کلاس آنلاین VDO.Ninja"
-                            allow="camera; microphone; display-capture; fullscreen"></iframe>
-
-                    <div class="video-bottom-dock" id="videoBottomDock">
-                        <div class="user-role" id="userRoleDisplay">
-                            <i class="fas fa-user" id="userRoleIcon" aria-hidden="true"></i>
-                            <span id="userNameDisplay">کاربر</span>
-                        </div>
-                        <button type="button" class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="تمام صفحه" aria-label="تمام صفحه">
-                            <i class="fas fa-expand" id="fullscreenIcon" aria-hidden="true"></i>
-                        </button>
-                    </div>
+                            allow="camera; microphone; display-capture; fullscreen" 
+                            allowfullscreen></iframe>
                 </div>
             </div>
         </div>
@@ -1348,18 +1383,6 @@ header.main-header{justify-content:space-between}
         <i class="fas fa-check-circle"></i>
         <span id="toastMessage">عملیات با موفقیت انجام شد</span>
     </div>
-
-    <!-- Leave confirmation dialog -->
-    <dialog class="rv3-confirm-dialog" id="confirmDialog" aria-labelledby="confirmDialogTitle" aria-describedby="confirmDialogMessage">
-        <div class="rv3-confirm-body">
-            <h2 class="rv3-confirm-title" id="confirmDialogTitle">خروج از کلاس</h2>
-            <p class="rv3-confirm-message" id="confirmDialogMessage">آیا از خروج از کلاس اطمینان دارید؟</p>
-        </div>
-        <div class="rv3-confirm-actions">
-            <button type="button" class="rv3-confirm-cancel" id="confirmDialogCancel">ماندن در کلاس</button>
-            <button type="button" class="rv3-confirm-accept" id="confirmDialogAccept">خروج از کلاس</button>
-        </div>
-    </dialog>
 
     <script>
         'use strict';
@@ -1379,8 +1402,6 @@ header.main-header{justify-content:space-between}
         let isSimplePassword = true;
         let isMinimalRoom = true;
         let directLink = '';
-        let toastTimer = null;
-        let menuReturnFocus = null;
 
         /* ========================================
            Initialization
@@ -1443,7 +1464,7 @@ header.main-header{justify-content:space-between}
                     }
                 });
                 if (menu.classList.contains('active') && !menu.contains(e.target) && !isHamburgerBtn) {
-                    closeHamburgerMenu({ restoreFocus: false });
+                    toggleHamburgerMenu();
                 }
             });
         }
@@ -1568,9 +1589,9 @@ header.main-header{justify-content:space-between}
 
             const copy = {
                 default: {
-                    eyebrow: 'فضای یادگیری آنلاین',
-                    title: 'کلاس، جایی برای <em>یادگیری</em> است.',
-                    description: 'یک فضای متمرکز برای تدریس زنده، گفت‌وگو و همراهی استاد و دانش‌آموز؛ بدون پیچیدگی‌های اضافه.',
+                    eyebrow: 'آموزش زنده',
+                    title: 'کلاس مجازی',
+                    description: 'برای برگزاری کلاس، ارتباط تصویری و اشتراک‌گذاری صفحه‌نمایش.',
                     footer: '01 / CLASSROOM',
                     icon: 'fas fa-graduation-cap'
                 },
@@ -1710,54 +1731,12 @@ header.main-header{justify-content:space-between}
         /* ========================================
            Hamburger Menu Management
            ======================================== */
-        function getMenuFocusableElements(menu) {
-            return Array.from(menu.querySelectorAll(
-                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-            )).filter(element => !element.hasAttribute('hidden') && element.getClientRects().length > 0);
-        }
-
-        function openHamburgerMenu() {
-            const menu = document.getElementById('hamburgerMenu');
-            if (!menu || menu.classList.contains('active')) return;
-            const active = document.activeElement;
-            const activeIsTrigger = active && active.classList && active.classList.contains('hamburger-btn');
-            menuReturnFocus = activeIsTrigger ? active : document.querySelector('.hamburger-btn');
-            menu.classList.add('active');
-            menu.setAttribute('aria-hidden', 'false');
-            menu.inert = false;
-            document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', 'true'));
-            document.body.style.overflow = 'hidden';
-            updateHamburgerMenu();
-            const focusTarget = menu.querySelector('.hamburger-menu-close') || getMenuFocusableElements(menu)[0] || menu;
-            focusTarget.focus({ preventScroll: true });
-        }
-
-        function closeHamburgerMenu(options = {}) {
-            const menu = document.getElementById('hamburgerMenu');
-            if (!menu) return;
-            const wasOpen = menu.classList.contains('active');
-            menu.classList.remove('active');
-            menu.setAttribute('aria-hidden', 'true');
-            menu.inert = true;
-            document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', 'false'));
-            document.body.style.overflow = '';
-            if (wasOpen && options.restoreFocus !== false) {
-                const target = (menuReturnFocus && document.contains(menuReturnFocus))
-                    ? menuReturnFocus
-                    : document.querySelector('.hamburger-btn');
-                if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
-            }
-            menuReturnFocus = null;
-        }
-
         function toggleHamburgerMenu() {
             const menu = document.getElementById('hamburgerMenu');
-            if (!menu) return;
-            if (menu.classList.contains('active')) {
-                closeHamburgerMenu();
-            } else {
-                openHamburgerMenu();
-            }
+            const isOpen = menu.classList.toggle('active');
+            document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', String(isOpen)));
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+            if (isOpen) updateHamburgerMenu();
         }
 
         const themeMediaQuery = window.matchMedia
@@ -1832,34 +1811,12 @@ header.main-header{justify-content:space-between}
         }
 
         document.addEventListener('keydown', function(event) {
-            const menu = document.getElementById('hamburgerMenu');
-            if (!menu || !menu.classList.contains('active')) return;
             if (event.key === 'Escape') {
-                const confirmDialog = document.getElementById('confirmDialog');
-                if (confirmDialog && confirmDialog.open) return;
-                event.preventDefault();
-                event.stopImmediatePropagation();
-                closeHamburgerMenu();
-                return;
-            }
-            if (event.key === 'Tab') {
-                const focusable = getMenuFocusableElements(menu);
-                if (!focusable.length) {
-                    event.preventDefault();
-                    menu.focus({ preventScroll: true });
-                    return;
-                }
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-                const active = document.activeElement;
-                if (event.shiftKey) {
-                    if (active === first || !menu.contains(active)) {
-                        event.preventDefault();
-                        last.focus();
-                    }
-                } else if (active === last || !menu.contains(active)) {
-                    event.preventDefault();
-                    first.focus();
+                const menu = document.getElementById('hamburgerMenu');
+                if (menu.classList.contains('active')) {
+                    menu.classList.remove('active');
+                    document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', 'false'));
+                    document.body.style.overflow = '';
                 }
             }
         });
@@ -2018,21 +1975,6 @@ header.main-header{justify-content:space-between}
             document.getElementById('loginScreen').style.display = 'flex';
         }
 
-        function setClassroomUserRole(role, name) {
-            const roleEl = document.getElementById('userRoleDisplay');
-            const iconEl = document.getElementById('userRoleIcon');
-            const nameEl = document.getElementById('userNameDisplay');
-
-            if (!roleEl || !iconEl || !nameEl) {
-                throw new Error('Classroom header elements are missing.');
-            }
-
-            const isTeacher = role === 'teacher';
-            roleEl.className = `user-role ${role}`;
-            iconEl.className = `fas ${isTeacher ? 'fa-chalkboard-teacher' : 'fa-user-graduate'}`;
-            nameEl.textContent = `${name} (${isTeacher ? 'استاد' : 'دانش‌آموز'})`;
-        }
-
         function enterClassAsTeacher() {
             if (leaveClassInProgress) return;
             const attemptId = ++entryAttemptId;
@@ -2046,7 +1988,11 @@ header.main-header{justify-content:space-between}
                     document.getElementById('classroomHeader').style.display = 'flex';
                     
                     document.getElementById('classNameDisplay').textContent = roomInfo.className;
-                    setClassroomUserRole('teacher', userInfo.name);
+                    document.getElementById('userNameDisplay').textContent = userInfo.name;
+                    document.getElementById('userRoleDisplay').className = 'user-role teacher';
+                    document.getElementById('userRoleDisplay').innerHTML = `
+                        <i class="fas fa-chalkboard-teacher"></i> ${userInfo.name} (استاد)
+                    `;
                     
                     document.getElementById('videoLabelText').textContent = `استاد: ${userInfo.name}`;
                     document.getElementById('videoLabel').style.background = 'var(--teacher-color)';
@@ -2133,7 +2079,11 @@ header.main-header{justify-content:space-between}
                     document.getElementById('classroomHeader').style.display = 'flex';
                     
                     document.getElementById('classNameDisplay').textContent = `کلاس ${roomInfo.roomId}`;
-                    setClassroomUserRole('student', userInfo.name);
+                    document.getElementById('userNameDisplay').textContent = userInfo.name;
+                    document.getElementById('userRoleDisplay').className = 'user-role student';
+                    document.getElementById('userRoleDisplay').innerHTML = `
+                        <i class="fas fa-user-graduate"></i> ${userInfo.name} (دانش‌آموز)
+                    `;
                     
                     document.getElementById('videoLabelText').textContent = `دانش‌آموز: ${userInfo.name}`;
                     document.getElementById('videoLabel').style.background = 'var(--student-color)';
@@ -2184,81 +2134,66 @@ header.main-header{justify-content:space-between}
         /* ========================================
            Fullscreen Management
            ======================================== */
-        function getFullscreenElement() {
-            return document.fullscreenElement ||
-                document.webkitFullscreenElement ||
-                document.mozFullScreenElement ||
-                document.msFullscreenElement ||
-                null;
-        }
-
-        function applyFullscreenUi(active) {
+        function toggleFullscreen() {
+            const iframe = document.getElementById('mainVideoFrame');
             const fullscreenBtn = document.getElementById('fullscreenBtn');
             const fullscreenIcon = document.getElementById('fullscreenIcon');
             const classroomHeader = document.getElementById('classroomHeader');
             const classroomContainer = document.getElementById('classroomContainer');
-
-            if (fullscreenBtn) {
-                fullscreenBtn.classList.toggle('exit-fullscreen', active);
-                fullscreenBtn.setAttribute('aria-label', active ? 'خروج از تمام صفحه' : 'تمام صفحه');
-                fullscreenBtn.setAttribute('title', active ? 'خروج از تمام صفحه' : 'تمام صفحه');
-            }
-            if (fullscreenIcon) fullscreenIcon.className = active ? 'fas fa-compress' : 'fas fa-expand';
-            if (classroomHeader) classroomHeader.classList.toggle('hide-in-fullscreen', active);
-            if (classroomContainer) classroomContainer.classList.toggle('fullscreen-mode', active);
-            isFullscreen = active;
-        }
-
-        function toggleFullscreen() {
-            const videoContainer = document.querySelector('.video-container');
-            const iframe = document.getElementById('mainVideoFrame');
-
+            
             if (!isFullscreen) {
-                // Fullscreen the video container (not only the iframe) so the
-                // bottom glass dock keeps the role chip and exit control visible.
-                const target = videoContainer || iframe;
-                if (!target) return;
-                const request = target.requestFullscreen ||
-                    target.webkitRequestFullscreen ||
-                    target.msRequestFullscreen ||
-                    target.mozRequestFullScreen;
-                if (!request) {
-                    applyFullscreenUi(true);
-                    return;
+                if (iframe.requestFullscreen) {
+                    iframe.requestFullscreen();
+                } else if (iframe.webkitRequestFullscreen) {
+                    iframe.webkitRequestFullscreen();
+                } else if (iframe.msRequestFullscreen) {
+                    iframe.msRequestFullscreen();
+                } else if (iframe.mozRequestFullScreen) {
+                    iframe.mozRequestFullScreen();
                 }
-                applyFullscreenUi(true);
-                try {
-                    const result = request.call(target);
-                    if (result && typeof result.catch === 'function') {
-                        result.catch(error => {
-                            console.warn('Fullscreen request failed:', error);
-                            if (!getFullscreenElement()) applyFullscreenUi(false);
-                        });
-                    }
-                } catch (error) {
-                    console.warn('Fullscreen request failed:', error);
-                    if (!getFullscreenElement()) applyFullscreenUi(false);
-                }
+                
+                fullscreenBtn.classList.add('exit-fullscreen');
+                fullscreenIcon.className = 'fas fa-compress';
+                classroomHeader.classList.add('hide-in-fullscreen');
+                classroomContainer.classList.add('fullscreen-mode');
+                
+                isFullscreen = true;
             } else {
-                const exit = document.exitFullscreen ||
-                    document.webkitExitFullscreen ||
-                    document.msExitFullscreen ||
-                    document.mozCancelFullScreen;
-                if (exit) {
-                    try {
-                        const result = exit.call(document);
-                        if (result && typeof result.catch === 'function') result.catch(() => {});
-                    } catch (error) {
-                        console.warn('Unable to exit fullscreen:', error);
-                    }
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
                 }
-                applyFullscreenUi(false);
+                
+                fullscreenBtn.classList.remove('exit-fullscreen');
+                fullscreenIcon.className = 'fas fa-expand';
+                classroomHeader.classList.remove('hide-in-fullscreen');
+                classroomContainer.classList.remove('fullscreen-mode');
+                
+                isFullscreen = false;
             }
         }
 
         function handleFullscreenChange() {
-            if (!getFullscreenElement() && isFullscreen) {
-                applyFullscreenUi(false);
+            if (!document.fullscreenElement && !document.webkitFullscreenElement && 
+                !document.mozFullScreenElement && !document.msFullscreenElement) {
+                if (isFullscreen) {
+                    const fullscreenBtn = document.getElementById('fullscreenBtn');
+                    const fullscreenIcon = document.getElementById('fullscreenIcon');
+                    const classroomHeader = document.getElementById('classroomHeader');
+                    const classroomContainer = document.getElementById('classroomContainer');
+                    
+                    fullscreenBtn.classList.remove('exit-fullscreen');
+                    fullscreenIcon.className = 'fas fa-expand';
+                    classroomHeader.classList.remove('hide-in-fullscreen');
+                    classroomContainer.classList.remove('fullscreen-mode');
+                    
+                    isFullscreen = false;
+                }
             }
         }
 
@@ -2317,58 +2252,9 @@ header.main-header{justify-content:space-between}
             document.body.removeChild(tempInput);
         }
 
-        function confirmAction(options = {}) {
-            const dialog = document.getElementById('confirmDialog');
-            const message = options.message || 'آیا از خروج از کلاس اطمینان دارید؟';
-            if (!dialog || typeof dialog.showModal !== 'function') {
-                return Promise.resolve(window.confirm(message));
-            }
-            const titleEl = document.getElementById('confirmDialogTitle');
-            const messageEl = document.getElementById('confirmDialogMessage');
-            const acceptBtn = document.getElementById('confirmDialogAccept');
-            const cancelBtn = document.getElementById('confirmDialogCancel');
-            if (titleEl && options.title) titleEl.textContent = options.title;
-            if (messageEl) messageEl.textContent = message;
-            if (acceptBtn && options.confirmLabel) acceptBtn.textContent = options.confirmLabel;
-            if (dialog.open) return Promise.resolve(false);
-
-            return new Promise(resolve => {
-                let settled = false;
-                const cleanup = () => {
-                    acceptBtn.removeEventListener('click', onAccept);
-                    cancelBtn.removeEventListener('click', onCancel);
-                    dialog.removeEventListener('cancel', onCancel);
-                    dialog.removeEventListener('click', onBackdrop);
-                };
-                const finish = result => {
-                    if (settled) return;
-                    settled = true;
-                    cleanup();
-                    if (dialog.open) dialog.close(result ? 'confirm' : 'cancel');
-                    resolve(result);
-                };
-                const onAccept = () => finish(true);
-                const onCancel = () => finish(false);
-                const onBackdrop = event => {
-                    if (event.target === dialog) finish(false);
-                };
-                acceptBtn.addEventListener('click', onAccept);
-                cancelBtn.addEventListener('click', onCancel);
-                dialog.addEventListener('cancel', onCancel);
-                dialog.addEventListener('click', onBackdrop);
-                dialog.showModal();
-                cancelBtn.focus();
-            });
-        }
-
         async function leaveClass() {
             if (leaveClassInProgress) return;
-            const confirmed = await confirmAction({
-                title: 'خروج از کلاس',
-                message: 'آیا از خروج از کلاس اطمینان دارید؟',
-                confirmLabel: 'خروج از کلاس'
-            });
-            if (!confirmed || leaveClassInProgress) return;
+            if (!confirm('آیا از خروج از کلاس اطمینان دارید؟')) return;
 
             leaveClassInProgress = true;
             // Invalidate every pending entry attempt before teardown starts.
@@ -2384,7 +2270,10 @@ header.main-header{justify-content:space-between}
                     catch (error) { console.warn('Unable to exit fullscreen:', error); }
                 }
 
-                closeHamburgerMenu({ restoreFocus: false });
+                const menu = document.getElementById('hamburgerMenu');
+                menu.classList.remove('active');
+                document.querySelectorAll('.hamburger-btn').forEach(button => button.setAttribute('aria-expanded', 'false'));
+                document.body.style.overflow = '';
 
                 if (timerInterval) {
                     clearInterval(timerInterval);
@@ -2480,40 +2369,31 @@ header.main-header{justify-content:space-between}
 
         function showLoading(show) {
             const overlay = document.getElementById('loadingOverlay');
-            if (!overlay) return;
-            const busy = Boolean(show);
-            overlay.classList.toggle('active', busy);
-            overlay.setAttribute('aria-hidden', String(!busy));
-            overlay.setAttribute('aria-busy', String(busy));
-            ['loginScreen', 'mainHeader', 'classroomHeader', 'classroomContainer'].forEach(id => {
-                const element = document.getElementById(id);
-                if (element && 'inert' in element) element.inert = busy;
-            });
+            if (show) {
+                overlay.classList.add('active');
+            } else {
+                overlay.classList.remove('active');
+            }
         }
 
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
             const toastMessage = document.getElementById('toastMessage');
-            if (!toast || !toastMessage) return;
-            const normalizedType = type === 'error' || type === 'warning' ? type : 'success';
-
+            
             toastMessage.textContent = message;
-            toast.classList.remove('toast-error', 'toast-warning', 'toast-success');
-            toast.classList.add(`toast-${normalizedType}`);
-            const icon = toast.querySelector('i');
-            if (icon) {
-                icon.className = 'fas ' + (
-                    normalizedType === 'error' ? 'fa-circle-exclamation' :
-                    normalizedType === 'warning' ? 'fa-triangle-exclamation' : 'fa-check-circle'
-                );
+            
+            if (type === 'error') {
+                toast.style.background = 'var(--danger)';
+            } else if (type === 'warning') {
+                toast.style.background = 'var(--warning)';
+            } else {
+                toast.style.background = 'var(--success)';
             }
-
+            
             toast.classList.add('show');
-
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            
+            setTimeout(() => {
                 toast.classList.remove('show');
-                toastTimer = null;
             }, 3000);
         }
 
@@ -2527,15 +2407,12 @@ header.main-header{justify-content:space-between}
             }
             
             if (e.key === 'Escape') {
-                const confirmDialog = document.getElementById('confirmDialog');
-                if (confirmDialog && confirmDialog.open) return;
-                const menu = document.getElementById('hamburgerMenu');
-                if (menu && menu.classList.contains('active')) {
-                    closeHamburgerMenu();
-                    return;
-                }
                 if (isFullscreen) {
                     toggleFullscreen();
+                }
+                const menu = document.getElementById('hamburgerMenu');
+                if (menu.classList.contains('active')) {
+                    toggleHamburgerMenu();
                 }
             }
         }
@@ -2557,5 +2434,7 @@ header.main-header{justify-content:space-between}
     </script>
     <script src="/assets/js/v3-iframe-lifecycle.js" defer></script>
     <script src="/assets/js/v3-iframe-api.js" defer></script>
+    <script src="/assets/js/v3-accessibility.js" defer></script>
+    <script src="/assets/js/v3-classroom-ui.js" defer></script>
 </body>
 </html>

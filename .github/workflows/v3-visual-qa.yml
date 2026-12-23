@@ -14,7 +14,6 @@ on:
       - 'assets/css/**'
       - 'assets/js/**'
       - 'tests/visual-smoke.mjs'
-      - 'tests/entry-reentry.browser.mjs'
       - 'tests/**/*.test.mjs'
       - '.github/workflows/v3-visual-qa.yml'
   workflow_dispatch:
@@ -42,8 +41,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Capture responsive screenshots, contextual banners and leave/re-entry flows
         run: node tests/visual-smoke.mjs
-      - name: Run classroom entry/re-entry browser regression
-        run: node tests/entry-reentry.browser.mjs
       - name: Upload visual QA screenshots
         if: always()
         uses: actions/upload-artifact@v4

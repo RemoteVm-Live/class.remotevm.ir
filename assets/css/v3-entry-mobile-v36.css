@@ -1,0 +1,131 @@
+/* RemoteVM Class v3.6 — focused entry-page and mobile layout overrides.
+   Loaded after the legacy and redesign stylesheets to make the responsive
+   entry experience deterministic without touching classroom/session logic. */
+
+.role-description-compact { display:none; }
+.role-description-full { display:inline; }
+
+.login-title { margin:0 0 6px; }
+#roleSelectionTitle { margin:0 0 5px; color:var(--rv3-text); font-size:1.12rem; font-weight:850; }
+.role-selection-heading p { margin:0; }
+
+/* Phones and touch devices using a desktop-width layout viewport. */
+@media (max-width:760px), (pointer:coarse) and (max-width:1024px) {
+  .login-container {
+    min-height:calc(100dvh - 60px);
+    align-items:flex-start;
+    padding:16px 12px 24px;
+  }
+
+  .entry-shell {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:min(100%,620px);
+    min-height:0 !important;
+    overflow:hidden;
+    border-radius:14px;
+  }
+
+  /* Put the primary actions before the brand/story panel on mobile. */
+  .login-card { order:1; min-width:0; padding:24px 20px 26px; }
+  .entry-story {
+    order:2;
+    min-width:0;
+    min-height:0 !important;
+    padding:20px 22px 18px;
+    border:0;
+    border-top:1px solid var(--rv3-line);
+  }
+
+  .login-header { margin:0 0 22px; padding:0 0 16px; }
+  .login-title { font-size:1.45rem; line-height:1.5; }
+  .login-subtitle { font-size:.82rem; }
+  .role-selection-heading { margin:0 0 12px; }
+  #roleSelectionTitle { font-size:1rem; }
+  .role-selection-heading p { font-size:.76rem; }
+
+  .role-buttons { grid-template-columns:minmax(0,1fr); gap:9px; }
+  .role-btn {
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr);
+    grid-template-rows:auto auto;
+    align-items:center;
+    align-content:center;
+    column-gap:13px;
+    row-gap:2px;
+    width:100%;
+    min-height:76px !important;
+    padding:13px 15px;
+    text-align:right;
+  }
+  .role-btn .role-card-kicker,
+  .role-btn .role-card-action { display:none !important; }
+  .role-btn > i {
+    grid-column:1;
+    grid-row:1 / span 2;
+    align-self:center;
+    width:42px;
+    height:42px;
+    margin:0;
+    font-size:1.05rem;
+  }
+  .role-btn h3 {
+    grid-column:2;
+    grid-row:1;
+    margin:0;
+    font-size:.96rem;
+    line-height:1.55;
+  }
+  .role-btn p {
+    grid-column:2;
+    grid-row:2;
+    margin:0;
+    font-size:.75rem;
+    line-height:1.7;
+  }
+  .role-description-full { display:none !important; }
+  .role-description-compact { display:inline !important; }
+  .role-btn::after {
+    content:"←";
+    position:absolute;
+    left:14px;
+    top:50%;
+    color:var(--role-accent,var(--rv3-cyan));
+    font-size:1rem;
+    font-weight:800;
+    transform:translateY(-50%);
+  }
+
+  .entry-copy { margin:16px 0 8px; }
+  .entry-copy h1 {
+    max-width:none;
+    margin:8px 0 8px;
+    font-size:clamp(1.7rem,7vw,2.2rem);
+    line-height:1.45;
+  }
+  .entry-description { max-width:48ch; font-size:.82rem; line-height:1.9; }
+  .entry-signal { height:62px; margin:8px 0 10px; }
+  .entry-foot { margin-top:8px; }
+}
+
+@media (max-width:420px) {
+  .login-container { padding:10px 9px 18px; }
+  .login-card { padding:20px 15px 22px; }
+  .entry-story { padding:17px 18px 15px; }
+  .role-btn { min-height:72px !important; padding:11px 13px; column-gap:11px; }
+  .role-btn > i { width:40px; height:40px; }
+  .role-btn h3 { font-size:.91rem; }
+  .role-btn p { font-size:.72rem; }
+}
+
+@media (orientation:landscape) and (max-height:560px) and (max-width:900px) {
+  .login-container { align-items:flex-start; padding-block:10px; }
+  .entry-shell { min-height:0 !important; }
+  .entry-story { padding-block:14px; }
+  .entry-copy { margin-block:8px; }
+  .entry-signal { height:44px; margin-block:4px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .role-btn, .role-btn::before, .role-btn::after { transition:none !important; }
+}
