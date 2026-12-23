@@ -1,12 +1,11 @@
-/* RemoteVM Class V3.2 — deterministic VDO.Ninja iframe teardown.
-   Sends the documented hangup command, gives the embedded app a bounded
-   opportunity to process it, then replaces the browsing context entirely. */
+/* RemoteVM Class V3.3 — deterministic VDO.Ninja iframe teardown.
+   Mirrors the proven call.remotevm pattern: request hangup, invalidate the old
+   browsing context, then create a fresh iframe element for the next attempt. */
 
 (() => {
   'use strict';
 
   const SERVER_ORIGIN = new URL(SERVER_URL).origin;
-  // Give the backend time to release the previous room session when it does not emit an acknowledgement.
   const HANGUP_GRACE_MS = 1200;
   let resetPromise = null;
 
@@ -30,19 +29,14 @@
   }
 
   async function requestHangup(iframe) {
-    if (!iframe?.contentWindow) return false;
-
-    const currentSrc = iframe.getAttribute('src');
-    if (!currentSrc) return false;
+    if (!iframe?.contentWindow || !iframe.getAttribute('src')) return false;
 
     let targetOrigin;
     try {
-      targetOrigin = new URL(currentSrc, window.location.href).origin;
+      targetOrigin = new URL(iframe.getAttribute('src'), window.location.href).origin;
     } catch {
       return false;
     }
-
-    // Never send control messages to an unexpected or opaque origin.
     if (targetOrigin !== SERVER_ORIGIN) return false;
 
     try {
@@ -57,14 +51,22 @@
   }
 
   function createFreshIframe(oldIframe) {
-    const freshIframe = oldIframe.cloneNode(false);
-    freshIframe.removeAttribute('src');
-    freshIframe.removeAttribute('srcdoc');
-    freshIframe.onload = null;
-    freshIframe.onerror = null;
+    const freshIframe = document.createElement('iframe');
+
+    // Copy only declarative attributes. Never copy src/srcdoc or JS handlers:
+    // the new element must own a genuinely new browsing context.
+    for (const attribute of Array.from(oldIframe.attributes)) {
+      if (attribute.name === 'src' || attribute.name === 'srcdoc') continue;
+      freshIframe.setAttribute(attribute.name, attribute.value);
+    }
+
     oldIframe.onload = null;
     oldIframe.onerror = null;
-    oldIframe.replaceWith(freshIframe);
+    oldIframe.remove();
+    const parent = oldIframe.parentNode;
+    if (parent) parent.appendChild(freshIframe);
+    else throw new Error('The previous classroom iframe has no parent container.');
+
     return freshIframe;
   }
 
@@ -72,11 +74,12 @@
     const oldIframe = document.getElementById('mainVideoFrame');
     if (!oldIframe) return null;
 
+    // The hangup request is best-effort (VDO.Ninja does not guarantee an ACK).
+    // Regardless of ACK/timeout, destroy the old browsing context before reuse.
     await requestHangup(oldIframe);
 
+    const parent = oldIframe.parentNode;
     try {
-      // cloneNode(false) preserves the approved permissions, title, classes,
-      // and layout attributes while creating a new Window/browsing context.
       const freshIframe = createFreshIframe(oldIframe);
       window.dispatchEvent(new CustomEvent('remotevm:iframe-reset', {
         detail: { iframe: freshIframe }
@@ -84,17 +87,19 @@
       return freshIframe;
     } catch (error) {
       console.error('RemoteVM Class: iframe replacement failed.', error);
-
-      // Last resort: force the old browsing context to unload. The caller
-      // still restores the entry UI and may retry without reloading the page.
-      try {
-        oldIframe.onload = null;
-        oldIframe.onerror = null;
-        oldIframe.src = 'about:blank';
-      } catch (fallbackError) {
-        console.error('RemoteVM Class: iframe fallback reset failed.', fallbackError);
+      // A replacement failure is surfaced to the caller; do not pretend that
+      // the old context was reset or silently permit a new join attempt.
+      if (oldIframe.isConnected) {
+        try {
+          oldIframe.onload = null;
+          oldIframe.onerror = null;
+          oldIframe.src = 'about:blank';
+        } catch (fallbackError) {
+          console.error('RemoteVM Class: iframe fallback reset failed.', fallbackError);
+        }
       }
-      return document.getElementById('mainVideoFrame');
+      if (!parent) return null;
+      throw error;
     }
   }
 
