@@ -539,3 +539,7 @@ html[data-theme="dark"] .form-input.error,html[data-theme="dark"] .form-select.e
 @media(max-width:760px) {
   .form-input,.form-select { font-size:16px; }
 }
+
+/* Keep success-state labels readable against the light success surface. */
+#teacherForm .success-title,#teacherForm .success-icon { color:#187451; }
+html[data-theme="dark"] #teacherForm .success-title,html[data-theme="dark"] #teacherForm .success-icon { color:#a5e2c4; }
