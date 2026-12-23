@@ -271,11 +271,12 @@ try {
         headerDirection: getComputedStyle(header).flexDirection,
         headerWrap: getComputedStyle(header).flexWrap,
         controlsDirection: getComputedStyle(header.querySelector('.top-controls')).flexDirection,
+        infoDirection: getComputedStyle(header.querySelector('.class-info')).flexDirection,
         infoWrap: getComputedStyle(header.querySelector('.class-info')).flexWrap
       }));
       record(viewport.name + ' classroom header remains compact and horizontal',
         headerLayout.height <= 70 && headerLayout.headerDirection === 'row' &&
-        headerLayout.headerWrap === 'nowrap' && headerLayout.controlsDirection === 'row' &&
+        headerLayout.headerWrap === 'nowrap' && headerLayout.controlsDirection === 'row' && headerLayout.infoDirection === 'row' &&
         headerLayout.infoWrap === 'nowrap', JSON.stringify(headerLayout));
       const targets = await page.locator('.classroom-header .top-controls > button').evaluateAll(buttons =>
         buttons.every(button => {
