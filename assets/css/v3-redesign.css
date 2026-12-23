@@ -401,7 +401,8 @@ html[data-theme="dark"] .toast { background:#203b34; border-color:#47645a; }
 .classroom-header .top-controls .btn,.classroom-header .top-controls .whiteboard-btn,.classroom-header .top-controls .hamburger-btn { touch-action:manipulation; }
 @media(max-width:760px) {
   header.classroom-header { min-height:58px; height:auto; flex-wrap:nowrap; align-items:center; gap:7px; padding:6px 9px; padding-top:max(6px,env(safe-area-inset-top)); }
-  .classroom-header .class-info { flex:1 1 auto; width:auto; min-width:0; justify-content:flex-start; gap:6px; overflow:hidden; }
+  .classroom-header .class-info { display:flex; flex:1 1 auto; flex-wrap:nowrap; width:auto; min-width:0; justify-content:flex-start; gap:6px; overflow:hidden; }
+  .classroom-header .top-controls { display:flex; flex-direction:row; align-items:center; }
   .classroom-header .class-title { flex:1 1 44%; min-width:0; max-width:44%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.76rem; }
   .classroom-header .class-title span { overflow:hidden; text-overflow:ellipsis; }
   .classroom-header .user-role { flex:0 0 30px; width:30px; min-width:30px; height:30px; padding:0; display:inline-flex; justify-content:center; align-items:center; overflow:hidden; font-size:0; }
