@@ -2219,6 +2219,10 @@ header.main-header{justify-content:space-between}
             if (!confirm('آیا از خروج از کلاس اطمینان دارید؟')) return;
 
             leaveClassInProgress = true;
+            // Invalidate every pending entry attempt before teardown starts.
+            // A late iframe load must never restore the classroom after the user leaves.
+            entryAttemptId += 1;
+            showLoading(false);
             let resetError = null;
 
             try {
