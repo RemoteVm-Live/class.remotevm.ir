@@ -18,8 +18,8 @@ function view(which){
  teacher.style.display=which==='teacher'?'':'none';
  student.style.display=which==='student'?'':'none';
 }
-function resetVisuals(){
- if(cursor){cursor.remove();cursor=null;}
+function resetVisuals(keepCursor=false){
+ if(cursor&&!keepCursor){cursor.remove();cursor=null;}
  teacherFields.concat(studentFields).forEach(([s])=>{$(s).value='';});
  teacherForm.style.display='';studentForm.style.display='';
  visible(success,false);visible(studentBanner,false);view('role');
@@ -55,7 +55,7 @@ function createTimeline(){
  const teacherChoice=$('.role-btn.teacher'),studentChoice=$('.role-btn.student');
  const teacherAction=teacherForm.querySelector('.button-group .btn-primary');
  const studentAction=studentForm.querySelector('.button-group .btn-primary');
- timeline=gsap.timeline({repeat:-1,repeatDelay:.7,onRepeat:resetVisuals});
+ timeline=gsap.timeline({repeat:-1,repeatDelay:.7,onRepeat:()=>resetVisuals(true)});
  // 01 — Create a class
  timeline.call(()=>view('role'));
  moveTo(teacherChoice,timeline);
