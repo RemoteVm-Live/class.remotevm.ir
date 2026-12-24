@@ -12,6 +12,7 @@ const teacherFields=[['#teacherName','مدرس نمونه'],['#className','Math1
 const studentFields=[['#studentName','دانشجو نمونه'],['#studentRoomId','math1404'],['#studentRoomPassword','demo1234']];
 function visible(el,on){el.hidden=!on;el.style.display=on?'':'none';}
 function view(which){
+ document.documentElement.dataset.demoState=which;
  role.style.display=which==='role'?'':'none';
  teacher.classList.toggle('active',which==='teacher');
  student.classList.toggle('active',which==='student');
@@ -35,10 +36,11 @@ function addCursor(){
 }
 function moveTo(el,tl){
  if(!el)return;
- const box=el.getBoundingClientRect();
- const x=box.left+window.scrollX+Math.min(box.width*.35,55);
- const y=box.top+window.scrollY+Math.min(box.height*.55,24);
- tl.to(cursor,{left:x,top:y,duration:.42,ease:'power2.out'},'>');
+ tl.to(cursor,{
+  left:()=>{const r=el.getBoundingClientRect();return r.left+window.scrollX+Math.min(r.width*.35,55);},
+  top:()=>{const r=el.getBoundingClientRect();return r.top+window.scrollY+Math.min(r.height*.55,24);},
+  duration:.42,ease:'power2.out'
+ },'>');
  tl.to(el,{scale:1.015,duration:.13,yoyo:true,repeat:1,transformOrigin:'center'},'<');
 }
 function typeField(tl,selector,value){
@@ -64,7 +66,7 @@ function createTimeline(){
  teacherFields.forEach(([s,v])=>typeField(timeline,s,v));
  moveTo(teacherAction,timeline);
  timeline.to(teacherAction,{scale:.97,duration:.14,yoyo:true,repeat:1});
- timeline.call(()=>{teacherForm.style.display='none';$('#roomIdDisplay').textContent='math1404';$('#roomPassDisplay').textContent='demo1234';$('#directLinkDisplay').textContent='class.remotevm.ir/…';visible(success,true);});
+ timeline.call(()=>{teacherForm.style.display='none';$('#roomIdDisplay').textContent='math1404';$('#roomPassDisplay').textContent='demo1234';$('#directLinkDisplay').textContent='class.remotevm.ir/…';visible(success,true);document.documentElement.dataset.demoState='teacher-success';});
  moveTo(success.querySelector('.btn-success'),timeline);
  timeline.to({}, {duration:2.1});
  // Transition back to the same entry screen
@@ -77,15 +79,16 @@ function createTimeline(){
  studentFields.forEach(([s,v])=>typeField(timeline,s,v));
  moveTo(studentAction,timeline);
  timeline.to(studentAction,{scale:.97,duration:.14,yoyo:true,repeat:1});
- timeline.call(()=>{studentForm.style.display='none';visible(studentBanner,true);});
+ timeline.call(()=>{studentForm.style.display='none';visible(studentBanner,true);document.documentElement.dataset.demoState='student-success';});
  moveTo(studentBanner,timeline);
  timeline.to({}, {duration:2.1});
  timeline.call(()=>{visible(studentBanner,false);studentForm.style.display='';view('role');});
  timeline.to({}, {duration:.8});
 }
-if(window.gsap)createTimeline();
+if(window.gsap&&typeof window.gsap.timeline==='function'){createTimeline();window.__entryDemoTimeline=timeline;}
 else {
  view('role');
+ document.documentElement.dataset.demoState='gsap-missing';
  const note=document.createElement('p');note.className='demo-fallback';note.textContent='برای نمایش انیمیشن، اتصال به کتابخانه انیمیشن لازم است.';document.querySelector('.login-card').append(note);
 }
 window.addEventListener('resize',send);
