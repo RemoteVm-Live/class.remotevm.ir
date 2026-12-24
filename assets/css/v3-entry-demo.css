@@ -1,0 +1,9 @@
+/* Demo-only layout: retain the entry page's own styles. */
+html,body{margin:0;min-height:0!important;height:auto!important;overflow:hidden!important}
+#loginScreen{min-height:0!important;height:auto!important;overflow:visible!important;padding:12px!important}
+#loginScreen .login-card{max-height:none!important;overflow:visible!important}
+#loginScreen .entry-shell{width:100%;max-width:100%}
+.demo-toolbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.65rem 1rem;color:var(--rv3-text,#e4f5ef);font: .85rem Vazirmatn,system-ui}
+.demo-toolbar button{border:1px solid #56877c;border-radius:8px;background:#21483f;color:#fff;padding:.45rem .8rem;cursor:pointer}
+.demo-cursor{position:absolute;z-index:9999;pointer-events:none;width:18px;height:24px;filter:drop-shadow(0 1px 3px #000)}
+.demo-target{outline:2px solid #62d6bf!important;outline-offset:3px}
