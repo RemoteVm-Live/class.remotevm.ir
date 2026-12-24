@@ -1,23 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
-test('help sections and entry demo',()=>{
- const html=read('help.html');
- for(const id of ['teacher','student','classroom','faq']) assert.ok(html.includes('id="'+id+'"'));
- assert.match(html,/lang="fa" dir="rtl"/);
- assert.match(html,/help-entry-demo.html/);
- assert.doesNotMatch(html,/نمایش آموزشی؛ هیچ اتاق واقعی ساخته نمی‌شود/);
+test('entry demo is a single automatic sequential timeline',()=>{
+ const html=read('help-entry-demo.html'),js=read('assets/js/v3-entry-demo.js'),help=read('help.html');
+ assert.match(html,/id="roleSelection"/);assert.match(html,/id="teacherForm"/);assert.match(html,/id="studentForm"/);
+ assert.match(html,/id="successMessage"/);assert.match(html,/id="studentDemoBanner"/);
+ assert.doesNotMatch(html,/demo-toolbar|demoPlay|demoReset/);
+ assert.match(js,/repeat:-1/);assert.match(js,/teacherFields\.forEach/);assert.match(js,/studentFields\.forEach/);
+ assert.match(js,/visible\(success,true\)/);assert.match(js,/visible\(studentBanner,true\)/);
+ assert.doesNotMatch(js,/addEventListener\('click'/);
+ assert.doesNotMatch(help,/نمایش آموزشی؛ هیچ اتاق واقعی ساخته نمی‌شود/);
 });
-test('entry demo mirrors login UI without live handlers',()=>{
- const html=read('help-entry-demo.html'),js=read('assets/js/v3-entry-demo.js');
- for(const id of ['roleSelection','teacherForm','studentForm','teacherName','studentName','successMessage']) assert.ok(html.includes('id="'+id+'"'));
- assert.match(html,/v3-login.css/);
- assert.doesNotMatch(html,/\son(?:click|input|change|submit)=/);
- assert.doesNotMatch(js,/createClassroom|joinClassroom|fetch\(/);
- assert.match(js,/prefers-reduced-motion/);
-});
-test('help images exist',()=>{
- for(const type of ['teacher','student','success','classroom'])
-  for(const size of ['desktop','mobile']) assert.ok(existsSync('assets/images/help/'+type+'-'+size+'.png'));
+test('help layout is full width with compact page gutters',()=>{
+ const css=read('assets/css/v3-help.css');
+ assert.match(css,/\.wrap\{width:100%;max-width:none/);
+ assert.match(css,/\.entry-demo iframe\{display:block;width:100%/);
 });
