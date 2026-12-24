@@ -24,11 +24,23 @@ document.querySelectorAll('[data-demo]').forEach(root=>{
  const steps=lessons[root.dataset.demo],stage=root.querySelector('.demo-stage'),status=root.querySelector('.step-status');
  const btn=a=>root.querySelector('[data-action="'+a+'"]');
  let i=0,timer=null,playing=false,animation=null;
- function stop(){clearTimeout(timer);timer=null;playing=false;btn('play').textContent='پخش';}
+ function stop(){clearTimeout(timer);timer=null;playing=false;if(animation)animation.pause();btn('play').textContent='پخش';}
  function render(){
   const [label,value,action]=steps[i];if(animation){animation.kill();animation=null;}stage.replaceChildren();
   const heading=document.createElement('strong');heading.textContent=label;stage.append(heading);
-  if(value){const field=document.createElement('div');field.className='field active';field.textContent=value;stage.append(field);}
+  const role=root.dataset.demo;
+  const formFields=role==='teacher'?[['نام مدرس','مدرس نمونه'],['نام کلاس','Math1404'],['شناسه اتاق','math1404'],['رمز عبور','••••••••']]:[['نام دانشجو','دانشجو نمونه'],['شناسه اتاق','math1404'],['رمز عبور','••••••••']];
+  const formEnd=role==='teacher'?5:3;
+  if(i>0&&i<=formEnd){
+   const panel=document.createElement('div');panel.className='mock-form';
+   formFields.forEach(([name,sample],index)=>{
+    const row=document.createElement('div');row.className='mock-row';
+    const caption=document.createElement('span');caption.textContent=name;row.append(caption);
+    const field=document.createElement('div');field.className='field'+(index===i-1?' active':'');field.textContent=index<i?sample:'—';row.append(field);panel.append(row);
+   });
+   if(role==='teacher'&&i===5){const opts=document.createElement('p');opts.textContent='✓ رمز ساده  ·  ✓ اتاق مینیمال';panel.append(opts);}
+   stage.append(panel);
+  } else if(value){const field=document.createElement('div');field.className='field active';field.textContent=value;stage.append(field);}
   const mock=document.createElement('div');mock.className='mock-btn'+(root.dataset.demo==='teacher'?' warm':'');mock.textContent=action;stage.append(mock);
   if(window.gsap&&!reduced.matches) {
    const cursor=document.createElement('span');cursor.className='demo-cursor';cursor.setAttribute('aria-hidden','true');cursor.textContent='➤';stage.append(cursor);
@@ -43,7 +55,7 @@ document.querySelectorAll('[data-demo]').forEach(root=>{
  function tick(){if(!playing)return;if(i>=steps.length-1){stop();return;}i++;render();timer=setTimeout(tick,1800);}
  root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.action;
-  if(a==='play'){if(playing){stop();return;}document.querySelectorAll('[data-demo]').forEach(other=>{if(other!==root)other.dispatchEvent(new Event('pause-demo'));});if(i===steps.length-1){i=0;render();}playing=true;btn('play').textContent='توقف';timer=setTimeout(tick,1800);return;}
+  if(a==='play'){if(playing){stop();return;}document.querySelectorAll('[data-demo]').forEach(other=>{if(other!==root)other.dispatchEvent(new Event('pause-demo'));});if(i===steps.length-1){i=0;render();}playing=true;if(animation)animation.play();btn('play').textContent='توقف';timer=setTimeout(tick,1800);return;}
   stop();if(a==='prev')i=Math.max(0,i-1);if(a==='next')i=Math.min(steps.length-1,i+1);if(a==='reset')i=0;render();
  }));
  root.addEventListener('pause-demo',stop);

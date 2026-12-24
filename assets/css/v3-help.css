@@ -4,3 +4,5 @@
 @media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f1f7f4;--panel:#fff;--line:#c9d9d3;--text:#162e28;--muted:#435f56;--accent:#146d60;--warm:#955619}.hero{background:linear-gradient(130deg,#d8eee7,#fff)}.demo{background:#f1f7f4}.demo-stage{background:#e3f0eb}.paths a,.controls button{background:#e2f0eb}.demo-stage .mock-btn{color:#fff}.spot{color:#fff}}
 
 .title-spot{top:4%;right:23%}.menu-spot{top:4%;left:14%}.video-spot{top:52%;left:50%}
+
+.mock-form{display:grid;gap:.55rem;max-width:520px;width:100%;padding:.8rem;border:1px solid var(--line);border-radius:12px}.mock-row{display:grid;grid-template-columns:minmax(80px,1fr) 2fr;gap:.5rem;align-items:center;font-size:.9rem}.mock-row .field{min-height:38px;padding:.25rem .65rem}.mock-form p{margin:0;font-size:.85rem}.mock-btn.warm{color:#fff}.demo-stage .mock-btn{color:#fff}.demo-stage{padding-bottom:1.5rem}
