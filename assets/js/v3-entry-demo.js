@@ -58,6 +58,6 @@ document.querySelectorAll('#roleSelection .role-btn').forEach((b,i)=>b.addEventL
 document.querySelectorAll('#teacherForm .btn-secondary,#studentForm .btn-secondary').forEach(b=>b.addEventListener('click',()=>run(active)));
 document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
 play.addEventListener('click',()=>{if(!timeline||timeline.progress()===1){run(active||'teacher');return;}if(timeline.paused()){timeline.resume();play.textContent='توقف';}else{timeline.pause();play.textContent='ادامه';}});
-reset.addEventListener('click',()=>run(active||'teacher'));
+reset.addEventListener('click',()=>{clear();active=null;status.textContent='یکی از مسیرها را انتخاب کنید.';play.textContent='پخش ساخت کلاس';});
 run('teacher');
 })();

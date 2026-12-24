@@ -2,19 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
-test('help includes teacher student classroom and FAQ sections',()=>{
+test('help sections and entry demo',()=>{
  const html=read('help.html');
  for(const id of ['teacher','student','classroom','faq']) assert.ok(html.includes('id="'+id+'"'));
  assert.match(html,/lang="fa" dir="rtl"/);
- assert.match(html,/RemoteVM/);
+ assert.match(html,/help-entry-demo.html/);
+ assert.doesNotMatch(html,/نمایش آموزشی؛ هیچ اتاق واقعی ساخته نمی‌شود/);
 });
-test('help demos are independent and accessible',()=>{
- const html=read('help.html'),js=read('assets/js/v3-help.js');
- for(const role of ['teacher','student']) assert.ok(html.includes('data-demo="'+role+'"'));
- for(const action of ['prev','play','next','reset']) assert.ok(html.includes('data-action="'+action+'"'));
- assert.match(js,/prefers-reduced-motion/);
+test('entry demo mirrors login UI without live handlers',()=>{
+ const html=read('help-entry-demo.html'),js=read('assets/js/v3-entry-demo.js');
+ for(const id of ['roleSelection','teacherForm','studentForm','teacherName','studentName','successMessage']) assert.ok(html.includes('id="'+id+'"'));
+ assert.match(html,/v3-login.css/);
+ assert.doesNotMatch(html,/\son(?:click|input|change|submit)=/);
  assert.doesNotMatch(js,/createClassroom|joinClassroom|fetch\(/);
- assert.match(html,/aria-live="polite"/);
+ assert.match(js,/prefers-reduced-motion/);
 });
 test('help images exist',()=>{
  for(const type of ['teacher','student','success','classroom'])
