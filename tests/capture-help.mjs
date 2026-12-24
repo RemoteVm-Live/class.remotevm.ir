@@ -34,7 +34,10 @@ try {
   await page.evaluate(()=>{
    const main=document.querySelector('main');if(main)main.style.display='none';
    const overlay=document.getElementById('loadingOverlay');if(overlay){overlay.classList.remove('active');overlay.style.display='none';}
-   const header=document.getElementById('classroomHeader');header.style.display='flex';
+   const nav=document.querySelector('header.main-header');if(nav)nav.style.setProperty('display','none','important');
+   document.body.style.setProperty('padding','0','important');
+   const header=document.getElementById('classroomHeader');
+   header.style.cssText='display:flex!important;position:relative!important;top:auto!important;visibility:visible!important;opacity:1!important;z-index:10000!important';
    document.getElementById('classNameDisplay').textContent='Math1404';
    document.getElementById('userNameDisplay').textContent='مدرس نمونه';
    document.getElementById('userRoleDisplay').style.display='flex';
@@ -49,7 +52,7 @@ try {
    document.getElementById('classroomContainer').style.opacity='1';
    document.getElementById('classroomContainer').style.animation='none';
   });
-  await page.screenshot({path:out+'/classroom-'+name+'.png',fullPage:true});
+  await page.screenshot({path:out+'/classroom-'+name+'.png',fullPage:false});
   await page.close();
  }
 } finally {await browser.close();}
