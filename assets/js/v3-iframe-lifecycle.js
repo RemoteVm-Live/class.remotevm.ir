@@ -30,11 +30,11 @@
           settled = true;
           resolve();
         };
-        onVdoMessage = event => {
+        onIframeMessage = event => {
           const action = event?.detail?.action;
           if (action === 'disconnect' || action === 'disconnected') finish();
         };
-        window.addEventListener('remotevm:iframe-message', onVdoMessage);
+        window.addEventListener('remotevm:iframe-message', onIframeMessage);
         timeoutId = window.setTimeout(finish, HANGUP_GRACE_MS);
       });
       iframe.contentWindow.postMessage({ close: true }, SERVER_ORIGIN);
@@ -45,7 +45,7 @@
       return false;
     } finally {
       if (finish) finish();
-      if (onVdoMessage) window.removeEventListener('remotevm:iframe-message', onVdoMessage);
+      if (onIframeMessage) window.removeEventListener('remotevm:iframe-message', onIframeMessage);
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     }
   }

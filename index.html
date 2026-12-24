@@ -1944,7 +1944,7 @@ header.main-header{justify-content:space-between}
         }
 
         async function restoreEntryAfterJoinFailure() {
-            // A navigation timeout/load failure can leave a live RemoteVM classroom service
+            // A navigation timeout/load failure can leave a live embedded classroom context
             // browsing context behind. Tear it down before allowing another
             // attempt, without reloading the parent document.
             if (timerInterval) {
@@ -2280,7 +2280,7 @@ header.main-header{justify-content:space-between}
                     timerInterval = null;
                 }
 
-                // Hang up the embedded RemoteVM classroom service session and replace its browsing
+                // Terminate the embedded classroom session and replace its browsing
                 // context before exposing the entry UI. This avoids stale sessions.
                 const lifecycle = window.RemoteVMClassIframeLifecycle;
                 if (lifecycle?.reset) {

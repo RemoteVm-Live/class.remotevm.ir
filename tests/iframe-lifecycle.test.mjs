@@ -57,7 +57,7 @@ function setup(src = 'https://server.online-exam.ir/?room=room123&p=secret&sl&br
   harness.currentFrame = makeFrame({
       id: 'mainVideoFrame',
       class: 'video-iframe',
-      title: 'محیط کلاس آنلاین external classroom service',
+      title: 'محیط کلاس آنلاین RemoteVM',
       allow: 'camera; microphone; display-capture; fullscreen',
       allowfullscreen: '',
       src
@@ -118,7 +118,7 @@ test('reset replaces the iframe browsing context and preserves its permissions',
   assert.equal(freshFrame.getAttribute('id'), 'mainVideoFrame');
   assert.equal(freshFrame.getAttribute('allow'), 'camera; microphone; display-capture; fullscreen');
   assert.equal(freshFrame.getAttribute('allowfullscreen'), '');
-  assert.equal(freshFrame.getAttribute('title'), 'محیط کلاس آنلاین external classroom service');
+  assert.equal(freshFrame.getAttribute('title'), 'محیط کلاس آنلاین RemoteVM');
   assert.equal(oldFrame.onload, null);
   assert.equal(oldFrame.onerror, null);
 });

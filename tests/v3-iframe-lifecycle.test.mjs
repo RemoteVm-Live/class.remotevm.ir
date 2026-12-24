@@ -41,7 +41,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
     const attributes = new Map([
       ['id', 'mainVideoFrame'],
       ['class', 'video-iframe'],
-      ['title', 'محیط کلاس آنلاین external classroom service'],
+      ['title', 'محیط کلاس آنلاین RemoteVM'],
       ['allow', 'camera; microphone; display-capture; fullscreen'],
       ['allowfullscreen', ''],
       ...(initialSrc ? [['src', initialSrc]] : [])
@@ -127,7 +127,7 @@ test('normal leave sends close, removes the old iframe and creates a clean ifram
   assert.equal(freshIframe, harness.container.current);
   assert.equal(freshIframe.getAttribute('src'), null);
   assert.equal(freshIframe.getAttribute('allow'), 'camera; microphone; display-capture; fullscreen');
-  assert.equal(freshIframe.getAttribute('title'), 'محیط کلاس آنلاین external classroom service');
+  assert.equal(freshIframe.getAttribute('title'), 'محیط کلاس آنلاین RemoteVM');
   assert.equal(harness.createdCount, 1);
   assert.ok(harness.events.some(event => event.type === 'remotevm:iframe-reset'));
 });
