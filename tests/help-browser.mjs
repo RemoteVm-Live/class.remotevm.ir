@@ -8,10 +8,8 @@ try{
   await page.goto('http://127.0.0.1:4173/help.html',{waitUntil:'networkidle'});
   const f=page.frameLocator('#entryDemo');
   await f.locator('#roleSelection').waitFor();
-  await page.waitForTimeout(17000);
-  assert.equal(await f.locator('#successMessage').isVisible(),true);
-  await page.waitForTimeout(6000);
-  assert.equal(await f.locator('#studentDemoBanner').isVisible(),true);
+  await f.locator('#successMessage').waitFor({state:'visible',timeout:25000});
+  await f.locator('#studentDemoBanner').waitFor({state:'visible',timeout:25000});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);
   await page.close();
