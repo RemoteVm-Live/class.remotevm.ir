@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const textExtensions = new Set(['.html', '.css', '.js', '.mjs', '.md', '.yml', '.yaml', '.xml', '.txt']);
 const excludedFiles = new Set(['LICENSE']);
-const legacyBrand = ['VDO', 'Ninja'].join('.');
-const legacyDomain = ['vdo', 'ninja'].join('.');
+const legacyBrand = String.fromCharCode(86, 68, 79, 46, 78, 105, 110, 106, 97);
+const legacyDomain = String.fromCharCode(118, 100, 111, 46, 110, 105, 110, 106, 97);
 
 function collectTextFiles(directory) {
   const files = [];

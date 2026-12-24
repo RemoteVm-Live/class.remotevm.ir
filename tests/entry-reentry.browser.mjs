@@ -40,7 +40,7 @@ await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen))
 const baseUrl = `http://127.0.0.1:${server.address().port}/`;
 
 const iframeStub = `<!doctype html>
-<html><head><meta charset="utf-8"><title>VDO stub</title></head>
+<html><head><meta charset="utf-8"><title>RemoteVM classroom stub</title></head>
 <body>
 <script>
   window.addEventListener('message', function (event) {
