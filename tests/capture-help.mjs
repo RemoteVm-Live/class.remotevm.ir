@@ -14,7 +14,8 @@ try {
   await page.locator('#className').fill('Math1404');
   await page.locator('#roomId').fill('math1404');
   await page.locator('#roomPassword').fill('demo1234');
-  await page.screenshot({path:out+'/teacher-'+name+'.png',fullPage:true});
+  await page.waitForTimeout(800);
+  await page.screenshot({animations:'disabled',path:out+'/teacher-'+name+'.png',fullPage:true});
   await page.evaluate(()=>{
    document.querySelector('#teacherForm form').style.display='none';
    document.getElementById('roomIdDisplay').textContent='math1404';
@@ -31,6 +32,7 @@ try {
   await page.screenshot({path:out+'/student-'+name+'.png',fullPage:true});
   await page.evaluate(()=>{
    const main=document.querySelector('main');if(main)main.style.display='none';
+   const overlay=document.getElementById('loadingOverlay');if(overlay){overlay.classList.remove('active');overlay.style.display='none';}
    const header=document.getElementById('classroomHeader');header.style.display='flex';
    document.getElementById('classNameDisplay').textContent='Math1404';
    document.getElementById('userNameDisplay').textContent='مدرس نمونه';
@@ -41,6 +43,7 @@ try {
    frame.removeAttribute('src');
    frame.srcdoc='<html lang="fa" dir="rtl"><body style="margin:0;background:#142b29;color:#d7f6ef;font:18px system-ui;display:grid;place-items:center;height:100vh"><div style="text-align:center"><div style="font-size:48px">▣</div>نمایش آموزشی فضای کلاس</div></body></html>';
    document.getElementById('videoLabelText').textContent='کلاس نمونه';
+   document.getElementById('videoLabel').style.display='none';
   });
   await page.screenshot({path:out+'/classroom-'+name+'.png',fullPage:true});
   await page.close();
