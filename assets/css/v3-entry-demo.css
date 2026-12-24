@@ -1,14 +1,152 @@
-/* Timeline-only entry demo; original RemoteVM login styles are loaded unchanged. */
-html,body{margin:0!important;min-height:0!important;height:auto!important;overflow:hidden!important}
-body{background:transparent!important}
-#loginScreen{min-height:0!important;height:auto!important;padding:10px!important;overflow:visible!important;align-items:flex-start!important}
-#loginScreen .login-card{width:100%!important;max-width:560px!important;max-height:none!important;overflow:visible!important;margin:0 auto!important;animation:none!important}
-#roleSelection,#teacherForm,#studentForm{transition:none!important}
-.demo-cursor{position:absolute;left:0;top:0;z-index:10000;pointer-events:none;width:20px;height:26px;filter:drop-shadow(0 2px 3px #000)}
-.demo-target{outline:2px solid #62d6bf!important;outline-offset:3px}
-.student-demo-banner{margin-top:1rem;padding:1.1rem;border:1px solid var(--success);border-radius:12px;background:rgba(16,185,129,.12);text-align:center}
-.student-demo-banner .success-icon{font-size:2rem;color:var(--success)}
-.student-demo-banner h3{color:var(--text-primary);margin:.4rem 0}
-.student-demo-banner p{color:var(--text-secondary);margin:0}
-.demo-fallback{padding:1rem;text-align:center;color:var(--text-secondary)}
-@media(max-width:600px){#loginScreen{padding:4px!important}#loginScreen .login-card{padding:1rem!important}}
+/* Timeline-only entry demo.
+   Reuse the production entry-page composition and adapt it to the iframe width. */
+html,body {
+  width:100%;
+  min-width:0;
+  margin:0!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow-x:hidden!important;
+  overflow-y:hidden!important;
+}
+body { background:transparent!important; }
+#loginScreen {
+  display:flex;
+  width:100%;
+  min-width:0;
+  min-height:0!important;
+  height:auto!important;
+  padding:clamp(8px,1.5vw,18px)!important;
+  overflow:visible!important;
+  align-items:flex-start!important;
+}
+#loginScreen .entry-shell {
+  width:min(100%,1120px);
+  min-width:0;
+  margin-inline:auto;
+}
+#loginScreen .entry-story,
+#loginScreen .login-card,
+#loginScreen #roleSelection,
+#loginScreen #teacherForm,
+#loginScreen #studentForm,
+#loginScreen form {
+  min-width:0;
+}
+#loginScreen .login-card {
+  width:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  overflow:visible!important;
+  padding:clamp(22px,3.2vw,48px)!important;
+  animation:none!important;
+}
+#roleSelection,#teacherForm,#studentForm { transition:none!important; }
+#teacherForm .form-intro,#studentForm .form-intro {
+  margin:0 0 18px;
+  color:var(--rv3-muted);
+  font-size:.84rem;
+  line-height:1.9;
+}
+#loginScreen .form-input,
+#loginScreen .form-select {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#loginScreen .button-group { flex-wrap:wrap; }
+#loginScreen .button-group .btn { min-width:0; min-height:44px; }
+#loginScreen .info-item { min-width:0; gap:8px; }
+#loginScreen .info-value,
+#loginScreen .class-direct-link {
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+#loginScreen .class-link-value {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  max-width:100%;
+}
+#loginScreen .copy-btn { min-width:40px; min-height:40px; }
+.demo-cursor {
+  position:absolute;
+  left:0;
+  top:0;
+  z-index:10000;
+  width:20px;
+  height:26px;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 3px #000);
+}
+.demo-target { outline:2px solid #62d6bf!important; outline-offset:3px; }
+.student-demo-banner {
+  margin-top:1rem;
+  padding:clamp(14px,2vw,22px);
+  border:1px solid var(--success);
+  border-radius:12px;
+  background:rgba(16,185,129,.12);
+  text-align:center;
+}
+.student-demo-banner .success-icon { font-size:2rem; color:var(--success); }
+.student-demo-banner h3 { margin:.4rem 0; color:var(--text-primary); }
+.student-demo-banner p { margin:0; color:var(--text-secondary); line-height:1.8; }
+.demo-fallback { padding:1rem; color:var(--text-secondary); text-align:center; }
+
+@media(max-width:760px) {
+  #loginScreen { padding:8px!important; }
+  #loginScreen .entry-shell {
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:0!important;
+  }
+  #loginScreen .entry-story {
+    order:1;
+    min-height:0!important;
+  }
+  #loginScreen .login-card {
+    order:2;
+    padding:clamp(16px,3.8vw,24px)!important;
+  }
+  #loginScreen .button-group { gap:9px; }
+  #loginScreen .button-group .btn { flex:1 1 160px; }
+  #loginScreen .success-section { padding:16px; }
+}
+@media(max-width:480px) {
+  #loginScreen { padding:6px!important; }
+  #loginScreen .entry-story { padding:16px!important; }
+  #loginScreen .login-card { padding:16px!important; }
+  #loginScreen .form-input,
+  #loginScreen .form-select { font-size:16px; }
+  #loginScreen .form-group { margin-bottom:13px; }
+  #loginScreen .info-item {
+    align-items:flex-start;
+    flex-wrap:wrap;
+    padding:9px;
+  }
+  #loginScreen .class-link-value { width:100%; }
+  #loginScreen .class-direct-link { flex:1 1 0; }
+  #loginScreen .copy-btn { flex:0 0 44px; min-width:44px; min-height:44px; }
+  #loginScreen .button-group { flex-direction:column; }
+  #loginScreen .button-group .btn { width:100%; min-height:44px; }
+}
+@media(max-width:360px) {
+  #loginScreen .entry-story { padding:14px!important; }
+  #loginScreen .login-card { padding:14px!important; }
+  #loginScreen .login-title { font-size:1.2rem; }
+  #loginScreen .login-subtitle { font-size:.78rem; }
+  #loginScreen .role-btn { padding:12px!important; }
+}
+@media(orientation:landscape) and (max-height:560px) and (max-width:900px) {
+  #loginScreen { padding:6px!important; }
+  #loginScreen .entry-shell { min-height:0!important; }
+  #loginScreen .entry-story { padding-block:12px!important; }
+  #loginScreen .entry-copy { margin-block:8px!important; }
+  #loginScreen .entry-signal { height:42px!important; margin-block:4px!important; }
+  #loginScreen .login-card { padding:16px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #roleSelection,#teacherForm,#studentForm,.demo-cursor { transition:none!important; }
+}
