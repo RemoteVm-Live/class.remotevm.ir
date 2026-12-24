@@ -4,6 +4,9 @@ on:
     branches: [V3.8-help-center]
     paths:
       - 'help.html'
+      - 'help-entry-demo.html'
+      - 'assets/css/v3-entry-demo.css'
+      - 'assets/js/v3-entry-demo.js'
       - 'assets/css/v3-help.css'
       - 'assets/js/v3-help.js'
       - 'tests/help-*.mjs'
