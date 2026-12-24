@@ -1,0 +1,49 @@
+(() => {
+'use strict';
+const lessons={
+ teacher:[
+ ['انتخاب مسیر','', 'ایجاد کلاس جدید'],
+ ['نام مدرس','مدرس نمونه','نام کلاس'],
+ ['نام کلاس','Math1404','شناسه اتاق'],
+ ['شناسه اتاق','math1404','رمز عبور'],
+ ['رمز عبور','••••••••','تنظیمات اتاق'],
+ ['تنظیمات اتاق','رمز ساده · اتاق مینیمال','ایجاد و ورود'],
+ ['کلاس با موفقیت ایجاد شد!','شناسه: math1404 · رمز: ••••••••','کپی لینک ورود'],
+ ['آماده ورود','اطلاعات را برای دانشجویان ارسال کنید.','ورود به کلاس']
+ ],
+ student:[
+ ['انتخاب مسیر','','پیوستن به کلاس'],
+ ['نام دانشجو','دانشجو نمونه','شناسه اتاق'],
+ ['شناسه اتاق','math1404','رمز عبور'],
+ ['رمز عبور','••••••••','ورود به کلاس'],
+ ['در حال آماده‌سازی کلاس','پس از اتصال وارد محیط کلاس می‌شوید.','محیط کلاس']
+ ]
+};
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('[data-demo]').forEach(root=>{
+ const steps=lessons[root.dataset.demo],stage=root.querySelector('.demo-stage'),status=root.querySelector('.step-status');
+ const btn=a=>root.querySelector('[data-action="'+a+'"]');
+ let i=0,timer=null,playing=false;
+ function stop(){clearTimeout(timer);timer=null;playing=false;btn('play').textContent='پخش';}
+ function render(){
+  const [label,value,action]=steps[i];stage.replaceChildren();
+  const heading=document.createElement('strong');heading.textContent=label;stage.append(heading);
+  if(value){const field=document.createElement('div');field.className='field active';field.textContent=value;stage.append(field);}
+  const mock=document.createElement('div');mock.className='mock-btn'+(root.dataset.demo==='teacher'?' warm':'');mock.textContent=action;stage.append(mock);
+  if(window.gsap&&!reduced.matches) window.gsap.fromTo(stage.children,{opacity:.35,y:6},{opacity:1,y:0,duration:.3,stagger:.05,overwrite:true});
+  status.textContent='مرحله '+(i+1)+' از '+steps.length+' — '+label;
+  btn('prev').disabled=i===0;btn('next').disabled=i===steps.length-1;
+ }
+ function tick(){if(!playing)return;if(i>=steps.length-1){stop();return;}i++;render();timer=setTimeout(tick,1800);}
+ root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
+  const a=b.dataset.action;
+  if(a==='play'){if(playing){stop();return;}document.querySelectorAll('[data-demo]').forEach(other=>{if(other!==root)other.dispatchEvent(new Event('pause-demo'));});if(i===steps.length-1){i=0;render();}playing=true;btn('play').textContent='توقف';timer=setTimeout(tick,1800);return;}
+  stop();if(a==='prev')i=Math.max(0,i-1);if(a==='next')i=Math.min(steps.length-1,i+1);if(a==='reset')i=0;render();
+ }));
+ root.addEventListener('pause-demo',stop);
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe(root);
+ render();
+});
+const descriptions=['عنوان کلاس، نام کاربر و زمان جلسه در نوار بالا نمایش داده می‌شوند.','از منو به تنظیم تم و در نقش مدرس به اطلاعات اتاق دسترسی دارید. دکمه خروج نیز در نوار کلاس است.','ناحیه اصلی ارتباط کلاس؛ محتوای داخل آن به وضعیت اتصال و نقش بستگی دارد.'];
+document.querySelectorAll('[data-spot]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.spot-info').textContent=descriptions[Number(b.dataset.spot)];}));
+})();
