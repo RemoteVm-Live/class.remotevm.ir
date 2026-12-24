@@ -1932,7 +1932,7 @@ header.main-header{justify-content:space-between}
         }
 
         async function navigateClassroomIframe(url) {
-            const bridge = window.RemoteVMVdoBridge;
+            const bridge = window.RemoteVMIframeBridge;
             if (!bridge || typeof bridge.navigate !== 'function') {
                 throw new Error('Classroom iframe bridge is not ready.');
             }
@@ -2262,7 +2262,7 @@ header.main-header{justify-content:space-between}
             entryAttemptId += 1;
             showLoading(false);
             let resetError = null;
-            window.RemoteVMVdoBridge?.cancelNavigation?.();
+            window.RemoteVMIframeBridge?.cancelNavigation?.();
 
             try {
                 if (isFullscreen) {
