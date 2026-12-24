@@ -23,14 +23,20 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-demo]').forEach(root=>{
  const steps=lessons[root.dataset.demo],stage=root.querySelector('.demo-stage'),status=root.querySelector('.step-status');
  const btn=a=>root.querySelector('[data-action="'+a+'"]');
- let i=0,timer=null,playing=false;
+ let i=0,timer=null,playing=false,animation=null;
  function stop(){clearTimeout(timer);timer=null;playing=false;btn('play').textContent='پخش';}
  function render(){
-  const [label,value,action]=steps[i];stage.replaceChildren();
+  const [label,value,action]=steps[i];if(animation){animation.kill();animation=null;}stage.replaceChildren();
   const heading=document.createElement('strong');heading.textContent=label;stage.append(heading);
   if(value){const field=document.createElement('div');field.className='field active';field.textContent=value;stage.append(field);}
   const mock=document.createElement('div');mock.className='mock-btn'+(root.dataset.demo==='teacher'?' warm':'');mock.textContent=action;stage.append(mock);
-  if(window.gsap&&!reduced.matches) window.gsap.fromTo(stage.children,{opacity:.35,y:6},{opacity:1,y:0,duration:.3,stagger:.05,overwrite:true});
+  if(window.gsap&&!reduced.matches) {
+   const cursor=document.createElement('span');cursor.className='demo-cursor';cursor.setAttribute('aria-hidden','true');cursor.textContent='➤';stage.append(cursor);
+   animation=window.gsap.timeline();
+   animation.fromTo(Array.from(stage.children).filter(el=>el!==cursor),{opacity:.35,y:6},{opacity:1,y:0,duration:.3,stagger:.05});
+   animation.fromTo(cursor,{x:28,y:-12,opacity:0},{x:0,y:0,opacity:1,duration:.45},'<');
+   animation.to(mock,{scale:.97,duration:.12,yoyo:true,repeat:1},'>');
+  }
   status.textContent='مرحله '+(i+1)+' از '+steps.length+' — '+label;
   btn('prev').disabled=i===0;btn('next').disabled=i===steps.length-1;
  }
