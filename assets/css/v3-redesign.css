@@ -549,7 +549,7 @@ html[data-theme="dark"] #teacherForm .success-title,html[data-theme="dark"] #tea
 
 /* Phase 8 — adaptive theme and unified classroom navigation.
    This final layer replaces legacy mobile header overrides without changing
-   classroom markup contracts, URL builders, or the VDO.Ninja iframe lifecycle. */
+   classroom markup contracts, URL builders, or the classroom iframe lifecycle. */
 :root {
   --rv3-header-bg:#ffffff;
   --rv3-header-fg:#172c30;

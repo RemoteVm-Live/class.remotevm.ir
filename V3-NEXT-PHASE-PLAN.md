@@ -14,11 +14,11 @@
 
 ### 1.1 Exit/re-entry defect
 
-The previous V3 implementation set `mainVideoFrame.src = ''` in `leaveClass()`. This did not explicitly request a VDO.Ninja hangup and did not guarantee a fresh iframe browsing context before the next room was opened.
+The previous V3 implementation set `mainVideoFrame.src = ''` in `leaveClass()`. This did not explicitly request a classroom hangup and did not guarantee a fresh iframe browsing context before the next room was opened.
 
 The reference project already contains a more deterministic lifecycle pattern:
 
-- Send the VDO.Ninja `{ close: true }` command to the exact configured server origin.
+- Send the external classroom service `{ close: true }` command to the exact configured server origin.
 - Allow the embedded page a short task window to process the hangup.
 - Detach old callbacks and replace the iframe element, creating a fresh browsing context.
 - Keep the room store separate from the live iframe lifecycle.
@@ -26,7 +26,7 @@ The reference project already contains a more deterministic lifecycle pattern:
 Reference evidence:
 - `call.remo/Final-v3/assets/js/call-app.js`: `requestEmbeddedCallHangup()`, `resetVideoFrame()`, and `leaveCall()`.
 - `call.remo/Final-v3/tests/call-lifecycle.dom.test.mjs`: host and guest leave/re-entry regression cases.
-- Official VDO.Ninja IFRAME API documentation: `close: true` is the normal hangup command.
+- Official external IFRAME API documentation: `close: true` is the normal hangup command.
 
 ### 1.2 Why the previous V3 visual update was not a visible redesign
 
@@ -85,7 +85,7 @@ Any required functional change must be isolated, tested, and documented separate
 
 ### Phase 7.0 — Iframe lifecycle recovery
 
-1. Send normal VDO.Ninja hangup using `close: true` and the exact backend origin.
+1. Send normal classroom hangup using `close: true` and the exact backend origin.
 2. Replace the iframe element after hangup instead of assigning an empty URL.
 3. Rebind the V3 IFRAME API bridge when the iframe element is replaced.
 4. Prevent duplicate leave operations and clear the class timer.
@@ -170,7 +170,7 @@ Run automated tests for lifecycle and protected contracts, then perform manual b
 
 ### Completed in V3
 
-- Phase 7.0: lifecycle helper, explicit VDO.Ninja close command, iframe browsing-context replacement, bridge rebind, duplicate-leave guard, and lifecycle regression coverage.
+- Phase 7.0: lifecycle helper, explicit external classroom service close command, iframe browsing-context replacement, bridge rebind, duplicate-leave guard, and lifecycle regression coverage.
 - Phase 7.1: source-level audit identified why the earlier pass had no visible structural effect. A new Playwright capture pass rendered the actual V3 entry, teacher form, student form, classroom shell, Help, and 404 pages. Screenshots were reviewed; no manual screenshot capture of the separate Call reference branch was available, so the reference comparison remains grounded in source inspection.
 - Phase 7.2: consolidated Class design tokens and shared component foundations around Deep Navy, Cyan, Mint, limited Violet, and semantic Amber/Cyan role colors. The old inline base CSS remains as a compatibility layer; it was not bulk-deleted without a full selector/state inventory.
 - Phase 7.3: replaced the centered login-card composition with an asymmetric identity-and-task layout, a custom SVG signal motif, distinct teacher/student actions, and responsive mobile composition. Existing form fields, IDs, history controls, validation handlers, success state, and URL generation code remain intact.
@@ -185,7 +185,7 @@ Run automated tests for lifecycle and protected contracts, then perform manual b
 - Playwright visual QA run 51189704600: **success**; zero failures. All tested entry widths had no horizontal overflow; both teacher/student forms opened and fit their entry shell; Help and 404 had no horizontal overflow at mobile and desktop widths.
 - Screenshot artifact: [class-v3-visual-qa](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51189704600/artifacts/17601269523) (15 PNG screenshots; artifact retention is 14 days).
 - Browser screenshots were reviewed. A form clipping issue caused by the legacy login-card max-height/overflow rule was found and corrected; the final visual run includes explicit no-clipping assertions for both forms.
-- The classroom screenshot is a local shell-state simulation with a blank iframe; it does not establish a live VDO.Ninja host/student session.
+- The classroom screenshot is a local shell-state simulation with a blank iframe; it does not establish a live live host/student session.
 - Real camera/microphone permission, whiteboard collaboration, host/student multi-user behavior, and leave/immediate-re-entry against the live backend remain manual runtime checks.
 - No Production deployment, merge to main, or merge to redesign-gpt has been performed.
 ## 6. Release boundary
@@ -196,7 +196,7 @@ All work in this continuation remains on branch `V3.1`, created from `V3`. Do no
 
 **Status: implemented on `V3.1`; automated regression and multi-viewport browser coverage added.**
 
-The entry page, role actions, teacher/student forms, validation feedback, history shortcuts, and class-created success state have received a dedicated UX pass. The classroom runtime and protected VDO.Ninja contracts remain unchanged.
+The entry page, role actions, teacher/student forms, validation feedback, history shortcuts, and class-created success state have received a dedicated UX pass. The classroom runtime and protected external classroom service contracts remain unchanged.
 
 ### Scope
 
@@ -266,13 +266,13 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - The browser suite does not create a live classroom or contact the production video backend. Invalid credentials against the real server, camera/microphone permissions, real host/student sessions, whiteboard collaboration, and live leave/re-entry remain runtime checks outside this local browser harness.
 
 
-## 7.8 — Live VDO.Ninja iframe theme synchronization
+## 7.8 — Live classroom iframe theme synchronization
 
 **Status: implemented on `V3.1`; automated regression coverage added.**
 
 ### Implementation
 
-- The existing `assets/js/v3-iframe-api.js` bridge remains the only messaging path to the embedded VDO.Ninja page.
+- The existing `assets/js/v3-iframe-api.js` bridge remains the only messaging path to the embedded external classroom service page.
 - The bridge sends the documented IFRAME API `style` command with a theme-specific CSS stylesheet, using the iframe's exact active origin rather than wildcard `*`.
 - The stylesheet adapts the embedded page canvas, text, form controls, links, and common menu/dialog surfaces to the selected RemoteVM Class light/dark palette. Video and media elements are intentionally excluded.
 - `setTheme()` dispatches `remotevm:theme-change` after updating the parent theme and persisted preference.
@@ -301,7 +301,7 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - Implemented phases: `7.0` through `7.8`. Phase `7.7` is now implemented and has expanded browser evidence; phase `7.8` provides live iframe theme synchronization through the existing IFRAME API bridge.
 - Protected URL builders, `SERVER_URL`, LocalStorage keys/data shapes, iframe permissions, whiteboard destination, class timer, menu and fullscreen behavior are preserved.
 - No merge, Production Pages change, or deployment was performed.
-- Remaining boundary: actual cross-origin VDO.Ninja rendering and real host/student camera, microphone, credentials, whiteboard, and immediate re-entry behavior still require a live class runtime check. Local Playwright screenshots use a classroom shell simulation and do not establish those runtime claims.
+- Remaining boundary: actual cross-origin embedded classroom rendering and real host/student camera, microphone, credentials, whiteboard, and immediate re-entry behavior still require a live class runtime check. Local Playwright screenshots use a classroom shell simulation and do not establish those runtime claims.
 
 
 
@@ -316,7 +316,7 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - `rv3-theme` stores the preference (`system`, `light`, or `dark`); existing `light` and `dark` values remain valid and retain their meaning.
 - While System is selected, the page listens for operating-system/browser color-scheme changes and updates the resolved theme without a page reload.
 - Manual Light/Dark choices remain authoritative until the user returns to System.
-- The document `color-scheme`, theme-color metadata, entry surfaces, menu, classroom header, controls, and VDO.Ninja bridge all follow the resolved theme.
+- The document `color-scheme`, theme-color metadata, entry surfaces, menu, classroom header, controls, and external classroom service bridge all follow the resolved theme.
 - The existing `remotevm:theme-change` event continues to expose the resolved `theme`; it now also includes the selected `preference`. The iframe bridge continues to receive only `light` or `dark` and uses the existing origin-restricted IFRAME API style command.
 
 ### 8.1 — Classroom header and mobile control rail
@@ -346,7 +346,7 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - Updated `tests/v3-design-system.test.mjs` to cover system-default resolution, explicit overrides, three-state theme cycling, system preference change handling, theme-aware surfaces, and compact single-row classroom controls.
 - The existing Node design/iframe regression workflow is configured to run on pushes to `V3.1` when the relevant source/test paths change.
 - Per the execution instruction for this continuation, no staged browser-test or screenshot-capture phase was performed.
-- Actual rendering inside the live VDO.Ninja cross-origin page, device permissions, and live host/student session behavior remain runtime concerns and are not claimed as verified here.
+- Actual rendering inside the live external classroom service cross-origin page, device permissions, and live host/student session behavior remain runtime concerns and are not claimed as verified here.
 
 
 ### Phase 8 regression run
@@ -363,8 +363,8 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 
 ### 9.0 — Reference findings and protected behavior
 
-- The reference sends the VDO.Ninja `{ close: true }` command to the configured backend origin, allows a short processing window, then replaces the old iframe browsing context.
-- V3.2 retains the existing VDO.Ninja IFRAME API bridge and origin checks. It must not use wildcard `*` targets.
+- The reference sends the external classroom service `{ close: true }` command to the configured backend origin, allows a short processing window, then replaces the old iframe browsing context.
+- V3.2 retains the existing external IFRAME API bridge and origin checks. It must not use wildcard `*` targets.
 - The configured backend remains `https://server.online-exam.ir`.
 - Preserve the exact teacher and student URL builders, including their current query parameters and optional teacher `minidirector` behavior.
 - Preserve iframe permissions, whiteboard destination, fullscreen behavior, timer semantics, role validation, and the stored class-history schema.
@@ -426,7 +426,7 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - Responsive Browser Visual QA: [run 51221925118](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51221925118) — **154 assertions passed, 0 failures** across 320, 390, 768, 1024, and 1440 CSS-pixel viewports. The suite includes contextual teacher/student banners, role actions, saved-class return without parent reload, theme switching, and classroom touch-target checks.
 - Screenshot artifact: [class-v3-visual-qa](https://github.com/RemoteVm-Live/class.remotevm.ir/actions/runs/51221925118/artifacts/17616627224).
 - The leave/re-entry browser scenario uses a deterministic iframe-reset stub. The separate Node lifecycle suite verifies the exact-origin `close: true` message, disconnect acknowledgement, bounded timeout, origin rejection, browsing-context replacement, preserved permissions, and concurrent-reset idempotency.
-- **Live backend boundary:** actual VDO.Ninja host/student sessions, remote media teardown, and immediate re-entry against `server.online-exam.ir` have not been exercised in a live class. These remain manual runtime acceptance items; no production deployment was performed.
+- **Live backend boundary:** actual live host/student sessions, remote media teardown, and immediate re-entry against `server.online-exam.ir` have not been exercised in a live class. These remain manual runtime acceptance items; no production deployment was performed.
 - No merge to `V3.1`, `V3`, `redesign-gpt`, or `main`, and no production deployment was performed.
 
 
@@ -439,5 +439,5 @@ The entry page, role actions, teacher/student forms, validation feedback, histor
 - Added bridge tests for synchronous replacement binding, waiting for iframe load, accepting messages only from the replacement frame, and rejecting off-origin destinations.
 - Expanded the visual QA workflow to run all Node regression tests and to trigger when any `tests/**/*.test.mjs` file changes.
 - Follow-up test-alignment commit: `a606cb051ff8979573babac511e75fb99a414009`; updates legacy assertions to the existing lifecycle API and correct null-attribute semantics.
-- **Runtime boundary remains:** CI validates the parent-page bridge and iframe event lifecycle with deterministic mocks. Real cross-origin VDO.Ninja media teardown and saved-room re-entry still require a live class/preview session.
+- **Runtime boundary remains:** CI validates the parent-page bridge and iframe event lifecycle with deterministic mocks. Real cross-origin remote media teardown and saved-room re-entry still require a live class/preview session.
 - No merge or deployment was performed.

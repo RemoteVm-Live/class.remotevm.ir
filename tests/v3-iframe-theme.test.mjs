@@ -50,7 +50,7 @@ function createBridgeHarness(initialTheme = 'light') {
     },
     dispatchEvent() {},
     setTimeout,
-    RemoteVMVdoBridge: null
+    RemoteVMIframeBridge: null
   };
   class MutationObserver {
     constructor(callback) { observerCallback = callback; }
@@ -82,9 +82,9 @@ test('iframe receives the current light/dark theme after load using the exact ba
     const harness = createBridgeHarness(theme);
     harness.iframe.fire('load');
     const style = styleMessages(harness.messages).at(-1);
-    assert.ok(style, 'expected a VDO.Ninja style command');
+    assert.ok(style, 'expected a classroom style command');
     assert.equal(style.targetOrigin, 'https://server.online-exam.ir');
-    assert.ok(style.data.style.includes('synchronized VDO.Ninja UI theme: ' + theme));
+    assert.ok(style.data.style.includes('synchronized interface theme: ' + theme));
     assert.ok(style.data.style.includes(theme === 'dark' ? '#101918' : '#f2f4f0'));
   }
 });
@@ -98,13 +98,13 @@ test('live theme changes send IFRAME API style commands without changing iframe 
   harness.dispatchTheme('dark');
   const darkStyle = styleMessages(harness.messages).at(-1);
   assert.ok(harness.messages.length > messageCount);
-  assert.ok(darkStyle.data.style.includes('synchronized VDO.Ninja UI theme: dark'));
+  assert.ok(darkStyle.data.style.includes('synchronized interface theme: dark'));
   assert.equal(darkStyle.targetOrigin, 'https://server.online-exam.ir');
   assert.equal(harness.iframe.src, originalSrc);
 
   harness.dispatchTheme('light');
   const lightStyle = styleMessages(harness.messages).at(-1);
-  assert.ok(lightStyle.data.style.includes('synchronized VDO.Ninja UI theme: light'));
+  assert.ok(lightStyle.data.style.includes('synchronized interface theme: light'));
   assert.equal(harness.iframe.src, originalSrc);
 });
 
@@ -114,13 +114,13 @@ test('theme selected before iframe readiness and after iframe replacement is app
   assert.equal(styleMessages(harness.messages).length, 0);
 
   harness.iframe.fire('load');
-  assert.ok(styleMessages(harness.messages).at(-1).data.style.includes('synchronized VDO.Ninja UI theme: dark'));
+  assert.ok(styleMessages(harness.messages).at(-1).data.style.includes('synchronized interface theme: dark'));
 
   const replacement = harness.makeIframe();
   harness.container.current = replacement;
   harness.triggerObserver();
   replacement.fire('load');
-  assert.ok(styleMessages(harness.messages).at(-1).data.style.includes('synchronized VDO.Ninja UI theme: dark'));
+  assert.ok(styleMessages(harness.messages).at(-1).data.style.includes('synchronized interface theme: dark'));
   assert.equal(styleMessages(harness.messages).at(-1).targetOrigin, 'https://server.online-exam.ir');
 });
 

@@ -41,7 +41,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
     const attributes = new Map([
       ['id', 'mainVideoFrame'],
       ['class', 'video-iframe'],
-      ['title', 'محیط کلاس آنلاین VDO.Ninja'],
+      ['title', 'محیط کلاس آنلاین external classroom service'],
       ['allow', 'camera; microphone; display-capture; fullscreen'],
       ['allowfullscreen', ''],
       ...(initialSrc ? [['src', initialSrc]] : [])
@@ -56,7 +56,7 @@ function createHarness({ src = 'https://server.online-exam.ir/?room=room1&p=secr
           if (throwOnPost) throw new Error('postMessage failed');
           messages.push({ data, targetOrigin });
           if (acknowledge && data?.close === true) {
-            dispatch({ type: 'remotevm:vdo-message', detail: { action: 'disconnected' } });
+            dispatch({ type: 'remotevm:iframe-message', detail: { action: 'disconnected' } });
           }
         }
       },
@@ -127,7 +127,7 @@ test('normal leave sends close, removes the old iframe and creates a clean ifram
   assert.equal(freshIframe, harness.container.current);
   assert.equal(freshIframe.getAttribute('src'), null);
   assert.equal(freshIframe.getAttribute('allow'), 'camera; microphone; display-capture; fullscreen');
-  assert.equal(freshIframe.getAttribute('title'), 'محیط کلاس آنلاین VDO.Ninja');
+  assert.equal(freshIframe.getAttribute('title'), 'محیط کلاس آنلاین external classroom service');
   assert.equal(harness.createdCount, 1);
   assert.ok(harness.events.some(event => event.type === 'remotevm:iframe-reset'));
 });
@@ -182,5 +182,5 @@ test('hangup failure still replaces the frame and releases listener and timer', 
   assert.notEqual(fresh, old);
   assert.equal(old.isConnected, false);
   assert.equal(harness.timers.size, 0);
-  assert.equal(harness.listenerCount('remotevm:vdo-message'), 0);
+  assert.equal(harness.listenerCount('remotevm:iframe-message'), 0);
 });

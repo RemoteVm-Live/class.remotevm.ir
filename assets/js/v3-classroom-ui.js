@@ -9,7 +9,7 @@
   const status = document.getElementById('rv3ConnectionStatus');
   if (!header || !info || !controls || !label || !fullscreen) return;
 
-  // Keep controls outside the cross-origin VDO.Ninja viewport.
+  // Keep controls outside the embedded cross-origin classroom viewport.
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'rv3-details-toggle';

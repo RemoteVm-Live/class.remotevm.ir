@@ -57,7 +57,7 @@ function setup(src = 'https://server.online-exam.ir/?room=room123&p=secret&sl&br
   harness.currentFrame = makeFrame({
       id: 'mainVideoFrame',
       class: 'video-iframe',
-      title: 'محیط کلاس آنلاین VDO.Ninja',
+      title: 'محیط کلاس آنلاین external classroom service',
       allow: 'camera; microphone; display-capture; fullscreen',
       allowfullscreen: '',
       src
@@ -93,7 +93,7 @@ function setup(src = 'https://server.online-exam.ir/?room=room123&p=secret&sl&br
   return { delays, events, window };
 }
 
-test('leave requests a normal VDO.Ninja hangup using the exact backend origin', async () => {
+test('leave requests a normal classroom hangup using the exact backend origin', async () => {
   const { delays, window: vmWindow } = setup();
   const oldFrame = harness.currentFrame;
 
@@ -118,7 +118,7 @@ test('reset replaces the iframe browsing context and preserves its permissions',
   assert.equal(freshFrame.getAttribute('id'), 'mainVideoFrame');
   assert.equal(freshFrame.getAttribute('allow'), 'camera; microphone; display-capture; fullscreen');
   assert.equal(freshFrame.getAttribute('allowfullscreen'), '');
-  assert.equal(freshFrame.getAttribute('title'), 'محیط کلاس آنلاین VDO.Ninja');
+  assert.equal(freshFrame.getAttribute('title'), 'محیط کلاس آنلاین external classroom service');
   assert.equal(oldFrame.onload, null);
   assert.equal(oldFrame.onerror, null);
 });

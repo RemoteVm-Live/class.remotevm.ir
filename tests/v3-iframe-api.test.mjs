@@ -95,7 +95,7 @@ function createHarness() {
   }, { filename: 'v3-iframe-api.js' });
 
   return {
-    window, messages, timers, bridge: window.RemoteVMVdoBridge,
+    window, messages, timers, bridge: window.RemoteVMIframeBridge,
     oldIframe: currentIframe,
     get currentIframe() { return currentIframe; },
     replaceIframe() {
@@ -139,7 +139,7 @@ test('messages from the old iframe are rejected and messages from the new iframe
   await navigation;
 
   let forwarded = 0;
-  harness.window.addEventListener('remotevm:vdo-message', () => forwarded++);
+  harness.window.addEventListener('remotevm:iframe-message', () => forwarded++);
   harness.window.dispatchEvent({
     type: 'message',
     source: oldFrame.contentWindow,

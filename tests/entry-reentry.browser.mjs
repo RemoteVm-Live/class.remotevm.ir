@@ -75,7 +75,7 @@ async function openPage() {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await context.addInitScript(() => {
     if (window !== window.top) return;
-    const tracked = { message: new Set(), 'remotevm:vdo-message': new Set() };
+    const tracked = { message: new Set(), 'remotevm:iframe-message': new Set() };
     const nativeAdd = EventTarget.prototype.addEventListener;
     const nativeRemove = EventTarget.prototype.removeEventListener;
     EventTarget.prototype.addEventListener = function (type, listener, options) {
@@ -92,7 +92,7 @@ async function openPage() {
     };
     window.__listenerStats = () => ({
       message: tracked.message.size,
-      hangup: tracked['remotevm:vdo-message'].size
+      hangup: tracked['remotevm:iframe-message'].size
     });
   });
   await context.route(`${STUB_ORIGIN}/**`, async route => {
@@ -119,7 +119,7 @@ async function openPage() {
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('dialog', dialog => dialog.accept());
   await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.RemoteVMVdoBridge && window.RemoteVMClassIframeLifecycle);
+  await page.waitForFunction(() => window.RemoteVMIframeBridge && window.RemoteVMClassIframeLifecycle);
   await page.evaluate(() => {
     window.__pageMarker = 'same-document';
   });

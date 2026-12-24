@@ -1,4 +1,4 @@
-/* Classroom chrome lives outside the VDO.Ninja iframe. */
+/* Classroom chrome lives outside the embedded classroom iframe. */
 #classroomHeader .rv3-classroom-details {
   display: flex; align-items: center; gap: .5rem;
 }

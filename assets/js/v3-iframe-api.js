@@ -1,4 +1,4 @@
-/* RemoteVM Class V3 — isolated VDO.Ninja IFRAME API bridge.
+/* RemoteVM Class V3 — isolated classroom IFRAME API bridge.
    Rebinds safely when the classroom iframe is recreated after leaving. */
 
 (() => {
@@ -46,7 +46,7 @@
   const getSelectedTheme = () =>
     document.documentElement?.dataset?.theme === 'dark' ? 'dark' : 'light';
 
-  // Keep this stylesheet limited to VDO.Ninja interface chrome. Video/media
+  // Keep this stylesheet limited to embedded classroom interface chrome. Video/media
   // elements and their rendering are intentionally not modified.
   const buildThemeStylesheet = (theme) => {
     const palette = theme === 'dark'
@@ -71,7 +71,7 @@
           input: '#ffffff'
         };
 
-    return `/* RemoteVM Class synchronized VDO.Ninja UI theme: ${theme} */
+    return `/* RemoteVM Class synchronized interface theme: ${theme} */
 :root {
   color-scheme: ${theme};
   --rv3-embed-canvas: ${palette.canvas};
@@ -298,12 +298,12 @@ a { color: var(--rv3-embed-accent); }
       setStatus('disconnected', 'ارتباط کلاس قطع شده است');
     }
 
-    window.dispatchEvent(new CustomEvent('remotevm:vdo-message', {
+    window.dispatchEvent(new CustomEvent('remotevm:iframe-message', {
       detail: data
     }));
   });
 
-  window.RemoteVMVdoBridge = Object.freeze({
+  window.RemoteVMIframeBridge = Object.freeze({
     send,
     navigate,
     cancelNavigation,

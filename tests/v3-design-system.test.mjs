@@ -144,7 +144,7 @@ test('teacher success state exposes a copyable direct link alongside room creden
   assert.match(redesignCss, /#teacherForm \.info-item/);
 });
 
-test('manual theme choice remains menu-accessible and the VDO.Ninja bridge receives resolved theme changes', () => {
+test('manual theme choice remains menu-accessible and the RemoteVM iframe bridge receives resolved theme changes', () => {
   assert.match(html, /id=\"themeToggleBtn\"/);
   assert.match(html, /function toggleTheme\(\)/);
   assert.match(html, /localStorage\.setItem\(['\"]rv3-theme['\"]/);

@@ -1,4 +1,4 @@
-/* RemoteVM Class V3.3 — deterministic VDO.Ninja iframe teardown.
+/* RemoteVM Class V3.3 — deterministic classroom iframe teardown.
    Mirrors the proven call.remotevm pattern: request hangup, invalidate the old
    browsing context, then create a fresh iframe element for the next attempt. */
 
@@ -21,7 +21,7 @@
 
     let finish;
     let timeoutId;
-    let onVdoMessage;
+    let onIframeMessage;
     try {
       const disconnected = new Promise(resolve => {
         let settled = false;
@@ -34,7 +34,7 @@
           const action = event?.detail?.action;
           if (action === 'disconnect' || action === 'disconnected') finish();
         };
-        window.addEventListener('remotevm:vdo-message', onVdoMessage);
+        window.addEventListener('remotevm:iframe-message', onVdoMessage);
         timeoutId = window.setTimeout(finish, HANGUP_GRACE_MS);
       });
       iframe.contentWindow.postMessage({ close: true }, SERVER_ORIGIN);
@@ -45,7 +45,7 @@
       return false;
     } finally {
       if (finish) finish();
-      if (onVdoMessage) window.removeEventListener('remotevm:vdo-message', onVdoMessage);
+      if (onVdoMessage) window.removeEventListener('remotevm:iframe-message', onVdoMessage);
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     }
   }
@@ -76,7 +76,7 @@
     const oldIframe = document.getElementById('mainVideoFrame');
     if (!oldIframe) return null;
 
-    // The hangup request is best-effort (VDO.Ninja does not guarantee an ACK).
+    // The hangup request is best-effort; the remote endpoint may not acknowledge it.
     // Regardless of ACK/timeout, destroy the old browsing context before reuse.
     try {
       await requestHangup(oldIframe);
